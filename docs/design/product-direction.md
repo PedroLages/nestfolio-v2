@@ -20,7 +20,7 @@ Use a dated broker statement to establish confirmed opening holdings and cash wh
 
 ## Dashboard
 
-The [uploaded dashboard image](dashboard-reference.png) is the primary UI reference. Keep its deep navy surfaces, prominent portfolio value chart, adjacent allocation panel, and compact account, date, and currency controls. Use the holding cards for the overview, with a sortable full holdings table and a stacked layout on phones. Allocation opens a path into the underlying holdings.
+Follow the [pilot dashboard design](spec.md#dashboard-and-financial-states) and [component CSS conventions](component-css.md). Keep the deep navy surfaces, prominent portfolio value chart, adjacent allocation panel, and compact account, date, and currency controls. Use the holding cards for the overview, with a sortable full holdings table and a stacked layout on phones. Allocation opens a path into the underlying holdings.
 
 Dashboard, Holdings, Performance, and Transactions share the account, date, and reporting currency selection. Chart inspection shows the result for the inspected day. **View this date** explicitly applies the day to the shared selection.
 
@@ -40,7 +40,7 @@ Complete a deep review of how the original Nestfolio and Parqet handle financial
 
 Use the findings to decide which Nestfolio calculation modules and fixtures to reuse, adapt, or replace while preserving the agreed financial behavior. Keep the reuse decision open until this review is complete. The research is deferred and must be completed before implementation starts.
 
-Use an interactive dashboard prototype as the first design checkpoint. Follow the uploaded UI reference and use the approved starter assets. Review the month-end dashboard, a missing-price case, and the path from chart or holding to evidence at desktop and phone widths before connecting personal accounts.
+Use an interactive dashboard prototype as the first design checkpoint. Use the [fixture preview](../../previews/dashboard/index.html) and the approved starter assets. Review the month-end dashboard, a missing-price case, and the path from chart or holding to evidence at desktop and phone widths before connecting personal accounts.
 
 ## Longer-term scope
 

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A read-only Nestfolio dashboard preview with illustrative data.">
+  <title>Nestfolio · Dashboard preview</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="fixtures.js"></script>
+  <script defer src="preview.js"></script>
+  <script defer src="pickers.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="rail">
+    <div class="brand"><span class="monogram" data-icon="brand"></span><strong>Nestfolio</strong></div>
+    <nav aria-label="Portfolio views">
+      <button type="button" data-view="Dashboard" aria-current="page"><span class="nav-icon" data-icon="home"></span><span>Dashboard</span></button>
+      <button type="button" data-view="Holdings"><span class="nav-icon" data-icon="layers"></span><span>Holdings</span></button>
+      <button type="button" data-view="Performance"><span class="nav-icon" data-icon="trend"></span><span>Performance</span></button>
+      <button type="button" data-view="Transactions"><span class="nav-icon" data-icon="transfer"></span><span>Transactions</span></button>
+    </nav>
+  </aside>
+  <main id="main">
+    <header class="page-header">
+      <div>
+        <div class="mobile-brand brand"><span class="monogram" data-icon="brand"></span><strong>Nestfolio</strong></div>
+        <h1 id="page-title" tabindex="-1">Dashboard</h1>
+      </div>
+      <div class="filters" aria-label="Shared review selection">
+        <button id="export" class="action" type="button"><span data-icon="download"></span> Export sample CSV</button>
+        <button id="scope" class="action scope-trigger" type="button" aria-haspopup="dialog" aria-controls="account-picker" aria-expanded="false"></button>
+        <button class="action" id="november" type="button" aria-pressed="true">1M</button>
+        <button class="action" id="date" type="button" aria-haspopup="dialog" aria-controls="date-picker" aria-expanded="false">Custom</button>
+        <label><span class="sr-only">Reporting currency</span><select id="currency"><option>EUR</option><option>USD</option></select></label>
+      </div>
+    </header>
+    <div class="preview-strip">
+      <p><span data-icon="lock"></span><strong>Sample portfolio</strong><span class="sample-description">Read-only · Illustrative data</span></p>
+      <label class="scenario"><span>Scenario</span><select id="scenario"><option value="complete">Complete data</option><option value="gap">Missing price</option></select></label>
+    </div>
+    <div id="content"></div>
+    <footer><span>Reporting calendar · Europe/Amsterdam</span><span>Sample revision NF-SAMPLE-01</span></footer>
+  </main>
+  <dialog id="account-picker" class="picker" aria-labelledby="accounts-title"></dialog>
+  <dialog id="date-picker" class="picker calendar-picker" aria-labelledby="range-title"></dialog>
+  <dialog id="evidence" aria-labelledby="evidence-title">
+    <div class="drawer-header"><h2 id="evidence-title"></h2><form method="dialog"><button class="close" type="submit" aria-label="Close panel" autofocus><span data-icon="close"></span></button></form></div>
+    <div id="evidence-content"></div>
+  </dialog>
+</body>
+</html>

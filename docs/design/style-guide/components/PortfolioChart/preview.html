@@ -1,0 +1,34 @@
+<!-- @dsCard group="Charts" height=560 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root"></div>
+<script>
+  var N = window.Nestfolio, h = React.createElement;
+  
+  function series() {
+    var out = [], v = 48000, start = Date.UTC(2025, 11, 1);
+    var wave = [0,-.4,-.9,-.4,.6,.2,-.9,-2.6,-1.2,-1.8,-3.2,-1.5,-.4,1.4,.6,1.9,3.1,2.0,3.9,2.6,.6,-1.3,-2.0,-.4,.8,2.4,1.6,4.3,5.6,null,null,6.8,8.4,7.3,9.4,10.6,8.8,10.2,8.9,7.6,10.4,12.3,11.1,13.0,12.2,15.1,16.4,15.0,18.1,19.4,17.5,18.6,19.346667];
+    for (var i = 0; i < wave.length; i++) {
+      var d = new Date(start + i * 7 * 864e5).toISOString().slice(0, 10);
+      out.push({ date: d, value: wave[i] == null ? null : Math.round((48000 * (1 + wave[i] / 100)) * 100) / 100 });
+    }
+    return out;
+  }
+  var data = series(), last = data[data.length - 1];
+  function Demo() {
+    var s = React.useState(null);
+    return h(N.Panel, {title:'Portfolio value', subtitle:'1 Dec 2025 \u2013 30 Nov 2026 \u00B7 EUR \u00B7 53 weekly valuations, one missing interval'},
+      h('div', {style:{display:'flex', flexWrap:'wrap', alignItems:'flex-end', justifyContent:'space-between', gap:24}},
+        h('div', {className:'nf-headline'}, h('span', {className:'nf-minor'}, '\u20AC'), '57,286', h('span', {className:'nf-minor'}, '.40')),
+        h('div', {style:{display:'flex', gap:32}},
+          h(N.StatTile, {label:'Net investment gain', value:N.format.signedMoney(last.value - 48000), tone:'positive'}),
+          h(N.StatTile, {label:'Time-weighted return', value:'+19.35%'}))),
+      h(N.PortfolioChart, {data:data, breakEven:48000, height:320, onViewDate:function (d) { s[1](d); }}),
+      s[0] ? h('p', {className:'nf-help', role:'status', style:{margin:0}}, 'View this date requested for ' + N.format.civilDate(s[0]) + ' \u2014 the app would now apply it as the end date.') : null);
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

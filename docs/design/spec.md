@@ -47,12 +47,14 @@ Use verified daily closing prices and dated exchange rates. Before inviting test
 
 ## Dashboard and financial states
 
-The [uploaded dashboard image](dashboard-reference.png) is the main UI reference.
+Use the [dashboard reference image](dashboard-reference.png) for layout, the [interactive preview](../../previews/dashboard/index.html) for the selected treatment and interactions, and the [component CSS conventions](component-css.md) for implementation.
 
 ![Primary Nestfolio v2 dashboard reference](dashboard-reference.png)
 
-- **Layout.** Keep the deep navy surfaces, prominent value chart, adjacent allocation panel, and compact account, date, and currency controls. Use the holding cards for the overview and a sortable table for the full list. Stack the desktop panels on phones.
+- **Theme.** The pilot review workspace uses one deep navy theme with a dark sidebar. A workspace theme switcher is deferred. The sign-in palette will be decided when reviewing that screen.
+- **Layout.** Keep a prominent value chart, adjacent allocation panel, and compact account, date, and currency controls. Use the holding cards for the overview and a sortable table for the full list. Stack the desktop panels on phones.
 - **Review.** Lead with portfolio value and its actual valuation date. Show compact net investment gain and time-weighted return figures when supported. Inspecting the chart shows the selected day’s result. **View this date** explicitly applies that day to the shared selection. Allocation segments and holding cards carry the current selection into their detail views.
+- **Value chart.** Use a single cyan line for portfolio value and leave a gap where a valuation is unavailable. Keep missing dates inspectable and link to their valuation evidence. Gain and loss coloring is deferred until the chart has a supported break-even amount for each plotted date based on external cash flows through that date in the selected scope.
 - **Scope.** A transfer between two selected accounts stays inside their combined scope. With only one side selected, the transfer crosses the portfolio boundary and appears as an inflow or outflow for that account.
 - **Availability.** Evaluate each metric independently. A complete closing valuation can remain available when a return is unavailable. Explain the missing evidence near the affected result. Where holdings lack prices, identify the affected holdings and show supported amounts. Show the allocation ring only when the percentages are supported.
 

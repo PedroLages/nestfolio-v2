@@ -1,0 +1,42 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; background: var(--canvas); }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--canvas); }
+  .cover svg { position: absolute; inset: 0; }
+  .b-primary { fill: var(--primary); }
+  .b-ink { fill: var(--ink); }
+  .b-up { fill: var(--chart-trend-up); }
+  .b-relief { fill: var(--info-subtle); }
+  .slab { rx: var(--radius-lg); ry: var(--radius-lg); }
+  .pill { rx: 28px; ry: 28px; }
+  .text { position: absolute; left: 40px; bottom: 36px; max-width: 440px; }
+  .name { margin: 0; font-family: var(--font-sans); font-weight: 600; font-size: 80px; line-height: .92; letter-spacing: -2.4px; color: var(--ink); }
+  .tag { margin: 16px 0 0; font-family: var(--font-sans); font-size: 14px; line-height: 1.4; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <!--
+    blocks: info-subtle slab 384×208 (radius-lg); primary pill 56×264, ink pill 56×200, chart-trend-up pill 56×304, primary bar 128×56 — sides are space-12/space-8/space-6 multiples
+    arrangement: one relief slab with three upright pills rising from the bottom edge at staggered heights (bleeding off the bottom) and one bar bleeding off the right edge
+    pattern: pills built from the radius (half the 56px short side) — the literal motif of the Connected Flow mark's two rounded pillars and ribbon
+    steps/radii: space-8 32 gaps, space-6 24 insets, radius-lg 12, pill radius 28 = 56/2
+  -->
+  <svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <rect class="b-relief slab" x="528" y="40" width="384" height="208"/>
+    <rect class="b-primary pill" x="584" y="64" width="56" height="264"/>
+    <rect class="b-ink pill" x="672" y="128" width="56" height="200"/>
+    <rect class="b-up pill" x="760" y="24" width="56" height="304"/>
+    <rect class="b-primary pill" x="848" y="96" width="140" height="56"/>
+  </svg>
+  <div class="text">
+    <h1 class="name">Nestfolio</h1>
+    <p class="tag">A calm, precise workspace for reviewing a portfolio.</p>
+  </div>
+</div>
+</body>
+</html>

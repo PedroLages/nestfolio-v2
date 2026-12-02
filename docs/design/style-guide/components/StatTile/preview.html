@@ -1,0 +1,15 @@
+<!-- @dsCard group="Data" height=140 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root"></div>
+<script>
+  var N = window.Nestfolio, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', {style:{display:'grid', gridTemplateColumns:'repeat(3, 1fr)', gap:16}},
+    h(N.StatTile, {label:'Net investment gain', value:'+€9,286.40', tone:'positive', footnote:'Since 1 Dec 2025'}),
+    h(N.StatTile, {label:'Unrealised P&L', value:'€12,034.10', delta:10.3, footnote:'all time'}),
+    h(N.StatTile, {label:'Dividends YTD', value:null, unavailableReason:'Needs activity'})));
+</script>
+</body>
+</html>

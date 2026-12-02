@@ -1,0 +1,24 @@
+<!-- @dsCard group="Data" height=340 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root"></div>
+<script>
+  var N = window.Nestfolio, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', {style:{display:'grid', gridTemplateColumns:'1fr 1fr', gap:16}},
+    h(N.Panel, {title:'Top holdings', subtitle:'Normal'},
+      h('div', {role:'table', 'aria-label':'Top holdings'},
+        h(N.AssetRow, {name:'NVIDIA Corp.', symbol:'NVDA', detail:'24 shares', logo:'/_blob/6ddc2b0ec5b196d57b706d371afe56b1', inset:true, value:'€3,912.48', change:3.12}),
+        h(N.AssetRow, {name:'Vanguard FTSE All-World', symbol:'VWCE', detail:'110 shares', logo:'/_blob/853a5a6aeaf601b24724e46b6cc562b0', value:'€13,277.00', change:-0.41}),
+        h(N.AssetRow, {name:'Bitcoin', symbol:'BTC', detail:'0.18204 BTC', logo:'/_blob/0683b9dcf8438e8a0241f959af569c0f', value:'€15,640.15', change:0}),
+        h(N.AssetRow, {name:'Siemens AG', symbol:'SIE', detail:'15 shares', logo:'/_blob/84bbf34f4bd740da249ae5184bbce223', value:'€3,148.50', change:1.08}))),
+    h(N.Panel, {title:'Top holdings', subtitle:'Worst case'},
+      h('div', {role:'table', 'aria-label':'Top holdings, worst case'},
+        h(N.AssetRow, {name:'iShares Core MSCI World UCITS ETF USD (Acc), accumulating share class', symbol:'IWDA', detail:'1,204.5521 shares', logo:'/_blob/d0df2490196d51bb43f2d88665a97c55', value:'€1,284,912,331.07', change:-12.44}),
+        h(N.AssetRow, {name:'Grass', symbol:'GRASS', detail:'0.00000412 GRASS', logo:'/_blob/b641436ad39ce70cd953ff2b981731c3', value:'€0.01', change:null}),
+        h(N.AssetRow, {name:'Unknown instrument (manual)', symbol:'X-PRIV-01', detail:'Price unavailable', value:null, change:null}),
+        h(N.AssetRow, {name:'Tesla, broken logo URL', symbol:'TSLA', detail:'3 shares', logo:'/_blob/00000000000000000000000000000000', value:'€1,050.00', change:-4.2})))));
+</script>
+</body>
+</html>
