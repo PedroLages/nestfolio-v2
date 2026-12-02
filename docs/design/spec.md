@@ -2,9 +2,31 @@
 
 ## First release
 
-Nestfolio v2 is a private, responsive web app for self-directed investors with multiple investment accounts. The first release serves an invite-only pilot. An investor can bring in activity, review a month across accounts in one reporting currency, and trace a surprising number back to the holding or ledger entry behind it.
+Nestfolio v2 is a private, responsive web app for self-directed investors who want to see how their investments are doing across accounts. The invite-only pilot shows a combined EUR portfolio value, the latest completed day's net investment gain, and the holdings that drove it. Month-end review supports looking back. Each invited investor gets a private workspace and access to a separate read-only sample.
 
 Build in the fresh v2 workspace and preserve the original Nestfolio’s verified financial behavior. The research below will determine which existing modules and tests to reuse. The [glossary](../../GLOSSARY.md) defines the terms used in this spec.
+
+## Daily portfolio pilot
+
+### Daily review
+
+- Open to all tracked accounts and the latest completed reporting day in Europe/Amsterdam. Show the date of the result. During the day, keep the latest completed result visible until the next is available.
+- Show closing portfolio value and daily **net investment gain** in EUR. Calculate the gain from the opening and closing values for the same portfolio scope, less net external cash flow. A transfer across accounts within that scope stays internal. With one side selected, it crosses the scope boundary. Apply the same rule to the accounts covered by a partial result. If the necessary transfer or other cash flow evidence is missing, withhold the affected gain.
+- Show which holdings contributed most to the day's result. Group the same canonical instrument across accounts, with a breakdown by account and a way to filter the review to one account. Keep the date and scope when opening holding, price, or FX evidence.
+- Evaluate value and gain separately. When only some accounts have sufficient evidence for a metric on the selected date, show the supported amount with its coverage, for example **−€200 across 1 of 2 accounts**. Identify the affected account and the missing or stale input. Require evidence through the reporting boundary before treating an account as current, including when there was no activity. Preserve the date of earlier results.
+
+### Account data and market data
+
+- Prove the workflow with two accounts the pilot investor checks regularly. Use one read-only broker connection and one activity CSV import. Choose the broker and CSV format after confirming the pilot accounts and verifying coverage. The pilot needs dated starting holdings and cash plus subsequent activity, including deposits, withdrawals, and trades. Confirm that each source can establish coverage through the reporting boundary and reconcile the derived holdings and cash against broker records.
+- Automatically fetch end-of-day market observations from built-in sources for the pilot's stocks, ETFs, crypto, and currency conversion. Qualify the exact listings, crypto pairs, and currencies held in the two accounts. Verify historical coverage, permitted use, observation times, and the treatment of market closures before selecting sources. Add sources as needed for coverage. Nestfolio chooses the sources by default and shows the observation date or time and source in holding details.
+- Validate the instrument, currency, reporting cutoff, and price basis before using observations in a result. Retain the source and actual observation date or time. Apply the eligible prior close for a verified closed session and mark an expected missing quote or rate as unavailable. Use the [activity-backed review workflow](#investor-workflow) for applicable evidence and import rules. Provider overrides and intraday results are deferred.
+
+### Daily pilot acceptance
+
+1. Reconcile one worked day across two accounts on desktop and phone. Ingest one account over the read-only connection and import the other from CSV. Use automatic market data and reconcile opening value, external cash flows, daily gain, and closing value to the fixture. Include a deposit and verify that it changes portfolio value without counting as investment gain.
+2. Hold the same instrument in both accounts. Verify its combined contribution, its account breakdown, and the price and FX evidence. Check that a transfer between the two accounts stays internal in the combined view and crosses the portfolio boundary in either single-account view.
+3. Delay one account update and verify that the dashboard identifies the stale account and labels each supported amount with its coverage. Restore the input and verify the combined results. Repeat with an expected missing price and verify the holding and source details explain the gap.
+4. Open the dashboard before the next daily result is ready and verify it shows the latest completed result with its date. Verify the read-only sample and private workspace isolation before inviting testers.
 
 ## Required research before implementation
 
@@ -19,7 +41,11 @@ Cover the path from source records to reported results:
 
 The research must cite its evidence, distinguish directly observed Parqet behavior from published documentation and unresolved details, and identify which Nestfolio modules and fixtures to reuse, adapt, or replace. Include reference cases for verifying financial parity. Keep the reuse decision open until the research is complete.
 
-## Investor workflow
+## Activity-backed month-end review
+
+The workflow below covers the broader historical review and reporting. The daily pilot has its own sources, default view, and acceptance criteria above.
+
+### Investor workflow
 
 1. **Start.** Offer **Explore sample** and **Add account**. The sample uses illustrative transactions and balances, real instruments and market history, and stays separate from personal accounts. Each tester has a private workspace.
 2. **Establish account history.** Support manual entry and a dated broker statement for confirming opening holdings and cash. Apply later activity after the opening boundary. Unknown acquisition cost leaves affected cost-basis gain figures unavailable. Market value and period performance each depend on their own evidence.
@@ -29,7 +55,7 @@ The research must cite its evidence, distinguish directly observed Parqet behavi
 
 Nestfolio records deposits, withdrawals, and trades that occurred at the broker. Use **Record deposit** for an existing deposit and **Review allocation drift** when that planning workflow is available. The broker executes transactions.
 
-## Starter assets and data
+### Starter assets and data
 
 | Asset | Ticker or currency |
 | --- | --- |
@@ -43,9 +69,9 @@ Nestfolio records deposits, withdrawals, and trades that occurred at the broker.
 
 Use the real instrument name, ticker, and verified mark consistently across the dashboard, holdings, import review, and transaction details. Use a fund mark when available or the issuer mark alongside the full fund name and ticker. Use distinct currency icons for EUR and USD cash.
 
-Use verified daily closing prices and dated exchange rates. Before inviting testers, verify coverage for all five securities and the required EUR/USD rates, including behavior around corporate actions and missing observations. Confirm the permitted use of the data and verify the dashboard explains any gaps that prevent a result.
+Use verified daily closing prices and dated exchange rates. For the broader review fixture, verify coverage for all five securities and the required EUR/USD rates, including behavior around corporate actions and missing observations. Confirm the permitted use of the data and verify the dashboard explains any gaps that prevent a result.
 
-## Dashboard and financial states
+### Dashboard and financial states
 
 Use the [dashboard reference image](dashboard-reference.png) for layout, the [interactive preview](../../previews/dashboard/index.html) for the selected treatment and interactions, and the [component CSS conventions](component-css.md) for implementation.
 
@@ -58,9 +84,9 @@ Use the [dashboard reference image](dashboard-reference.png) for layout, the [in
 - **Scope.** A transfer between two selected accounts stays inside their combined scope. With only one side selected, the transfer crosses the portfolio boundary and appears as an inflow or outflow for that account.
 - **Availability.** Evaluate each metric independently. A complete closing valuation can remain available when a return is unavailable. Explain the missing evidence near the affected result. Where holdings lack prices, identify the affected holdings and show supported amounts. Show the allocation ring only when the percentages are supported.
 
-The first design checkpoint is an interactive dashboard prototype using the reference and the starter assets. Review the month-end dashboard, a missing-price state, and the path from a chart point or holding card to its evidence on desktop and phone before connecting personal accounts.
+Use the interactive dashboard prototype for the broader month-end review. Use controlled fixtures to verify the month-end dashboard, a missing-price state, and the path from a chart point or holding card to its evidence on desktop and phone.
 
-## Pilot acceptance
+### Month-end review acceptance
 
 Run the same month-end review on desktop and phone:
 
@@ -72,5 +98,7 @@ Run the same month-end review on desktop and phone:
 6. Confirm another pilot workspace cannot access the first workspace’s accounts, ledger evidence, import receipts, or exports.
 
 ## After the pilot
+
+Expand broker connections and CSV coverage based on where the pilot's accounts are hardest to keep current. For historical snapshots, support importing dated holding quantities and cash by currency for an account and apply the same confirmation rules as manual entry.
 
 Use the [Parqet feature inventory](../../../Nestfolio/docs/research/parqet-research/04-feature-inventory.md) as the checklist for portfolio-tracker parity. Later stages can expand broker formats and sync, analytics, asset types, market research, watchlists, alerts, sharing, and exports including PDF. Consider calculators when they support a concrete investor task. Community, editorial, and an integration marketplace sit outside the initial roadmap. Revisit native apps once phone-specific needs are understood.
