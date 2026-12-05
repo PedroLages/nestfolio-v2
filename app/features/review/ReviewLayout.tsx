@@ -1,6 +1,8 @@
 import { Form, Link, NavLink, Outlet, useMatches } from 'react-router';
 import { DisplayPreferences } from './display.tsx';
 import { SelectionControls } from './SelectionControls.tsx';
+import { DayStepper } from '../today/DayCalendar.tsx';
+import type { todayView } from '../today/today-view.server.ts';
 import type { selectionView } from './selection-view.server.ts';
 import './review.css';
 
@@ -20,9 +22,13 @@ const pages = ['Today', 'Holdings', 'Activity', 'Accounts'].map((label) => ({
 export function ReviewLayout({ session, selection, profile }: Props) {
   const matches = useMatches();
   type Options = ReturnType<typeof selectionView>;
+  type Today = ReturnType<typeof todayView>;
   const leaf = matches.at(-1)?.loaderData as
-    { selection?: Options; view?: { selection: Options } } | undefined;
+    | { selection?: Options; today?: Today; view?: { selection: Options; today?: Today } }
+    | undefined;
   const resolved = leaf?.selection ?? leaf?.view?.selection;
+  const onToday = /\/today$/.test(matches.at(-1)?.pathname ?? '');
+  const calendar = onToday ? (leaf?.today ?? leaf?.view?.today)?.calendar : undefined;
   if (resolved) selection = '?' + new URLSearchParams({ day: resolved.day, accounts: resolved.scope });
   const base = session === 'sample' ? '/sample' : '';
   return (
@@ -56,7 +62,7 @@ export function ReviewLayout({ session, selection, profile }: Props) {
                 ))}
               </nav>
               <div className="review-header__spacer" />
-              {resolved && <SelectionControls options={resolved} />}
+              {calendar ? <DayStepper calendar={calendar} /> : resolved && <SelectionControls options={resolved} />}
               {controls}
               {session === 'sample' ? (
                 <Link className="sample-chip" to="/sign-in">

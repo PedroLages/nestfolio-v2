@@ -12,13 +12,11 @@ const DisplayContext = createContext<{
 const BalancesHidden = createContext(false);
 export function useBalanceText() {
   const hidden = useContext(BalancesHidden);
-  return (value: string) =>
-    hidden
-      ? value.replace(
-          /([+−]?)€[\d,]+(?:\.\d+)?/g,
-          (_, sign: string) => (sign === '+' ? '▲ ' : sign === '−' ? '▼ ' : '') + '••••',
-        )
-      : value;
+  // As on the boards: every euro amount becomes "€ ••••••"; ▲/▼ and percentages stay visible.
+  return (value: string) => (hidden ? value.replace(/[+−]?€[\d,]+(?:\.\d+)?/g, '€ ••••••') : value);
+}
+export function useBalancesHidden() {
+  return useContext(BalancesHidden);
 }
 
 function remember(name: string, value: string) {
@@ -60,6 +58,14 @@ export function DisplayControls() {
   }
   return (
     <div className="display-controls">
+      <button type="button" className="hide-balances" aria-label={hidden ? 'Show balances' : 'Hide balances'} onClick={toggle}>
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z" />
+          <circle cx="10" cy="10" r="2.6" />
+          {hidden && <path d="M3 17 17 3" strokeLinecap="round" />}
+        </svg>
+        {hidden ? 'Show' : 'Hide'}
+      </button>
       <fieldset className="theme-choices" role="radiogroup" aria-label="Theme" onKeyDown={keyboard}>
         {(['light', 'dark', 'system'] as const).map((choice) => (
           <label key={choice}>
@@ -101,9 +107,6 @@ export function DisplayControls() {
           </label>
         ))}
       </fieldset>
-      <button type="button" aria-pressed={hidden} onClick={toggle}>
-        {hidden ? 'Show balances' : 'Hide balances'}
-      </button>
     </div>
   );
 }

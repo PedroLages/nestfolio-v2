@@ -14,7 +14,7 @@ export function PortfolioPage({ view }: { view: View }) {
   const page = loc.pathname.split('/').at(-1);
   const [expanded, setExpanded] = useState(false);
   const [showOther, setShowOther] = useState(false);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(() => new URLSearchParams(loc.search).get('q') ?? '');
   const [filter, setFilter] = useState('All');
   const [order, setOrder] = useState<{ field: keyof Position; desc: boolean }>({
     field: 'value',
@@ -100,106 +100,7 @@ export function PortfolioPage({ view }: { view: View }) {
     });
   return (
     <>
-      {page === 'today' && (
-        <>
-          <div className="today-pair">
-            <TodayPage view={view.today} />
-            <aside className="review-card coverage-check">
-              <h2>What today’s numbers rest on</h2>
-              <p>
-                {selection.day} · {view.today.badge}
-              </p>
-              <dl className="evidence-list">
-                <dt>Opening and closing positions</dt>
-                <dd>
-                  {p.positions.length} holdings across {p.accounts.length} selected accounts
-                </dd>
-                <dt>Prices and exchange rates</dt>
-                <dd>{p.reasons.length ? p.reasons.join('; ') : 'Dated closing evidence is available.'}</dd>
-                <dt>External cash flows</dt>
-                <dd>
-                  {view.today.hero.kind === 'result'
-                    ? balance(view.today.hero.equation?.[1].value ?? 'See coverage')
-                    : 'Gain awaits supporting evidence.'}
-                </dd>
-              </dl>
-              {p.accounts.map((a) => (
-                <div className="ledger-row" key={a.slug}>
-                  <span>{a.name}</span>
-                  <small>
-                    {a.confirmed && a.confirmed >= selection.day
-                      ? 'Confirmed through ' + selection.day
-                      : 'Last confirmed ' + (a.confirmed ?? '—')}
-                  </small>
-                </div>
-              ))}
-              <Link to={link('accounts')}>Account sources</Link>
-            </aside>
-          </div>
-          {p.reasons.length > 0 && (
-            <aside className="review-card">
-              <h2>Coverage</h2>
-              {p.reasons.map((reason) => (
-                <p key={reason}>{reason}</p>
-              ))}
-              <Link to={link('accounts')}>Open source evidence</Link>
-            </aside>
-          )}
-          <section className="review-card">
-            <h2>What moved</h2>
-            {(expanded ? ranks : ranks.slice(0, 4)).map((row) => (
-              <div className="ledger-row" key={row.id}>
-                {holding(row)}
-                <strong>{balance(row.gain)}</strong>
-              </div>
-            ))}
-            {ranks.length > 4 && (
-              <button aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-                {expanded
-                  ? 'Show fewer holdings'
-                  : `${ranks.length - 4} more holdings · ${balance(p.remainder)}`}
-              </button>
-            )}
-          </section>
-          <div className="today-pair">
-            <section className="review-card">
-              <h2>Value against money invested</h2>
-              <p>
-                {p.first} – {p.day} · {balance(p.market)} market result · {p.periodReturn}
-              </p>
-              <svg
-                viewBox="0 0 600 130"
-                className="value-chart"
-                role="img"
-                aria-label="Closing value and money invested over completed reporting days"
-              >
-                <path d={p.chart.principal} className="invested-line" />
-                <path d={p.chart.value} className="value-line" />
-              </svg>
-              <p>Closing value · Money invested</p>
-            </section>
-            <section className="review-card">
-              <h2>Accounts</h2>
-              {p.accounts.map((a) => (
-                <div className="ledger-row" key={a.slug}>
-                  <Link
-                    to={
-                      loc.pathname.replace(/today$/, 'accounts') +
-                      '?' +
-                      new URLSearchParams({ day: selection.day, accounts: a.slug })
-                    }
-                  >
-                    {a.name}
-                  </Link>
-                  <span>
-                    {balance(a.value)} · {balance(a.day)}
-                  </span>
-                </div>
-              ))}
-            </section>
-          </div>
-        </>
-      )}
+      {page === 'today' && <TodayPage view={view.today} />}
       {page === 'holdings' && (
         <>
           <section className="page-intro">

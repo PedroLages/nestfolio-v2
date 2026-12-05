@@ -12,6 +12,7 @@ export type ReviewAccount = {
   name: string;
   monogram: string;
   sourceLabel: string;
+  sourceKind: 'connection' | 'csv_import';
   confirmedThrough: string | null;
 };
 export type ReviewWorkspace = {
@@ -65,7 +66,7 @@ export async function loadDailyReview(
 ): Promise<DailyReview> {
   const [{ rows: accounts }, { rows: sessions }, { rows: revisionRows }] = await Promise.all([
     db.query(
-      `select id, slug, name, monogram, confirmed_through as "confirmedThrough", source_label as "sourceLabel" from accounts where workspace_id = $1 order by position, name`,
+      `select id, slug, name, monogram, confirmed_through as "confirmedThrough", source_label as "sourceLabel", source_kind as "sourceKind" from accounts where workspace_id = $1 order by position, name`,
       [workspace.id],
     ),
     db.query(

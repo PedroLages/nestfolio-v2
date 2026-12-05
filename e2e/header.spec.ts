@@ -22,9 +22,10 @@ test('display controls follow the system, remember an override and mask money th
   await page.getByRole('button', { name: 'Hide balances' }).click();
   await expect(page.getByRole('main')).not.toContainText(/€[\d,]+/);
   await expect(page.getByTestId('gain')).toContainText('▲');
-  await expect(page.getByTestId('time-weighted-return')).toHaveText('+0.55%');
+  await expect(page.getByTestId('time-weighted-return')).toHaveText('▲ +0.55%');
+  await expect(page.getByTestId('gain')).toContainText('€ ••••••');
   await page.reload();
   await expect(page.getByRole('main')).not.toContainText(/€[\d,]+/);
   await page.getByRole('button', { name: 'Show balances' }).click();
-  await expect(page.getByTestId('gain')).toHaveText('+€422.80');
+  await expect(page.getByTestId('gain')).toHaveText(/\+€422\.80$/);
 });
