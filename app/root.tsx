@@ -17,7 +17,8 @@ const fontFaces = `
 `;
 
 export function loader({ request }: Route.LoaderArgs) {
-  return { theme: themeFromCookie(request.headers.get('Cookie')) };
+  const cookie = request.headers.get('Cookie');
+  return { theme: themeFromCookie(cookie), hidden: cookie?.split(/;\s*/).includes('nf-hide=1') ?? false };
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {

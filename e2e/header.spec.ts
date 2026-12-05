@@ -1,0 +1,30 @@
+import { expect, test } from '@playwright/test';
+
+test('display controls follow the system, remember an override and mask money throughout Today', async ({ page }) => {
+  await page.goto('/');
+  const dark = page.getByRole('radio', { name: 'Dark', exact: true });
+  await dark.check();
+  await page.reload();
+  await expect(dark).toBeChecked();
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(await background()).toBe('rgb(14, 16, 19)');
+  await dark.focus();
+  await page.keyboard.press('End');
+  await expect(page.getByRole('radio', { name: 'Match system' })).toBeChecked();
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect.poll(background).toBe('rgb(242, 243, 239)');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect.poll(background).toBe('rgb(14, 16, 19)');
+  await page.keyboard.press('Home');
+  await expect(page.getByRole('radio', { name: 'Light', exact: true })).toBeChecked();
+  await page.keyboard.press('ArrowRight');
+  await expect(dark).toBeChecked();
+  await page.getByRole('button', { name: 'Hide balances' }).click();
+  await expect(page.getByRole('main')).not.toContainText(/€[\d,]+/);
+  await expect(page.getByTestId('gain')).toContainText('▲');
+  await expect(page.getByTestId('time-weighted-return')).toHaveText('+0.55%');
+  await page.reload();
+  await expect(page.getByRole('main')).not.toContainText(/€[\d,]+/);
+  await page.getByRole('button', { name: 'Show balances' }).click();
+  await expect(page.getByTestId('gain')).toHaveText('+€422.80');
+});
