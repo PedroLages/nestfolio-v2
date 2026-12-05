@@ -1,12 +1,16 @@
 # Nestfolio · Daily Review v2 (prototype)
 
 ## Quick look
-Open `standalone.html` in any browser. It's a single file with fonts, logos and data built in.
+Open [Balance first](gain-first.html?hierarchy=balance) or [Gain first](gain-first.html) in a browser. Both use the same offline file with fonts, logos and data built in. The [original balance-first build](standalone.html) is also available.
 
 ## Source
 Open `index.html` to run the editable preview. It uses `../daily-review/fixtures.js`,
 Inter from `../dashboard/assets/`, and the instrument logos from
 `../../docs/design/style-guide/assets/Instruments/`.
+
+Open [the editable gain-first version](index.html?hierarchy=gain) to use the same source with the gain headline. Rebuild its offline file after editing with `python3 previews/daily-review-v2/build-gain-first.py` from the repository root.
+
+The [returning investor session sheet](INVESTOR-SESSION.md) has the four scenario links and a record for the participant's answers and first actions.
 
 ## Using it
 - The default sample has 11 investments across two accounts. **What moved** shows the four largest contributors by absolute EUR amount. **Holdings** opens the complete searchable, sortable list.
