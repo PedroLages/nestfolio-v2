@@ -41,4 +41,4 @@ Serve plain-HTML previews from the repo root: `python3 -m http.server 4173 --bin
 ## Tooling notes
 
 - `graft/` is a gitignored, regenerable repo map (`graft build`); `.ignore` re-admits it to ripgrep. Grep it or use `graft ask "<task>"` to locate code once source exists.
-- Issues live in GitHub `PedroLages/nestfolio-v2`; PRs are not a request surface. The only configured triage label is `ready-for-agent`.
+- Issues live in GitHub `PedroLages/nestfolio-v2`; PRs are not a request surface. Triage labels are the five defaults (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`); see `docs/agents/triage-labels.md`.

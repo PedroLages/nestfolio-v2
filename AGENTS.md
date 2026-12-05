@@ -12,8 +12,8 @@ Issues and specs live in GitHub Issues on `PedroLages/nestfolio-v2`. Before read
 
 ### Triage labels
 
-Before applying a triage label, see [Triage labels](docs/agents/triage-labels.md).
+The five default triage roles map to GitHub labels of the same name. Before applying a triage label, see [Triage labels](docs/agents/triage-labels.md).
 
 ### Domain docs
 
-Nestfolio v2 uses a single glossary and ADR directory. Before exploring a domain change, see [Domain docs](docs/agents/domain.md).
+Single-context: `GLOSSARY.md` stands in for `CONTEXT.md`, with decisions in `docs/adr/`. Before exploring a domain change, see [Domain docs](docs/agents/domain.md).
