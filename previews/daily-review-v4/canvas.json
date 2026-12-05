@@ -1,0 +1,872 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "ContributionField.dc.html": {
+   "h": 940,
+   "is_interactive": true,
+   "title": "What moved · interactive",
+   "w": 1280,
+   "x": 2460,
+   "y": 0
+  },
+  "ContributionFieldDark.dc.html": {
+   "h": 940,
+   "is_interactive": true,
+   "title": "What moved · interactive · dark",
+   "w": 1280,
+   "x": 2460,
+   "y": 1060
+  },
+  "Holdings.dc.html": {
+   "expand": "fill",
+   "h": 1800,
+   "is_interactive": true,
+   "title": "Holdings · desktop",
+   "w": 1440,
+   "x": 3820,
+   "y": 0
+  },
+  "HoldingsDark.dc.html": {
+   "expand": "fill",
+   "h": 1800,
+   "is_interactive": true,
+   "title": "Holdings · desktop · dark",
+   "w": 1440,
+   "x": 3820,
+   "y": 3060
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 2660,
+   "is_interactive": true,
+   "title": "Today · desktop",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "MainDark.dc.html": {
+   "expand": "fill",
+   "h": 2660,
+   "is_interactive": true,
+   "title": "Today · desktop · dark",
+   "w": 1440,
+   "x": 0,
+   "y": 3060
+  },
+  "Phone.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Today · phone",
+   "w": 390,
+   "x": 1520,
+   "y": 0
+  },
+  "PhoneConfirm.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Confirm a deposit · phone",
+   "w": 390,
+   "x": 1990,
+   "y": 0
+  },
+  "PhoneConfirmDark.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Confirm a deposit · phone · dark",
+   "w": 390,
+   "x": 1990,
+   "y": 3060
+  },
+  "PhoneDark.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Today · phone · dark",
+   "w": 390,
+   "x": 1520,
+   "y": 3060
+  },
+  "System.dc.html": {
+   "h": 1280,
+   "title": "Design language",
+   "w": 860,
+   "x": 1520,
+   "y": 964
+  },
+  "SystemDark.dc.html": {
+   "h": 1280,
+   "title": "Design language · dark",
+   "w": 860,
+   "x": 1520,
+   "y": 4024
+  },
+  "Activity.dc.html": {
+   "expand": "fill",
+   "h": 2200,
+   "is_interactive": true,
+   "title": "Activity · desktop",
+   "w": 1440,
+   "x": 5340,
+   "y": 0
+  },
+  "ActivityDark.dc.html": {
+   "expand": "fill",
+   "h": 2200,
+   "is_interactive": true,
+   "title": "Activity · desktop · dark",
+   "w": 1440,
+   "x": 5340,
+   "y": 3060
+  },
+  "Accounts.dc.html": {
+   "expand": "fill",
+   "h": 2520,
+   "is_interactive": true,
+   "title": "Accounts · desktop",
+   "w": 1440,
+   "x": 6860,
+   "y": 0
+  },
+  "AccountsDark.dc.html": {
+   "expand": "fill",
+   "h": 2520,
+   "is_interactive": true,
+   "title": "Accounts · desktop · dark",
+   "w": 1440,
+   "x": 6860,
+   "y": 3060
+  },
+  "Performance.dc.html": {
+   "expand": "fill",
+   "h": 2960,
+   "is_interactive": true,
+   "title": "Performance · desktop",
+   "w": 1440,
+   "x": 8380,
+   "y": 0
+  },
+  "PerformanceDark.dc.html": {
+   "expand": "fill",
+   "h": 2960,
+   "is_interactive": true,
+   "title": "Performance · desktop · dark",
+   "w": 1440,
+   "x": 8380,
+   "y": 3060
+  },
+  "SignIn.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1180,
+   "title": "Sign in · desktop",
+   "page": "auth",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SignInDark.dc.html": {
+   "x": 0,
+   "y": 1300,
+   "w": 1440,
+   "h": 1180,
+   "title": "Sign in · desktop · dark",
+   "page": "auth",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SignInCard.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 460,
+   "h": 720,
+   "title": "Component · SignInCard",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "AccountMenu.dc.html": {
+   "x": 2060,
+   "y": 0,
+   "w": 360,
+   "h": 340,
+   "title": "Component · AccountMenu",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "AuthPhone.dc.html": {
+   "x": 2500,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Component · AuthPhone",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "SampleBanner.dc.html": {
+   "x": 1520,
+   "y": 924,
+   "w": 1280,
+   "h": 56,
+   "title": "Component · SampleBanner",
+   "page": "auth"
+  },
+  "MainSample.dc.html": {
+   "x": 4480,
+   "y": 0,
+   "w": 1440,
+   "h": 2720,
+   "title": "Today · read-only sample",
+   "page": "auth",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AuthFlow.dc.html": {
+   "x": 1520,
+   "y": 1300,
+   "w": 2880,
+   "h": 1840,
+   "title": "Flow map · every path",
+   "page": "auth"
+  },
+  "PhoneAuthEntry.dc.html": {
+   "x": 0,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "01 · Entry",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthEntryDark.dc.html": {
+   "x": 0,
+   "y": 5064,
+   "w": 390,
+   "h": 844,
+   "title": "01 · Entry · dark",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthEmail.dc.html": {
+   "x": 470,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "02 · Email",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthEmailDark.dc.html": {
+   "x": 470,
+   "y": 5064,
+   "w": 390,
+   "h": 844,
+   "title": "02 · Email · dark",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthPasskey.dc.html": {
+   "x": 940,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "03 · Passkey prompt",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthPasskeyDark.dc.html": {
+   "x": 940,
+   "y": 5064,
+   "w": 390,
+   "h": 844,
+   "title": "03 · Passkey prompt · dark",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthCode.dc.html": {
+   "x": 1410,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "04 · Code",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthCodeDark.dc.html": {
+   "x": 1410,
+   "y": 5064,
+   "w": 390,
+   "h": 844,
+   "title": "04 · Code · dark",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthCodeError.dc.html": {
+   "x": 1880,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "05 · Wrong code",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthCodeErrorDark.dc.html": {
+   "x": 1880,
+   "y": 5064,
+   "w": 390,
+   "h": 844,
+   "title": "05 · Wrong code · dark",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthLocked.dc.html": {
+   "x": 2350,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "06 · Too many attempts",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthLockedDark.dc.html": {
+   "x": 2350,
+   "y": 5064,
+   "w": 390,
+   "h": 844,
+   "title": "06 · Too many attempts · dark",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthCreatePasskey.dc.html": {
+   "x": 2820,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "07 · Offer a passkey",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthCreatePasskeyDark.dc.html": {
+   "x": 2820,
+   "y": 5064,
+   "w": 390,
+   "h": 844,
+   "title": "07 · Offer a passkey · dark",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthEmpty.dc.html": {
+   "x": 3290,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "08 · Empty workspace",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthEmptyDark.dc.html": {
+   "x": 3290,
+   "y": 5064,
+   "w": 390,
+   "h": 844,
+   "title": "08 · Empty workspace · dark",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthAdd.dc.html": {
+   "x": 3760,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "09 · Add account",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthAddDark.dc.html": {
+   "x": 3760,
+   "y": 5064,
+   "w": 390,
+   "h": 844,
+   "title": "09 · Add account · dark",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthConsent.dc.html": {
+   "x": 4230,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "10 · Connection consent",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthConsentDark.dc.html": {
+   "x": 4230,
+   "y": 5064,
+   "w": 390,
+   "h": 844,
+   "title": "10 · Connection consent · dark",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthSyncing.dc.html": {
+   "x": 4700,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "11 · Syncing",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthSyncingDark.dc.html": {
+   "x": 4700,
+   "y": 5064,
+   "w": 390,
+   "h": 844,
+   "title": "11 · Syncing · dark",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthCsvMap.dc.html": {
+   "x": 5170,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "12 · CSV column mapping",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthCsvMapDark.dc.html": {
+   "x": 5170,
+   "y": 5064,
+   "w": 390,
+   "h": 844,
+   "title": "12 · CSV column mapping · dark",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthCsvPreview.dc.html": {
+   "x": 5640,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "13 · CSV preview",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthCsvPreviewDark.dc.html": {
+   "x": 5640,
+   "y": 5064,
+   "w": 390,
+   "h": 844,
+   "title": "13 · CSV preview · dark",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthAwaiting.dc.html": {
+   "x": 6110,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "14 · Awaiting first data",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthAwaitingDark.dc.html": {
+   "x": 6110,
+   "y": 5064,
+   "w": 390,
+   "h": 844,
+   "title": "14 · Awaiting first data · dark",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthSessionEnded.dc.html": {
+   "x": 6580,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "15 · Session ended",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthSessionEndedDark.dc.html": {
+   "x": 6580,
+   "y": 5064,
+   "w": 390,
+   "h": 844,
+   "title": "15 · Session ended · dark",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthMenu.dc.html": {
+   "x": 7050,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "16 · Account menu",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "PhoneAuthMenuDark.dc.html": {
+   "x": 7050,
+   "y": 5064,
+   "w": 390,
+   "h": 844,
+   "title": "16 · Account menu · dark",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "expand": "fill",
+   "h": 2960,
+   "is_interactive": true,
+   "title": "Settings · desktop",
+   "w": 1440,
+   "x": 9900,
+   "y": 0
+  },
+  "SettingsDark.dc.html": {
+   "expand": "fill",
+   "h": 2960,
+   "is_interactive": true,
+   "title": "Settings · desktop · dark",
+   "w": 1440,
+   "x": 9900,
+   "y": 3060
+  },
+  "SignInPhoneQR.dc.html": {
+   "x": 6640,
+   "y": 0,
+   "w": 1280,
+   "h": 1420,
+   "title": "Sign in · phone passkey (QR) · desktop",
+   "page": "auth",
+   "is_interactive": true,
+   "expand": "fill"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-05T01:50:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "dark-title",
+  "field-title",
+  "cal-desktop",
+  "cal-phone",
+  "theme-switch",
+  "holdings-title",
+  "holdings-how",
+  "activity-title",
+  "activity-how",
+  "accounts-title",
+  "accounts-how",
+  "performance-title",
+  "performance-how",
+  "auth-title",
+  "auth-comp-title",
+  "auth-sample-title",
+  "auth-phone-title",
+  "auth-phone-dark-title",
+  "auth-how",
+  "auth-decisions",
+  "auth-flow-how",
+  "auth-phone-how",
+  "auth-sample-how",
+  "settings-title",
+  "settings-how",
+  "header-bell",
+  "auth-phone-qr"
+ ],
+ "notes": {
+  "cal-desktop": {
+   "fill": "orange",
+   "text": "Day picker. Both dates (the header pill and the eyebrow in the dark card) open one calendar. Each closed day shows its result in whole euros: ▲ gain, ▼ loss. Striped days had no prices (weekend, US holiday). The dashed amber day is still closing and can't be opened. Grey days are before tracking or not closed yet; focus one and the box under the grid says why. The ‹ › arrows and the ← → keys jump straight to days you can open. Picking a day redraws the whole page for that day: 2 Dec has full detail, 1 Dec and 30 Nov show real totals and say what's missing.",
+   "w": 560,
+   "x": 0,
+   "y": -820
+  },
+  "cal-phone": {
+   "fill": "orange",
+   "text": "Phone, now working: swipe the dark card sideways to change day (it resists where there's no day to go to). The ‹ › buttons under it do the same with a tap. Tap the date for the calendar sheet, or the account button for the account sheet. The 'What moved' block is the real interactive one; tap a block or a row for details.",
+   "w": 390,
+   "x": 1520,
+   "y": -640
+  },
+  "dark-title": {
+   "kind": "title1",
+   "maxW": 2380,
+   "text": "Dark theme",
+   "w": 240,
+   "x": 0,
+   "y": 2820
+  },
+  "field-title": {
+   "kind": "title1",
+   "maxW": 1280,
+   "text": "What moved · motion and interaction",
+   "w": 240,
+   "x": 2460,
+   "y": -300
+  },
+  "holdings-how": {
+   "fill": "blue",
+   "text": "Holdings, new. Reached from the Holdings tab on Today (and back with Today). Every number is computed from the fixtures: quantity × closing price × USD/EUR 0.80, so it always adds up to the €77,928.40 on Today, and the day and since-30-Nov returns use the same method. The bar shows where the money sits. Click a holding to see which accounts hold it, the three closes on record and how its value is worked out. Columns sort, the filter and search narrow the list, and the total row then says Shown. There's no cost basis in the data, so total return says so instead of guessing. Hide balances masks euros and keeps percentages. Under 860px wide the table keeps holding, value and day.",
+   "w": 560,
+   "x": 3820,
+   "y": -820
+  },
+  "holdings-title": {
+   "kind": "title1",
+   "maxW": 1440,
+   "text": "Holdings",
+   "w": 240,
+   "x": 3820,
+   "y": -300
+  },
+  "theme-switch": {
+   "fill": "blue",
+   "text": "Colour theme, new: the three round buttons at the right of the header pick Light, Dark or Match system (follows your Mac or phone setting, and changes live if you switch it). Arrow keys move between them. The whole page swaps, What moved included, using exactly the dark colours already approved. The dark board below is now this same page opened in Dark, so the two can't drift apart.",
+   "w": 480,
+   "x": 640,
+   "y": -820
+  },
+  "activity-title": {
+   "kind": "title1",
+   "maxW": 1440,
+   "text": "Activity",
+   "w": 240,
+   "x": 5340,
+   "y": -300
+  },
+  "activity-how": {
+   "fill": "blue",
+   "w": 560,
+   "x": 5340,
+   "y": -820,
+   "text": "Activity, new. Reached from the Activity tab on Today and Holdings. It answers one question: how much of the change is money you moved, and how much is the market? The headline says it in a sentence (since 30 Nov you added €1,000.00, the market added €714.20, so 58% of the growth is your own money). The bars split each day the same way: striped violet is money moved, green or red is the market. Below, every event day by day: the deposit, the €300 transfer (one matched row across all accounts, money in or out when you pick one account), each day's result, and 3 Dec still closing. Open any row for its source IDs, cash before and after, and the sum that gets to the close. The cards at the bottom show states from other fixture scenarios: an unconfirmed deposit, a sale, an empty workspace."
+  },
+  "accounts-title": {
+   "kind": "title1",
+   "maxW": 1440,
+   "text": "Accounts",
+   "w": 240,
+   "x": 6860,
+   "y": -300
+  },
+  "accounts-how": {
+   "fill": "blue",
+   "w": 560,
+   "x": 6860,
+   "y": -820,
+   "text": "Accounts, new. Reached from the Accounts tab on Today, Holdings and Activity. It answers: where does each account's number come from, and can I trust it today? The dark panel gives the total (€77,928.40), what needs you (nothing right now) and how the money splits between the two accounts. Each account card shows its value, its day, and since 30 Nov the same split as Activity: striped violet is money you moved, green or red is the market. Brokerage is up €1,948.45, but two thirds of that is your own money; Retirement is €234.25 lower yet lost nothing, because €300 went to Brokerage. Open Source and evidence for where the data comes from, the references, cash at each close and the sum that gives the close. Side by side puts both accounts and the total in one table; Every close on record shows each close and that 3 Dec is still closing. The cards at the bottom show what an account looks like when it isn't up to date, each from a named fixtures scenario: stale import, missing price, missing rate, unconfirmed deposit, first connection, private workspace, empty, signed out."
+  },
+  "performance-title": {
+   "kind": "title1",
+   "maxW": 1440,
+   "text": "Performance",
+   "w": 240,
+   "x": 8380,
+   "y": -300
+  },
+  "performance-how": {
+   "fill": "blue",
+   "w": 560,
+   "x": 8380,
+   "y": -820,
+   "text": "Performance. Reached from the Performance tab on every page. It answers two questions that sound alike: how did my investments do, and how did my money do? They differ whenever you add or take out money. Time-weighted ignores when money moved, so it's the one to compare with a benchmark; money-weighted counts it. Over 1Y: +19.89% against +19.04%, because most of your deposits came after the strong first half and missed it. Value over time: the striped violet band between the two lines is money you moved, never performance; the marks under it are each deposit and the August withdrawal. Against benchmarks: pick 2 to 4 of S&P 500, Nasdaq-100, MSCI World, Semiconductors, US bonds and Gold; each gets its own small chart against your line, on one shared scale, with the gap in points. Worst fall: −10.06% from 17 Feb to 7 Apr, back by 28 Apr. Contribution by holding adds up to the time-weighted return. Hide balances masks euros, keeps percentages. Nothing under a year is annualised. History before 30 Nov is generated sample data (not marked on the page)."
+  },
+  "auth-title": {
+   "x": 0,
+   "y": -300,
+   "text": "Sign in · desktop",
+   "kind": "title1",
+   "maxW": 1440,
+   "w": 240,
+   "page": "auth"
+  },
+  "auth-comp-title": {
+   "x": 1520,
+   "y": -300,
+   "text": "Components",
+   "kind": "title1",
+   "maxW": 1370,
+   "w": 240,
+   "page": "auth"
+  },
+  "auth-sample-title": {
+   "x": 4480,
+   "y": -300,
+   "text": "Sample mode",
+   "kind": "title1",
+   "maxW": 1440,
+   "w": 240,
+   "page": "auth"
+  },
+  "auth-phone-title": {
+   "x": 0,
+   "y": 3500,
+   "text": "Phone flow · press Play on 01 to walk it",
+   "kind": "title1",
+   "maxW": 7440,
+   "w": 240,
+   "page": "auth"
+  },
+  "auth-phone-dark-title": {
+   "x": 0,
+   "y": 4764,
+   "text": "Phone flow · dark",
+   "kind": "title1",
+   "maxW": 7440,
+   "w": 240,
+   "page": "auth"
+  },
+  "auth-how": {
+   "x": -640,
+   "y": 0,
+   "w": 560,
+   "fill": "blue",
+   "text": "Sign in, desktop. One page runs the whole thing: sign in, create a workspace, add the first account. The card on the right is the same SignInCard every screen uses. Try it: Sign in, type any email, Continue, then Continue in the device prompt (or Use a code instead). Any 6 digits sign in; 000000 is a wrong code, and five of those pause code sign-in for 15 minutes with a live countdown. The strip at the bottom starts the card from any state: session ended, wrong code, expired code, too many attempts, no passkey, offline, create workspace, first account. Once you are in, the header swaps the Signed out chip for the account menu. Esc or Back never loses the email you typed.",
+   "page": "auth"
+  },
+  "auth-decisions": {
+   "x": -640,
+   "y": 820,
+   "w": 560,
+   "fill": "blue",
+   "text": "Decisions. No passwords anywhere: passkey first, a 6-digit email code as the fallback, Apple and Google as plain labelled buttons (no logos we could not draw faithfully). We never say whether an email has an account: \"If there’s a workspace for this email, we’ve sent a code.\" Every auth screen ends with the same line: Nestfolio only reads your accounts; it can’t trade or move money. Explore sample needs no account and is on the entry, locked, empty-workspace and session-ended screens. After sign-in you land where you were: the page and the day, not Today by default. Errors are the loss colour plus an icon plus words, announced, and focus moves to the field. Waiting (device prompt, broker hand-off, first close) is graphite with a dashed edge, never amber. No real names or emails: you@example.com.",
+   "page": "auth"
+  },
+  "auth-flow-how": {
+   "x": 6000,
+   "y": 900,
+   "w": 560,
+   "fill": "blue",
+   "text": "Flow map. Every path and where each error goes back to. Red-edged cards are errors; dashed are waits; ink cards are where you land. Wrong code returns to the code with attempts left; an expired code returns to the code once a new one is sent; the fifth wrong code pauses code sign-in but the sample and your passkey still work; offline keeps you on the same step with your email kept. The passkey on your phone (QR) has its own path on the right: from the passkey prompt or No passkey here, to Signed in, Add a passkey here?, then the same page and day; its two errors go back to the QR or to a code.",
+   "page": "auth"
+  },
+  "auth-phone-how": {
+   "x": -640,
+   "y": 3800,
+   "w": 560,
+   "fill": "blue",
+   "text": "Phone flow, 390 × 844. Each screen is the same card at phone size inside AuthPhone. The buttons are prototype links, so Play walks it: Entry → Sign in → Email → passkey prompt (Use a code → Code → Wrong code → Too many attempts), or Create workspace → Offer a passkey → Empty workspace → Add account → Connection consent → Syncing → Awaiting first data → Today. Add account with CSV import goes to column mapping → preview → Awaiting. Session ended signs you back in to where you were. 16 is the account menu: Sign out asks once, says nothing is lost, and lands on the entry. Create workspace uses the same email and code screens as sign in (the desktop page shows them in create mode).",
+   "page": "auth"
+  },
+  "auth-sample-how": {
+   "x": 6000,
+   "y": 0,
+   "w": 560,
+   "fill": "blue",
+   "text": "Sample mode. Explore sample opens Today with session = sample: a slim ink banner says you are looking at a read-only sample with Create workspace, and the header shows a Read-only sample chip and Sign in instead of the account menu. Today, Holdings, Activity and Accounts all have this session switch (Tweaks); signed in is the default, so their figures and layout are unchanged. Signed in, the header has the account menu beside Hide balances: Private workspace, you@example.com, Sign out with a confirm.",
+   "page": "auth"
+  },
+  "settings-title": {
+   "kind": "title1",
+   "maxW": 1440,
+   "text": "Settings",
+   "w": 240,
+   "x": 9900,
+   "y": -300
+  },
+  "settings-how": {
+   "fill": "blue",
+   "w": 560,
+   "x": 9900,
+   "y": -820,
+   "text": "Settings, new. Reached from the avatar menu (Settings) and the bell (Notification settings) on every page. Six sections, with a sticky list on the left: Profile (display name drives the avatar letters, workspace name, email change by code, time zone, which sets when day results arrive), Sign-in & security (passkeys, emailed codes, devices; no password anywhere), Connected accounts (sync, source and evidence, disconnect or remove with a plain consequence), Notifications (in app or email per kind; \"Something needs you\" can't be switched off in app; quiet hours for email), Display (theme, shared with the header switch; hide balances on open; opening page and account; number format with your real total as the preview) and Data & privacy (exports, what's kept, delete workspace by typing its name). Every change confirms in the Saved chip at the top."
+  },
+  "header-bell": {
+   "fill": "blue",
+   "w": 560,
+   "x": 10540,
+   "y": -820,
+   "text": "Header, changed on every page: a notifications bell and an avatar now sit after the theme switch. The bell shows a count (a number, not just a dot) and opens the six real events from the fixtures, newest first: Thu 3 Dec still closing (graphite, dashed), Wed 2 Dec and Tue 1 Dec closes, the LINK-042 deposit, Brokerage cash below zero, tracking started. Two are new; opening one or Mark all read clears them. Hide balances masks the euros there too. The avatar replaces the 'Private workspace' button and opens the same menu, now with Settings and Connected accounts above Sign out."
+  },
+  "auth-phone-qr": {
+   "x": 6640,
+   "y": 1540,
+   "w": 560,
+   "fill": "blue",
+   "page": "auth",
+   "text": "Why the browser’s passkey QR, not our own “scan to sign in” code. A custom QR login is phishable: an attacker opens the real Nestfolio sign-in, shows you its QR on a fake page, and you approve their session from your phone (QR login hijacking). Nothing ties the code to the page you are looking at. The browser’s passkey QR (cross-device, FIDO hybrid) is different on two counts: the phone signs only for the site address the browser reports, so a look-alike domain gets nothing, and the phone must reach this computer over Bluetooth, so a relayed QR from across the internet fails. We never draw that QR; the board shows a labelled mock of the browser’s own window, the same way “Your device asks” mocks the passkey prompt. It only appears on a computer: on a phone the passkey is already on the phone, so the phone screens are unchanged. Errors: “Couldn’t reach your phone” (Bluetooth off or too far) and “Cancelled on your phone”, each with Try again and a code by email; offline keeps the email. After signing in this way we offer “Add a passkey on this computer too” once, then return to the same page and day. Later, a custom QR pairing makes sense only for a desktop or TV app paired with a phone app that is already signed in, and then only with number matching on both screens."
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Phone.dc.html",
+  "PhoneConfirm.dc.html",
+  "System.dc.html",
+  "MainDark.dc.html",
+  "PhoneDark.dc.html",
+  "PhoneConfirmDark.dc.html",
+  "SystemDark.dc.html",
+  "ContributionField.dc.html",
+  "ContributionFieldDark.dc.html",
+  "Holdings.dc.html",
+  "HoldingsDark.dc.html",
+  "Activity.dc.html",
+  "ActivityDark.dc.html",
+  "Accounts.dc.html",
+  "AccountsDark.dc.html",
+  "Performance.dc.html",
+  "PerformanceDark.dc.html",
+  "Settings.dc.html",
+  "SettingsDark.dc.html",
+  "SignIn.dc.html",
+  "SignInDark.dc.html",
+  "SignInCard.dc.html",
+  "AccountMenu.dc.html",
+  "AuthPhone.dc.html",
+  "SampleBanner.dc.html",
+  "MainSample.dc.html",
+  "AuthFlow.dc.html",
+  "PhoneAuthEntry.dc.html",
+  "PhoneAuthEntryDark.dc.html",
+  "PhoneAuthEmail.dc.html",
+  "PhoneAuthEmailDark.dc.html",
+  "PhoneAuthPasskey.dc.html",
+  "PhoneAuthPasskeyDark.dc.html",
+  "PhoneAuthCode.dc.html",
+  "PhoneAuthCodeDark.dc.html",
+  "PhoneAuthCodeError.dc.html",
+  "PhoneAuthCodeErrorDark.dc.html",
+  "PhoneAuthLocked.dc.html",
+  "PhoneAuthLockedDark.dc.html",
+  "PhoneAuthCreatePasskey.dc.html",
+  "PhoneAuthCreatePasskeyDark.dc.html",
+  "PhoneAuthEmpty.dc.html",
+  "PhoneAuthEmptyDark.dc.html",
+  "PhoneAuthAdd.dc.html",
+  "PhoneAuthAddDark.dc.html",
+  "PhoneAuthConsent.dc.html",
+  "PhoneAuthConsentDark.dc.html",
+  "PhoneAuthSyncing.dc.html",
+  "PhoneAuthSyncingDark.dc.html",
+  "PhoneAuthCsvMap.dc.html",
+  "PhoneAuthCsvMapDark.dc.html",
+  "PhoneAuthCsvPreview.dc.html",
+  "PhoneAuthCsvPreviewDark.dc.html",
+  "PhoneAuthAwaiting.dc.html",
+  "PhoneAuthAwaitingDark.dc.html",
+  "PhoneAuthSessionEnded.dc.html",
+  "PhoneAuthSessionEndedDark.dc.html",
+  "PhoneAuthMenu.dc.html",
+  "PhoneAuthMenuDark.dc.html",
+  "SignInPhoneQR.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "review",
+   "name": "Daily Review"
+  },
+  {
+   "id": "auth",
+   "name": "Sign in & onboarding"
+  }
+ ],
+ "title": "Nestfolio — Daily Review redesign"
+}

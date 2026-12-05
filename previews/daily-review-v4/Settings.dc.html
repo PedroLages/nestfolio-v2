@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nestfolio · Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F3EF}
+body:has(.nf[data-theme="dark"]){background:#0E1013;color-scheme:dark}
+.nf{--p-0a7a52:#0A7A52;--p-0e1013:#0E1013;--p-3d424a:#3D424A;--p-5b616b:#5B616B;--p-b8300a:#B8300A;--p-e3e5df:#E3E5DF;--p-eef0ea:#EEF0EA;--p-f2f3ef:#F2F3EF;--p-f7f8f5:#F7F8F5;--p-ffffff:#FFFFFF;--p-glass86:rgba(242,243,239,.86);--p-edge:#858B94;--p-track:#C9CCC4;--p-errbg:#FBEDE8}
+.nf[data-theme="dark"]{--p-0a7a52:#3ECF8E;--p-0e1013:#F4F5F1;--p-3d424a:#D5D8DD;--p-5b616b:#A9AEB6;--p-b8300a:#FF5E45;--p-e3e5df:#2A2E35;--p-eef0ea:#23272E;--p-f2f3ef:#0E1013;--p-f7f8f5:#1C1F25;--p-ffffff:#16191E;--p-glass86:rgba(14,16,19,.86);--p-edge:#6B717B;--p-track:#4A515C;--p-errbg:#2A1714}
+a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
+.nf button,.nf input,.nf select{font:inherit;color:inherit}
+.nf button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.nf button:focus-visible,.nf a:focus-visible,.nf input:focus-visible,.nf select:focus-visible{outline:2px solid var(--p-0e1013);outline-offset:2px;border-radius:10px}
+.nf .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum","ss01"}
+.nf .mono{font-family:'Geist Mono',monospace}
+.nf .thm{transition:background-color 120ms,color 120ms}.nf .thm[aria-checked="false"]:hover{background:var(--p-f2f3ef);color:var(--p-0e1013)}
+.nf .seg-btn[aria-checked="false"]:hover{background:var(--p-f2f3ef)}
+.nf .snav{transition:background-color 120ms,color 120ms}.nf .snav[aria-current="false"]:hover{background:var(--p-ffffff);color:var(--p-0e1013)}
+.nf .ghost{transition:background-color 120ms}.nf .ghost:not([disabled]):hover{background:var(--p-f7f8f5)}
+.nf .upl:focus-within{outline:2px solid var(--p-0e1013);outline-offset:2px}
+.nf .upl:hover{background:var(--p-f7f8f5)}
+.nf .field{box-sizing:border-box;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--p-edge);background:var(--p-ffffff);color:var(--p-0e1013);outline:0;width:100%}
+.nf .field[readonly]{background:var(--p-f7f8f5);border-color:var(--p-e3e5df)}
+.nf .field::placeholder{color:var(--p-5b616b)}
+.nf .sw{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;flex:none}
+.nf .sw .track{width:40px;height:24px;border-radius:12px;background:var(--p-track);position:relative;transition:background-color 140ms}
+.nf .sw .knob{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:9px;background:#FFFFFF;box-shadow:0 1px 2px rgba(14,16,19,.3);transition:transform 140ms}
+.nf .sw[aria-checked="true"] .track{background:var(--p-0e1013)}
+.nf .sw[aria-checked="true"] .knob{transform:translateX(16px);background:var(--p-f2f3ef)}
+.nf .sw[aria-disabled="true"]{cursor:not-allowed}.nf .sw[aria-disabled="true"] .track{opacity:.55}
+.nf .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:14px 0;border-top:1px solid var(--p-eef0ea)}
+.nf .row:first-child{border-top:0}
+.nf .ngrid{display:grid;grid-template-columns:minmax(0,1fr) 88px 88px;gap:0 8px;align-items:center}
+@media (max-width: 860px){
+.nf header{position:static !important}
+.nf .wrap{padding-left:16px !important;padding-right:16px !important}
+.nf .card{padding-left:16px !important;padding-right:16px !important}
+.nf .layout{grid-template-columns:minmax(0,1fr) !important}
+.nf .side{position:static !important;flex-direction:row !important;overflow-x:auto;padding-bottom:4px}
+.nf .side .snav{flex:none}
+.nf .side .side-note{display:none !important}
+.nf .row{grid-template-columns:minmax(0,1fr)}
+.nf .row .sw{justify-self:start}
+.nf .ngrid{grid-template-columns:minmax(0,1fr) 64px 64px}
+.nf .two{grid-template-columns:minmax(0,1fr) !important}
+}
+@media (prefers-reduced-motion: reduce){.nf *{animation-duration:1ms !important;transition-duration:1ms !important}}
+</style>
+</helmet>
+<div class="nf" data-theme="{{themeName}}" style="min-height: 100vh; background: var(--p-f2f3ef); color: var(--p-0e1013); font-family: Geist, Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+
+  <header style="position: sticky; top: 0; z-index: 20; background: var(--p-glass86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--p-e3e5df)">
+    <div class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--p-0e1013)">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" style="fill: var(--p-0e1013)"></rect><path d="M8 19V10.5c1.6-2.3 3.4-1.6 5.6.8l4.8 6.6c1.8 2.2 3 1.5 3-1.1V9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--p-f2f3ef)"></path></svg>
+        <span style="font-weight: 650; font-size: 16px; letter-spacing: -0.02em">Nestfolio</span>
+      </a>
+      <nav aria-label="Primary" style="display: flex; gap: 2px; flex-wrap: wrap">
+        <a href="Main.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Today</a>
+        <a href="Holdings.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Holdings</a>
+        <a href="Activity.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Activity</a>
+        <a href="Accounts.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Accounts</a>
+        <a href="Performance.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Performance</a>
+      </nav>
+      <div style="flex: 1 1 20px"></div>
+      <button onClick="{{togglePrivacy}}" aria-pressed="{{hiddenStr}}" aria-label="Hide balances" style="height: 40px; padding: 0 12px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: flex; align-items: center; gap: 8px; font-weight: 540">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z" fill="none" stroke="currentColor" stroke-width="1.6"></path><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle></svg>{{privacyLabel}}
+      </button>
+      <div role="radiogroup" aria-label="Colour theme" onKeyDown="{{onThemeKey}}" style="display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df)">
+        <sc-for list="{{themes}}" as="m" hint-placeholder-count="3">
+          <button id="{{m.id}}" class="thm" role="radio" aria-checked="{{m.on}}" aria-label="{{m.label}}" title="{{m.label}}" tabIndex="{{m.tab}}" onClick="{{m.pick}}" style="width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: {{m.bg}}; color: {{m.fg}}">
+            <sc-if value="{{m.isLight}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></sc-if>
+            <sc-if value="{{m.isDark}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg></sc-if>
+            <sc-if value="{{m.isAuto}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 2.2a5.8 5.8 0 0 1 0 11.6Z" fill="currentColor"></path></svg></sc-if>
+          </button>
+        </sc-for>
+      </div>
+      <dc-import name="AccountMenu" session="signed-in" theme="{{themeName}}" hide="{{hiddenStr}}" photo="{{photo}}" initials="{{initials}}" hint-size="140px,40px"></dc-import>
+    </div>
+  </header>
+
+  <main class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 28px 32px 72px; display: grid; gap: 24px">
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between">
+      <div style="min-width: 0">
+        <p class="mono" style="margin: 0 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--p-5b616b)">Settings · Private workspace</p>
+        <h1 style="margin: 0; font-size: 44px; font-weight: 560; letter-spacing: -0.035em; line-height: 1.05">Settings</h1>
+        <p style="margin: 8px 0 0; font-size: 14px; color: var(--p-3d424a)">Changes save as you make them and apply on every device you sign in on.</p>
+      </div>
+      <p role="status" aria-live="polite" class="num" style="margin: 0; min-height: 36px; padding: 0 12px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--p-3d424a)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.4 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{savedText}}</p>
+    </div>
+
+    <div class="layout" style="display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 32px; align-items: start">
+
+      <nav aria-label="Settings sections" class="side" style="position: sticky; top: 92px; display: flex; flex-direction: column; gap: 2px">
+        <sc-for list="{{sections}}" as="s" hint-placeholder-count="6">
+          <button class="snav" onClick="{{s.go}}" aria-current="{{s.cur}}" style="min-height: 44px; padding: 0 12px; border-radius: 12px; display: flex; align-items: center; gap: 10px; font-weight: {{s.weight}}; color: {{s.fg}}; background: {{s.bg}}; box-shadow: {{s.ring}}">
+            <span aria-hidden="true" style="width: 18px; display: grid; place-items: center">
+              <sc-if value="{{s.iProfile}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="5.6" r="2.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M2.8 14c.7-2.8 2.8-4.2 5.2-4.2s4.5 1.4 5.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></sc-if>
+              <sc-if value="{{s.iSecurity}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 20 20"><circle cx="7" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10.6 10h6.4M14.5 10v2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></sc-if>
+              <sc-if value="{{s.iAccounts}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 20 20"><rect x="2.8" y="4.5" width="14.4" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M2.8 8.3h14.4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></sc-if>
+              <sc-if value="{{s.iNotify}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 20 20"><path d="M5 8.2a5 5 0 0 1 10 0c0 3.6 1.4 5.1 2 5.8H3c.6-.7 2-2.2 2-5.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8.2 16.6a1.9 1.9 0 0 0 3.6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></sc-if>
+              <sc-if value="{{s.iDisplay}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 2.2a5.8 5.8 0 0 1 0 11.6Z" fill="currentColor"></path></svg></sc-if>
+              <sc-if value="{{s.iData}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16"><ellipse cx="8" cy="3.8" rx="5.2" ry="1.9" fill="none" stroke="currentColor" stroke-width="1.5"></ellipse><path d="M2.8 3.8v8.4c0 1 2.3 1.9 5.2 1.9s5.2-.9 5.2-1.9V3.8M2.8 8c0 1 2.3 1.9 5.2 1.9s5.2-.9 5.2-1.9" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></sc-if>
+            </span>
+            <span style="white-space: nowrap">{{s.label}}</span>
+          </button>
+        </sc-for>
+        <p class="side-note" style="margin: 16px 12px 0; font-size: 12.5px; color: var(--p-5b616b)">Nestfolio only reads your accounts. It can't trade or move money.</p>
+      </nav>
+
+      <div style="display: grid; gap: 20px; min-width: 0">
+
+        <!-- Profile -->
+        <section id="set-profile" aria-labelledby="h-profile" class="card" tabIndex="-1" style="background: var(--p-ffffff); border-radius: 20px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 24px 28px; outline: none; scroll-margin-top: 92px">
+          <h2 id="h-profile" style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em">Profile</h2>
+          <p style="margin: 4px 0 18px; font-size: 13.5px; color: var(--p-5b616b)">How Nestfolio shows you, and the clock it uses for each close.</p>
+          <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid var(--p-eef0ea)">
+            <div style="position: relative; flex: none; width: 80px; height: 80px">
+              <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{ false }}">
+                <img src="{{photo}}" alt="Your profile picture" style="width: 80px; height: 80px; border-radius: 40px; object-fit: cover; display: block; box-shadow: 0 0 0 1px var(--p-e3e5df)">
+              </sc-if>
+              <sc-if value="{{noPhoto}}" hint-placeholder-val="{{ true }}">
+                <span aria-hidden="true" style="width: 80px; height: 80px; border-radius: 40px; background: var(--p-0e1013); color: var(--p-f2f3ef); display: grid; place-items: center; font-size: 28px; font-weight: 650; letter-spacing: .01em">{{initials}}</span>
+              </sc-if>
+              <sc-if value="{{photoBusy}}" hint-placeholder-val="{{ false }}">
+                <span aria-hidden="true" style="position: absolute; inset: 0; border-radius: 40px; border: 2px dashed var(--p-5b616b); background: var(--p-glass86)"></span>
+              </sc-if>
+            </div>
+            <div style="display: grid; gap: 8px; min-width: 0; flex: 1 1 260px">
+              <div style="display: grid; gap: 2px">
+                <b style="font-size: 16px; font-weight: 600; overflow-wrap: anywhere">{{displayName}}</b>
+                <span style="font-size: 13px; color: var(--p-5b616b)">{{avatarNote}}</span>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+                <label class="ghost upl" style="position: relative; min-height: 40px; padding: 0 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-weight: 560; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">
+                  <input id="f-photo" type="file" accept="image/jpeg,image/png,image/webp" onChange="{{onPhoto}}" aria-describedby="hint-photo" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0)">
+                  <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11.5" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"></rect><circle cx="10" cy="10.2" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M7 4.5 8.2 2.8h3.6L13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>{{uploadLabel}}
+                </label>
+                <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{ false }}">
+                  <button id="photo-remove" class="ghost" onClick="{{removePhoto}}" style="min-height: 40px; padding: 0 12px; border-radius: 12px; font-weight: 560; color: var(--p-b8300a)">Remove</button>
+                </sc-if>
+              </div>
+              <span id="hint-photo" role="{{photoHintRole}}" style="font-size: 12.5px; color: {{photoHintColor}}; display: flex; gap: 6px; align-items: flex-start">
+                <sc-if value="{{photoErr}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M10 6v4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path><circle cx="10" cy="13.6" r="1.1" fill="currentColor"></circle></svg></sc-if>
+                <span>{{photoHint}}</span>
+              </span>
+            </div>
+          </div>
+          <div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; padding-top: 18px">
+            <label style="display: grid; gap: 6px">
+              <span style="font-weight: 560">Display name</span>
+              <input class="field" type="text" value="{{name}}" onChange="{{onName}}" placeholder="Optional" autocomplete="name" aria-describedby="hint-name">
+              <span id="hint-name" style="font-size: 12.5px; color: var(--p-5b616b)">Only you see it. Empty uses your email.</span>
+            </label>
+            <label style="display: grid; gap: 6px">
+              <span style="font-weight: 560">Workspace name</span>
+              <input class="field" type="text" value="{{wsName}}" onChange="{{onWs}}" aria-describedby="hint-ws" aria-invalid="{{wsBad}}">
+              <span id="hint-ws" style="font-size: 12.5px; color: {{wsHintColor}}">{{wsHint}}</span>
+            </label>
+            <div style="display: grid; gap: 6px">
+              <label for="f-email" style="font-weight: 560">Email</label>
+              <div style="display: flex; gap: 8px">
+                <input id="f-email" class="field" type="email" value="you@example.com" readonly="true" aria-describedby="hint-email" style="flex: 1; min-width: 0">
+                <button class="ghost" onClick="{{toggleEmail}}" aria-expanded="{{emailOpenStr}}" aria-controls="email-change" style="flex: none; height: 44px; padding: 0 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-weight: 560">Change</button>
+              </div>
+              <span id="hint-email" style="font-size: 12.5px; color: var(--p-5b616b)">Where sign-in codes and email notifications go.</span>
+            </div>
+            <label style="display: grid; gap: 6px">
+              <span style="font-weight: 560">Time zone</span>
+              <select class="field" value="{{tz}}" onChange="{{onTz}}" aria-describedby="hint-tz" style="padding: 0 10px">
+                <sc-for list="{{tzOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></sc-for>
+              </select>
+              <span id="hint-tz" class="num" style="font-size: 12.5px; color: var(--p-5b616b)">{{tzHint}}</span>
+            </label>
+          </div>
+          <sc-if value="{{emailOpen}}" hint-placeholder-val="{{ false }}">
+            <div id="email-change" style="margin-top: 16px; padding: 16px; border-radius: 16px; background: var(--p-f7f8f5); box-shadow: inset 0 0 0 1px var(--p-e3e5df); display: grid; gap: 10px">
+              <sc-if value="{{emailAsk}}" hint-placeholder-val="{{ true }}">
+                <label style="display: grid; gap: 6px">
+                  <span style="font-weight: 560">New email</span>
+                  <input class="field" type="email" value="{{newEmail}}" onChange="{{onNewEmail}}" autocomplete="email" aria-invalid="{{newEmailBad}}" aria-describedby="hint-new-email">
+                  <span id="hint-new-email" role="{{newEmailRole}}" style="font-size: 12.5px; color: {{newEmailHintColor}}">{{newEmailHint}}</span>
+                </label>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                  <button onClick="{{sendEmailCode}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--p-0e1013); color: var(--p-f2f3ef); font-weight: 600">Send code to new email</button>
+                  <button class="ghost" onClick="{{toggleEmail}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-weight: 600">Cancel</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{emailSent}}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; font-size: 13.5px; color: var(--p-3d424a)">We've sent a 6-digit code to <b style="color: var(--p-0e1013); overflow-wrap: anywhere">{{newEmail}}</b>. Your email stays you@example.com until you enter it.</p>
+                <div><button class="ghost" onClick="{{toggleEmail}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-weight: 600">Done</button></div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </section>
+
+        <!-- Sign-in & security -->
+        <section id="set-security" aria-labelledby="h-security" class="card" tabIndex="-1" style="background: var(--p-ffffff); border-radius: 20px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 24px 28px; outline: none; scroll-margin-top: 92px">
+          <h2 id="h-security" style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em">Sign-in &amp; security</h2>
+          <p style="margin: 4px 0 12px; font-size: 13.5px; color: var(--p-5b616b)">There's no password to leak: you sign in with a passkey, or a code sent to your email.</p>
+          <div>
+            <div class="row">
+              <div style="min-width: 0">
+                <b style="font-weight: 580">Passkeys</b>
+                <p class="num" style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">{{passkeyCount}}</p>
+              </div>
+              <button class="ghost" onClick="{{addPasskey}}" disabled="{{pkBusy}}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-weight: 560; display: inline-flex; align-items: center; gap: 8px; opacity: {{pkBtnOp}}"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>Add a passkey</button>
+            </div>
+            <ul style="list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 8px">
+              <sc-for list="{{passkeys}}" as="k" hint-placeholder-count="1">
+                <li style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: var(--p-f7f8f5); box-shadow: inset 0 0 0 1px var(--p-e3e5df); flex-wrap: wrap">
+                  <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: var(--p-ffffff); box-shadow: inset 0 0 0 1px var(--p-e3e5df); display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 20 20"><circle cx="7" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10.6 10h6.4M14.5 10v2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></span>
+                  <span style="flex: 1; min-width: 160px; display: grid; gap: 1px"><b style="font-weight: 580">{{k.name}}</b><span style="font-size: 12.5px; color: var(--p-5b616b)">{{k.note}}</span></span>
+                  <button class="ghost" onClick="{{k.remove}}" disabled="{{k.only}}" title="{{k.removeTitle}}" aria-label="{{k.removeLabel}}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 560; color: {{k.removeColor}}; cursor: {{k.removeCursor}}">Remove</button>
+                </li>
+              </sc-for>
+              <sc-if value="{{pkWaiting}}" hint-placeholder-val="{{ false }}">
+                <li role="status" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; border: 1.5px dashed var(--p-5b616b); flex-wrap: wrap">
+                  <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: var(--p-5b616b)"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></span>
+                  <span style="flex: 1; min-width: 160px; display: grid; gap: 1px"><b style="font-weight: 580">Waiting for your device</b><span style="font-size: 12.5px; color: var(--p-5b616b)">Confirm with Touch ID, Face ID or your device PIN.</span></span>
+                  <button class="ghost" onClick="{{cancelPasskey}}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 560">Cancel</button>
+                </li>
+              </sc-if>
+            </ul>
+            <div class="row">
+              <div id="lbl-code" style="min-width: 0">
+                <b style="font-weight: 580">Sign in with an emailed code</b>
+                <p style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">{{codeNote}}</p>
+              </div>
+              <button class="sw" role="switch" aria-checked="{{codeOnStr}}" aria-disabled="{{codeLocked}}" aria-labelledby="lbl-code" onClick="{{toggleCode}}"><span class="track"><span class="knob"></span></span></button>
+            </div>
+            <div class="row">
+              <div style="min-width: 0">
+                <b style="font-weight: 580">Signed-in devices</b>
+                <p style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">Only this device is signed in.</p>
+              </div>
+              <span style="font-size: 13px; color: var(--p-5b616b); display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: var(--p-0a7a52)"></span>This device · now</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Connected accounts -->
+        <section id="set-accounts" aria-labelledby="h-accounts" class="card" tabIndex="-1" style="background: var(--p-ffffff); border-radius: 20px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 24px 28px; outline: none; scroll-margin-top: 92px">
+          <div style="display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap">
+            <div style="min-width: 0">
+              <h2 id="h-accounts" style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em">Connected accounts</h2>
+              <p style="margin: 4px 0 0; font-size: 13.5px; color: var(--p-5b616b)">Where each account's numbers come from. Read-only, always.</p>
+            </div>
+            <a href="SignIn.dc.html" class="ghost" style="min-height: 44px; padding: 0 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-weight: 560; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--p-0e1013)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>Add account</a>
+          </div>
+          <ul style="list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px">
+            <sc-for list="{{accts}}" as="a" hint-placeholder-count="2">
+              <li style="border-radius: 16px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); padding: 16px; display: grid; gap: 12px">
+                <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap">
+                  <span aria-hidden="true" class="mono" style="width: 40px; height: 40px; border-radius: 12px; background: var(--p-f7f8f5); box-shadow: inset 0 0 0 1px var(--p-e3e5df); display: grid; place-items: center; font-size: 12px; font-weight: 600">{{a.mono}}</span>
+                  <div style="flex: 1; min-width: 180px; display: grid; gap: 2px">
+                    <b style="font-size: 15px; font-weight: 600">{{a.name}}</b>
+                    <span class="num" style="font-size: 13px; color: var(--p-3d424a)">{{a.source}}</span>
+                  </div>
+                  <div class="num" style="display: grid; gap: 2px; text-align: right; justify-items: end">
+                    <b style="font-weight: 580">{{a.value}}</b>
+                    <span style="font-size: 12.5px; color: var(--p-5b616b)">{{a.asOf}}</span>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--p-eef0ea)">
+                  <span role="status" class="num" style="flex: 1; min-width: 200px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: {{a.stateColor}}">
+                    <span aria-hidden="true" style="width: 10px; height: 10px; box-sizing: border-box; border-radius: 5px; background: {{a.dotBg}}; border: {{a.dotBorder}}"></span>{{a.state}}
+                  </span>
+                  <sc-if value="{{a.showActions}}" hint-placeholder-val="{{ true }}">
+                    <button class="ghost" onClick="{{a.sync}}" disabled="{{a.busy}}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-size: 13px; font-weight: 560; opacity: {{a.busyOp}}">{{a.syncLabel}}</button>
+                    <a href="Accounts.dc.html" class="ghost" style="min-height: 40px; padding: 0 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-size: 13px; font-weight: 560; display: inline-flex; align-items: center; text-decoration: none; color: var(--p-0e1013)">Source and evidence</a>
+                    <button class="ghost" onClick="{{a.askRemove}}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 560; color: var(--p-b8300a)">{{a.removeLabel}}</button>
+                  </sc-if>
+                  <sc-if value="{{a.removed}}" hint-placeholder-val="{{ false }}">
+                    <button class="ghost" onClick="{{a.restore}}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-size: 13px; font-weight: 560">{{a.restoreLabel}}</button>
+                  </sc-if>
+                </div>
+                <sc-if value="{{a.confirming}}" hint-placeholder-val="{{ false }}">
+                  <div role="alertdialog" aria-labelledby="{{a.cId}}" style="padding: 14px; border-radius: 14px; background: var(--p-f7f8f5); box-shadow: inset 0 0 0 1px var(--p-e3e5df); display: grid; gap: 10px">
+                    <b id="{{a.cId}}" style="font-weight: 600">{{a.confirmTitle}}</b>
+                    <p class="num" style="margin: 0; font-size: 13px; color: var(--p-3d424a)">{{a.confirmBody}}</p>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                      <button class="ghost" onClick="{{a.cancelRemove}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-weight: 600">Keep it</button>
+                      <button onClick="{{a.doRemove}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--p-b8300a); color: var(--p-f2f3ef); font-weight: 600">{{a.removeLabel}}</button>
+                    </div>
+                  </div>
+                </sc-if>
+              </li>
+            </sc-for>
+          </ul>
+          <p style="margin: 14px 0 0; font-size: 12.5px; color: var(--p-5b616b)">Nestfolio only reads your accounts. It can't trade or move money, or change anything at your broker.</p>
+        </section>
+
+        <!-- Notifications -->
+        <section id="set-notify" aria-labelledby="h-notify" class="card" tabIndex="-1" style="background: var(--p-ffffff); border-radius: 20px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 24px 28px; outline: none; scroll-margin-top: 92px">
+          <h2 id="h-notify" style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em">Notifications</h2>
+          <p class="num" style="margin: 4px 0 16px; font-size: 13.5px; color: var(--p-5b616b)">In app means the bell at the top of every page. Email goes to you@example.com. {{nextNote}}</p>
+          <div role="table" aria-label="Notifications by channel">
+            <div role="row" class="ngrid" style="padding: 0 0 8px; border-bottom: 1px solid var(--p-eef0ea)">
+              <span role="columnheader" style="font-size: 12.5px; color: var(--p-5b616b)">Tell me when</span>
+              <span role="columnheader" style="font-size: 12.5px; color: var(--p-5b616b); text-align: center">In app</span>
+              <span role="columnheader" style="font-size: 12.5px; color: var(--p-5b616b); text-align: center">Email</span>
+            </div>
+            <sc-for list="{{notify}}" as="n" hint-placeholder-count="5">
+              <div role="row" class="ngrid" style="padding: 8px 0; border-bottom: 1px solid var(--p-eef0ea)">
+                <span role="rowheader" style="display: grid; gap: 1px; min-width: 0; padding-right: 8px">
+                  <b style="font-weight: 580">{{n.label}}</b>
+                  <span style="font-size: 12.5px; color: var(--p-5b616b)">{{n.note}}</span>
+                </span>
+                <span role="cell" style="display: grid; place-items: center"><button class="sw" role="switch" aria-checked="{{n.appOn}}" aria-disabled="{{n.appLocked}}" aria-label="{{n.appAria}}" title="{{n.appTitle}}" onClick="{{n.toggleApp}}"><span class="track"><span class="knob"></span></span></button></span>
+                <span role="cell" style="display: grid; place-items: center"><button class="sw" role="switch" aria-checked="{{n.mailOn}}" aria-label="{{n.mailAria}}" onClick="{{n.toggleMail}}"><span class="track"><span class="knob"></span></span></button></span>
+              </div>
+            </sc-for>
+          </div>
+          <div class="row" style="border-top: 0; padding-top: 16px">
+            <div id="lbl-quiet" style="min-width: 0">
+              <b style="font-weight: 580">Quiet hours for email</b>
+              <p class="num" style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">{{quietNote}}</p>
+            </div>
+            <button class="sw" role="switch" aria-checked="{{quietOnStr}}" aria-labelledby="lbl-quiet" onClick="{{toggleQuiet}}"><span class="track"><span class="knob"></span></span></button>
+          </div>
+          <sc-if value="{{quietOn}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: end; padding-bottom: 4px">
+              <label style="display: grid; gap: 6px; width: 140px">
+                <span style="font-size: 13px; font-weight: 560">From</span>
+                <select class="field" value="{{qFrom}}" onChange="{{onQFrom}}" style="padding: 0 10px"><sc-for list="{{hours}}" as="h" hint-placeholder-count="6"><option value="{{h.v}}">{{h.l}}</option></sc-for></select>
+              </label>
+              <label style="display: grid; gap: 6px; width: 140px">
+                <span style="font-size: 13px; font-weight: 560">Until</span>
+                <select class="field" value="{{qTo}}" onChange="{{onQTo}}" style="padding: 0 10px"><sc-for list="{{hours}}" as="h" hint-placeholder-count="6"><option value="{{h.v}}">{{h.l}}</option></sc-for></select>
+              </label>
+            </div>
+          </sc-if>
+        </section>
+
+        <!-- Display -->
+        <section id="set-display" aria-labelledby="h-display" class="card" tabIndex="-1" style="background: var(--p-ffffff); border-radius: 20px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 24px 28px; outline: none; scroll-margin-top: 92px">
+          <h2 id="h-display" style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em">Display</h2>
+          <p style="margin: 4px 0 12px; font-size: 13.5px; color: var(--p-5b616b)">How pages open and how amounts are written.</p>
+          <div>
+            <div class="row">
+              <div style="min-width: 0"><b id="lbl-theme" style="font-weight: 580">Colour theme</b><p style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">{{themeNote}}</p></div>
+              <div role="radiogroup" aria-labelledby="lbl-theme" onKeyDown="{{onThemeKey2}}" style="display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); justify-self: start">
+                <sc-for list="{{themes2}}" as="m" hint-placeholder-count="3">
+                  <button id="{{m.id}}" class="seg-btn" role="radio" aria-checked="{{m.on}}" tabIndex="{{m.tab}}" onClick="{{m.pick}}" style="height: 36px; padding: 0 12px; border-radius: 8px; font-weight: 560; white-space: nowrap; background: {{m.bg}}; color: {{m.fg}}">{{m.label}}</button>
+                </sc-for>
+              </div>
+            </div>
+            <div class="row">
+              <div id="lbl-hideopen" style="min-width: 0"><b style="font-weight: 580">Hide balances when Nestfolio opens</b><p style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">Masks euro amounts and keeps percentages, as the Hide button does.</p></div>
+              <button class="sw" role="switch" aria-checked="{{hideOpenStr}}" aria-labelledby="lbl-hideopen" onClick="{{toggleHideOpen}}"><span class="track"><span class="knob"></span></span></button>
+            </div>
+            <div class="row">
+              <div style="min-width: 0"><b style="font-weight: 580">Open on</b><p style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">The page and account you land on after signing in.</p></div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                <select class="field" value="{{openPage}}" onChange="{{onOpenPage}}" aria-label="Page" style="width: 160px; padding: 0 10px"><sc-for list="{{pages}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.l}}</option></sc-for></select>
+                <select class="field" value="{{openAcct}}" onChange="{{onOpenAcct}}" aria-label="Account" style="width: 160px; padding: 0 10px"><sc-for list="{{acctOpts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select>
+              </div>
+            </div>
+            <div class="row">
+              <div style="min-width: 0"><b id="lbl-fmt" style="font-weight: 580">Number format</b><p class="num" style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">Your total reads <b style="color: var(--p-0e1013); font-weight: 600">{{fmtPreview}}</b></p></div>
+              <div role="radiogroup" aria-labelledby="lbl-fmt" onKeyDown="{{onFmtKey}}" style="display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); justify-self: start; flex-wrap: wrap">
+                <sc-for list="{{fmts}}" as="f" hint-placeholder-count="3">
+                  <button id="{{f.id}}" class="seg-btn num" role="radio" aria-checked="{{f.on}}" tabIndex="{{f.tab}}" onClick="{{f.pick}}" style="height: 36px; padding: 0 12px; border-radius: 8px; font-weight: 560; white-space: nowrap; background: {{f.bg}}; color: {{f.fg}}">{{f.label}}</button>
+                </sc-for>
+              </div>
+            </div>
+            <div class="row">
+              <div style="min-width: 0"><b style="font-weight: 580">Base currency</b><p class="num" style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">Holdings priced in dollars convert at each day's close (USD/EUR 0.80 on Wed 2 Dec).</p></div>
+              <span style="display: inline-flex; align-items: center; gap: 8px; font-weight: 580"><span class="mono" aria-hidden="true" style="font-size: 11px; padding: 2px 6px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--p-e3e5df)">EUR</span>Euro · fixed for this workspace</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Data & privacy -->
+        <section id="set-data" aria-labelledby="h-data" class="card" tabIndex="-1" style="background: var(--p-ffffff); border-radius: 20px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 24px 28px; outline: none; scroll-margin-top: 92px">
+          <h2 id="h-data" style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em">Data &amp; privacy</h2>
+          <p style="margin: 4px 0 16px; font-size: 13.5px; color: var(--p-5b616b)">Your numbers are yours. Take them with you any time.</p>
+          <div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+            <div style="display: grid; gap: 8px; align-content: start">
+              <b style="font-weight: 580">Export</b>
+              <sc-for list="{{exports}}" as="x" hint-placeholder-count="3">
+                <button class="ghost" onClick="{{x.go}}" style="min-height: 52px; padding: 8px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); display: flex; align-items: center; gap: 12px">
+                  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none"><path d="M8 2.5v7.5M4.8 7 8 10.2 11.2 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  <span style="display: grid; gap: 1px; min-width: 0"><span style="font-weight: 560">{{x.label}}</span><span class="num" style="font-size: 12.5px; color: var(--p-5b616b); overflow-wrap: anywhere">{{x.note}}</span></span>
+                </button>
+              </sc-for>
+            </div>
+            <div style="display: grid; gap: 8px; align-content: start">
+              <b style="font-weight: 580">What Nestfolio keeps</b>
+              <ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13px; color: var(--p-3d424a)">
+                <li style="display: flex; gap: 10px"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="m3 8.4 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Holdings, cash and activity read from your two accounts, with their references (LINK-…, CSV-…).</span></li>
+                <li style="display: flex; gap: 10px"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="m3 8.4 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Closing prices and the USD/EUR rate for each day since Mon 30 Nov.</span></li>
+                <li style="display: flex; gap: 10px"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg><span>Never your broker password. The read-only connection can be revoked here or at your broker.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px; padding: 16px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); display: grid; gap: 12px">
+            <div style="display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap">
+              <div style="min-width: 0">
+                <b style="font-weight: 600">Delete this workspace</b>
+                <p style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">Removes both accounts, every close and import. This can't be undone. Export first if you want a copy.</p>
+              </div>
+              <sc-if value="{{delIdle}}" hint-placeholder-val="{{ true }}">
+                <button class="ghost" onClick="{{askDelete}}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-weight: 600; color: var(--p-b8300a)">Delete workspace…</button>
+              </sc-if>
+            </div>
+            <sc-if value="{{delAsk}}" hint-placeholder-val="{{ false }}">
+              <div style="display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--p-eef0ea)">
+                <label style="display: grid; gap: 6px; max-width: 420px">
+                  <span style="font-size: 13.5px">Type <b class="mono" style="font-size: 13px">{{wsName}}</b> to confirm</span>
+                  <input id="del-input" class="field" type="text" value="{{delText}}" onChange="{{onDelText}}" autocomplete="off" aria-describedby="del-hint">
+                  <span id="del-hint" style="font-size: 12.5px; color: var(--p-5b616b)">{{delHint}}</span>
+                </label>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                  <button class="ghost" onClick="{{cancelDelete}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-weight: 600">Cancel</button>
+                  <button onClick="{{doDelete}}" aria-disabled="{{delBlockedStr}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; background: {{delBg}}; color: {{delFg}}; font-weight: 600; cursor: {{delCursor}}">Delete for good</button>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{delDone}}" hint-placeholder-val="{{ false }}">
+              <div role="alert" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; background: var(--p-errbg); color: var(--p-0e1013)">
+                <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; color: var(--p-b8300a)"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10 6v4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path><circle cx="10" cy="13.6" r="1" fill="currentColor"></circle></svg>
+                <span style="flex: 1; min-width: 200px; font-size: 13.5px">Workspace deleted. You've been signed out on this device.</span>
+                <a href="SignIn.dc.html" style="min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--p-0e1013); color: var(--p-f2f3ef); display: inline-flex; align-items: center; font-weight: 600; text-decoration: none">Go to sign in</a>
+              </div>
+            </sc-if>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light"},"$preview":{"width":1440,"height":2960}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.timers = [];
+    this.state = {
+      themePref: null, sysDark: false, hidden: false, sec: 'profile',
+      name: '', photo: null, photoBusy: false, photoErr: null, wsName: 'Private workspace', tz: 'Europe/Amsterdam',
+      emailOpen: false, emailSent: false, newEmail: '', newEmailTried: false,
+      passkeys: [{ id: 'pk1', name: 'Passkey on this device', note: 'Created with the workspace · used to sign in today' }], pkWaiting: false, pkN: 1,
+      codeOn: true,
+      accts: { brokerage: 'ok', retirement: 'ok' }, confirm: null,
+      notify: {
+        close: { app: true, mail: false }, moved: { app: true, mail: true }, needs: { app: true, mail: true },
+        late: { app: true, mail: false }, week: { app: false, mail: true },
+      },
+      quietOn: false, qFrom: 22, qTo: 7,
+      hideOpen: false, openPage: 'Main', openAcct: 'all', fmt: 'en',
+      exported: {}, del: 'idle', delText: '',
+      saved: 'All changes saved',
+    };
+  }
+  componentDidMount() {
+    try { const ph = localStorage.getItem('nestfolio.avatar'); if (ph && ph.indexOf('data:image/') === 0) this.setState({ photo: ph }); } catch (e) {}
+    if (typeof matchMedia === 'function') {
+      this.mq = matchMedia('(prefers-color-scheme: dark)');
+      this.onScheme = e => this.setState({ sysDark: e.matches });
+      if (this.mq.addEventListener) this.mq.addEventListener('change', this.onScheme);
+      this.setState({ sysDark: this.mq.matches });
+    }
+  }
+  componentWillUnmount() {
+    if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onScheme);
+    this.timers.forEach(t => clearTimeout(t));
+  }
+  later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+  focus(id) { setTimeout(() => { const el = document.getElementById(id); if (el) el.focus(); }, 0); }
+  radioKey(list, cur, pick, prefix) {
+    return e => {
+      const i = list.indexOf(cur), n = list.length;
+      const j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+      if (j === undefined) return;
+      e.preventDefault(); e.stopPropagation();
+      const id = list[(j + n) % n]; pick(id); this.focus(prefix + id);
+    };
+  }
+  storePhoto(url) {
+    try { if (url) localStorage.setItem('nestfolio.avatar', url); else localStorage.removeItem('nestfolio.avatar'); } catch (e) {}
+  }
+  pickPhoto(e) {
+    const input = e && e.target;
+    const file = input && input.files && input.files[0];
+    if (!file) return;
+    const reset = () => { try { input.value = ''; } catch (x) {} };
+    const OK = ['image/jpeg', 'image/png', 'image/webp'];
+    if (OK.indexOf(file.type) < 0) { reset(); this.setState({ photoErr: 'That file isn\u2019t a JPG, PNG or WebP image. Pick another.' }); return; }
+    if (file.size > 10 * 1024 * 1024) { reset(); this.setState({ photoErr: 'That image is ' + (file.size / 1048576).toFixed(1) + ' MB. Pick one under 10 MB.' }); return; }
+    this.setState({ photoBusy: true, photoErr: null });
+    const fail = () => { reset(); this.setState({ photoBusy: false, photoErr: 'We couldn\u2019t read that image. Try another file.' }); };
+    const reader = new FileReader();
+    reader.onerror = fail;
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = fail;
+      img.onload = () => {
+        // centre-crop to a square and scale to 320 px, so the saved picture stays small
+        const side = Math.min(img.naturalWidth, img.naturalHeight);
+        if (side < 64) { reset(); this.setState({ photoBusy: false, photoErr: 'That image is too small (' + img.naturalWidth + ' × ' + img.naturalHeight + ' px). Use one at least 64 px on each side.' }); return; }
+        const out = Math.min(320, side);
+        const cv = document.createElement('canvas');
+        cv.width = out; cv.height = out;
+        const cx = cv.getContext('2d');
+        cx.imageSmoothingQuality = 'high';
+        cx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, out, out);
+        let url;
+        try { url = cv.toDataURL('image/jpeg', 0.88); } catch (x) { fail(); return; }
+        reset();
+        this.storePhoto(url);
+        this.save({ photo: url, photoBusy: false, photoErr: null }, 'profile picture');
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+  save(patch, what) { this.setState(Object.assign({}, patch, { saved: what ? 'Saved · ' + what : 'All changes saved' })); }
+  renderVals() {
+    const st = this.state;
+
+    // ---- theme (header switch and the Display setting share one choice)
+    const TH = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Match system']];
+    const pref = st.themePref || (['light', 'dark', 'auto'].includes(this.props.theme) ? this.props.theme : 'light');
+    const themeName = pref === 'auto' ? (st.sysDark ? 'dark' : 'light') : pref;
+    const pickTheme = id => this.save({ themePref: id }, 'colour theme');
+    const themes = TH.map(([id, label]) => ({
+      id: 'thm-' + id, label: id === 'auto' ? label + (pref === 'auto' ? ' (now ' + themeName + ')' : '') : label,
+      on: String(pref === id), tab: pref === id ? 0 : -1, isLight: id === 'light', isDark: id === 'dark', isAuto: id === 'auto',
+      bg: pref === id ? 'var(--p-0e1013)' : 'transparent', fg: pref === id ? 'var(--p-f2f3ef)' : 'var(--p-5b616b)',
+      pick: () => pickTheme(id),
+    }));
+    const themes2 = TH.map(([id, label]) => ({
+      id: 'thm2-' + id, label, on: String(pref === id), tab: pref === id ? 0 : -1,
+      bg: pref === id ? 'var(--p-0e1013)' : 'transparent', fg: pref === id ? 'var(--p-f2f3ef)' : 'var(--p-3d424a)',
+      pick: () => pickTheme(id),
+    }));
+
+    // ---- money (fixtures.js, portfolio scenario, cents at the Wed 2 Dec close)
+    const hide = st.hidden;
+    const FMT = {
+      en: { label: '€77,928.40', loc: 'en-IE' },
+      de: { label: '€ 77.928,40', loc: 'de-DE' },
+      fr: { label: '77 928,40 €', loc: 'fr-FR' },
+    };
+    const fmtMoney = (c, key) => {
+      const v = (Math.abs(c) / 100);
+      const sign = c < 0 ? '−' : '';
+      if (key === 'en') return sign + '€' + v.toLocaleString('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (key === 'de') return sign + '€ ' + v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return sign + v.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/ | /g, ' ') + ' €';
+    };
+    const money = c => hide ? '€ ••••••' : fmtMoney(c, st.fmt);
+
+    // ---- sections
+    const SEC = [['profile', 'Profile', 'iProfile'], ['security', 'Sign-in & security', 'iSecurity'], ['accounts', 'Connected accounts', 'iAccounts'], ['notify', 'Notifications', 'iNotify'], ['display', 'Display', 'iDisplay'], ['data', 'Data & privacy', 'iData']];
+    const sections = SEC.map(([id, label, icon]) => {
+      const cur = st.sec === id;
+      const s = {
+        label, cur: cur ? 'true' : 'false', weight: cur ? 600 : 520,
+        fg: cur ? 'var(--p-0e1013)' : 'var(--p-5b616b)', bg: cur ? 'var(--p-ffffff)' : 'transparent', ring: cur ? '0 0 0 1px var(--p-e3e5df)' : 'none',
+        go: () => {
+          this.setState({ sec: id });
+          const el = document.getElementById('set-' + id);
+          if (el) {
+            const rm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            el.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
+            el.focus({ preventScroll: true });
+          }
+        },
+      };
+      SEC.forEach(([, , ic]) => { s[ic] = ic === icon; });
+      return s;
+    });
+
+    // ---- profile
+    const nm = (st.name || '').trim();
+    const initials = nm ? nm.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') : 'Y';
+    const ws = (st.wsName || '').trim();
+    const TZ = [
+      ['Europe/Amsterdam', 'Amsterdam (CET)', '22:00'], ['Europe/Lisbon', 'Lisbon (WET)', '21:00'],
+      ['Europe/London', 'London (GMT)', '21:00'], ['America/New_York', 'New York (ET)', '16:00'],
+    ];
+    const tzRow = TZ.find(t => t[0] === st.tz) || TZ[0];
+    const tzCity = tzRow[1].replace(/ \(.*/, '');
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.newEmail || '');
+    const newEmailBad = st.newEmailTried && !emailOk;
+
+    // ---- security
+    const pks = st.passkeys;
+    const passkeys = pks.map(k => ({
+      name: k.name, note: k.note, only: pks.length === 1 && !st.codeOn,
+      removeLabel: 'Remove ' + k.name,
+      removeTitle: pks.length === 1 && !st.codeOn ? 'Your only way to sign in. Turn on emailed codes or add another passkey first.' : 'Remove this passkey',
+      removeColor: pks.length === 1 && !st.codeOn ? 'var(--p-5b616b)' : 'var(--p-b8300a)',
+      removeCursor: pks.length === 1 && !st.codeOn ? 'not-allowed' : 'pointer',
+      remove: () => { if (pks.length === 1 && !st.codeOn) return; this.save({ passkeys: pks.filter(x => x.id !== k.id) }, 'passkey removed'); },
+    }));
+    const codeLocked = pks.length === 0;
+
+    // ---- accounts (fixtures.js; same figures as Accounts)
+    const ACC = [
+      { id: 'brokerage', name: 'Brokerage', mono: 'BR', source: 'Read-only connection · references LINK-…', value: 4203400, verb: 'Disconnect', back: 'Reconnect' },
+      { id: 'retirement', name: 'Retirement', mono: 'RT', source: 'CSV import · references CSV-…', value: 3589440, verb: 'Remove', back: 'Import a CSV again' },
+    ];
+    const accts = ACC.map(a => {
+      const s = st.accts[a.id];
+      const removed = s === 'removed';
+      const busy = s === 'syncing';
+      const isCsv = a.id === 'retirement';
+      return {
+        name: a.name, mono: a.mono, source: a.source, value: money(a.value),
+        asOf: removed ? 'History kept to Wed 2 Dec' : 'Wed 2 Dec close',
+        state: removed ? (isCsv ? 'Removed. Its closes to Wed 2 Dec stay in your history.' : 'Disconnected. No new closes will arrive.')
+          : busy ? (isCsv ? 'Reading the file…' : 'Syncing with your broker…')
+          : s === 'synced' ? 'Up to date. Thu 3 Dec is still closing.'
+          : 'Confirmed through Wed 2 Dec',
+        stateColor: removed || busy ? 'var(--p-5b616b)' : 'var(--p-3d424a)',
+        dotBg: removed || busy ? 'transparent' : 'var(--p-0a7a52)',
+        dotBorder: busy ? '1.5px dashed var(--p-5b616b)' : removed ? '1.5px solid var(--p-5b616b)' : '0',
+        showActions: !removed, removed,
+        busy, busyOp: busy ? .6 : 1,
+        syncLabel: isCsv ? 'Import new CSV' : busy ? 'Syncing…' : 'Sync now',
+        sync: () => {
+          if (busy) return;
+          this.setState({ accts: Object.assign({}, st.accts, { [a.id]: 'syncing' }) });
+          this.later(() => this.setState({ accts: Object.assign({}, this.state.accts, { [a.id]: 'synced' }), saved: 'Saved · ' + a.name + ' up to date' }), 1600);
+        },
+        removeLabel: a.verb, restoreLabel: a.back,
+        askRemove: () => { this.setState({ confirm: a.id }); this.focus('c-' + a.id); },
+        confirming: st.confirm === a.id, cId: 'c-' + a.id,
+        confirmTitle: a.verb + ' ' + a.name + '?',
+        confirmBody: isCsv
+          ? 'Its imports and closes to Wed 2 Dec stay in your history; nothing new is added. Your total will cover 1 of 2 accounts.'
+          : 'Nestfolio stops reading it. Its closes to Wed 2 Dec stay; your total will cover 1 of 2 accounts. Nothing changes at your broker.',
+        cancelRemove: () => this.setState({ confirm: null }),
+        doRemove: () => this.save({ confirm: null, accts: Object.assign({}, st.accts, { [a.id]: 'removed' }) }, a.name + ' ' + (isCsv ? 'removed' : 'disconnected')),
+        restore: () => this.save({ accts: Object.assign({}, st.accts, { [a.id]: 'ok' }) }, a.name + ' back'),
+      };
+    });
+
+    // ---- notifications
+    const NT = [
+      ['close', 'A day closes', 'The day’s result, after each US close (around ' + tzRow[2] + ' ' + tzCity + ').'],
+      ['moved', 'Money moves', 'Deposits, withdrawals and transfers, once matched to a reference.'],
+      ['needs', 'Something needs you', 'An unconfirmed deposit, a missing price or rate, an account that’s behind.', true],
+      ['late', 'A day is late to close', 'When prices haven’t arrived by the usual time.'],
+      ['week', 'Weekly summary', 'Mondays: last week’s result, time-weighted, and what money moved.'],
+    ];
+    const setN = (id, ch, v, label) => this.save({ notify: Object.assign({}, st.notify, { [id]: Object.assign({}, st.notify[id], { [ch]: v }) }) }, label);
+    const notify = NT.map(([id, label, note, locked]) => {
+      const n = st.notify[id];
+      return {
+        label, note,
+        appOn: String(!!n.app), appLocked: locked ? 'true' : 'false',
+        appTitle: locked ? 'Always on: these change your numbers' : '',
+        appAria: label + ', in app' + (locked ? ', always on' : ''),
+        toggleApp: () => { if (!locked) setN(id, 'app', !n.app, label.toLowerCase() + ', in app ' + (n.app ? 'off' : 'on')); },
+        mailOn: String(!!n.mail), mailAria: label + ', email',
+        toggleMail: () => setN(id, 'mail', !n.mail, label.toLowerCase() + ', email ' + (n.mail ? 'off' : 'on')),
+      };
+    });
+    const hh = h => String(h).padStart(2, '0') + ':00';
+    const hours = [18, 19, 20, 21, 22, 23, 0, 5, 6, 7, 8, 9].map(h => ({ v: String(h), l: hh(h) }));
+    const nextNote = st.notify.close.app || st.notify.close.mail
+      ? 'Next: Thu 3 Dec close, around ' + tzRow[2] + ' ' + tzCity + '.'
+      : 'Day closes are off, so the bell stays quiet after the close.';
+
+    // ---- display
+    const FK = ['en', 'de', 'fr'];
+    const fmts = FK.map(k => ({
+      id: 'fmt-' + k, label: FMT[k].label, on: String(st.fmt === k), tab: st.fmt === k ? 0 : -1,
+      bg: st.fmt === k ? 'var(--p-0e1013)' : 'transparent', fg: st.fmt === k ? 'var(--p-f2f3ef)' : 'var(--p-3d424a)',
+      pick: () => this.save({ fmt: k }, 'number format'),
+    }));
+    const PAGES = [['Main', 'Today'], ['Holdings', 'Holdings'], ['Activity', 'Activity'], ['Accounts', 'Accounts'], ['Performance', 'Performance']];
+
+    // ---- data
+    const EXP = [
+      ['closes', 'Closes', 'Every close by account', 'nestfolio-closes-2026-12-02.csv', '6 rows: 3 closes × 2 accounts'],
+      ['activity', 'Activity', 'Deposits, transfers and day results', 'nestfolio-activity-2026-12-02.csv', '7 rows, with references'],
+      ['all', 'Everything', 'Accounts, holdings, closes and settings', 'nestfolio-workspace-2026-12-02.json', 'One file you can import elsewhere'],
+    ];
+    const exports = EXP.map(([id, label, note, file, done]) => ({
+      label: 'Download ' + label.toLowerCase(),
+      note: st.exported[id] ? 'Ready: ' + file + ' · ' + done : note,
+      go: () => this.setState({ exported: Object.assign({}, st.exported, { [id]: true }), saved: 'Exported · ' + file }),
+    }));
+    const delMatch = (st.delText || '').trim() === ws && ws.length > 0;
+
+    return {
+      themeName, themes, themes2,
+      onThemeKey: this.radioKey(TH.map(t => t[0]), pref, pickTheme, 'thm-'),
+      onThemeKey2: this.radioKey(TH.map(t => t[0]), pref, pickTheme, 'thm2-'),
+      themeNote: pref === 'auto' ? 'Follows this device, now ' + themeName + '. Also in the header.' : 'Also switchable from the header on every page.',
+      hiddenStr: String(hide), privacyLabel: hide ? 'Show' : 'Hide', togglePrivacy: () => this.setState({ hidden: !hide }),
+      savedText: st.saved,
+      sections,
+
+      initials, displayName: nm || 'you@example.com',
+      photo: st.photo || '', hasPhoto: !!st.photo, noPhoto: !st.photo, photoBusy: st.photoBusy,
+      uploadLabel: st.photoBusy ? 'Preparing…' : st.photo ? 'Change photo' : 'Upload photo',
+      onPhoto: e => this.pickPhoto(e),
+      removePhoto: () => { this.storePhoto(null); this.save({ photo: null, photoErr: null }, 'profile picture removed'); this.focus('f-photo'); },
+      photoErr: !!st.photoErr, photoHintRole: st.photoErr ? 'alert' : 'none',
+      photoHintColor: st.photoErr ? 'var(--p-b8300a)' : 'var(--p-5b616b)',
+      photoHint: st.photoErr || (st.photo ? 'Cropped to a circle from the centre. Only you see it.' : 'JPG, PNG or WebP, up to 10 MB. We crop it to a square from the centre.'),
+      avatarNote: st.photo ? 'Your picture shows in the header and the account menu.' : 'No picture yet, so your avatar shows ' + (initials.length > 1 ? 'the initials ' + initials : 'the letter ' + initials) + ' from ' + (nm ? 'your display name' : 'your email') + '.',
+      name: st.name, onName: e => this.save({ name: e.target.value }, 'display name'),
+      wsName: st.wsName, onWs: e => this.save({ wsName: e.target.value }, 'workspace name'),
+      wsBad: String(!ws), wsHint: ws ? 'Shown in the account menu and on sign-in.' : 'Give your workspace a name.',
+      wsHintColor: ws ? 'var(--p-5b616b)' : 'var(--p-b8300a)',
+      emailOpen: st.emailOpen, emailOpenStr: String(st.emailOpen), emailAsk: !st.emailSent, emailSent: st.emailSent,
+      toggleEmail: () => this.setState({ emailOpen: !st.emailOpen, emailSent: false, newEmail: '', newEmailTried: false }),
+      newEmail: st.newEmail, onNewEmail: e => this.setState({ newEmail: e.target.value }),
+      newEmailBad: String(newEmailBad), newEmailRole: newEmailBad ? 'alert' : 'none',
+      newEmailHint: newEmailBad ? 'Enter an email like name@example.com.' : 'We’ll send a code to prove it’s yours.',
+      newEmailHintColor: newEmailBad ? 'var(--p-b8300a)' : 'var(--p-5b616b)',
+      sendEmailCode: () => emailOk ? this.setState({ emailSent: true }) : this.setState({ newEmailTried: true }),
+      tz: st.tz, tzOpts: TZ.map(t => ({ v: t[0], l: t[1] })), onTz: e => this.save({ tz: e.target.value }, 'time zone'),
+      tzHint: 'The US close (16:00 New York) lands at ' + tzRow[2] + ' here; day results arrive after it.',
+
+      passkeys, passkeyCount: pks.length === 0 ? 'None yet. You sign in with an emailed code.' : pks.length === 1 ? '1 passkey' : pks.length + ' passkeys',
+      pkWaiting: st.pkWaiting, pkBusy: st.pkWaiting, pkBtnOp: st.pkWaiting ? .55 : 1,
+      addPasskey: () => {
+        if (st.pkWaiting) return;
+        this.setState({ pkWaiting: true });
+        this.later(() => {
+          if (!this.state.pkWaiting) return;
+          const n = this.state.pkN + 1;
+          this.setState({ pkWaiting: false, pkN: n, passkeys: this.state.passkeys.concat([{ id: 'pk' + n, name: 'Passkey ' + n, note: 'Added just now' }]), saved: 'Saved · passkey added' });
+        }, 2200);
+      },
+      cancelPasskey: () => this.setState({ pkWaiting: false }),
+      codeOnStr: String(st.codeOn), codeLocked: String(codeLocked),
+      codeNote: codeLocked ? 'Your only way in while you have no passkey, so it stays on.' : st.codeOn ? '6 digits, valid for 10 minutes. Works when a passkey isn’t at hand.' : 'Off: you’ll need a passkey every time.',
+      toggleCode: () => { if (codeLocked) return; this.save({ codeOn: !st.codeOn }, 'emailed codes ' + (st.codeOn ? 'off' : 'on')); },
+
+      accts,
+
+      notify, nextNote,
+      quietOn: st.quietOn, quietOnStr: String(st.quietOn),
+      quietNote: st.quietOn ? 'Emails between ' + hh(st.qFrom) + ' and ' + hh(st.qTo) + ' wait until ' + hh(st.qTo) + '. The bell still shows them.' : 'Off. Emails arrive when things happen.',
+      toggleQuiet: () => this.save({ quietOn: !st.quietOn }, 'quiet hours ' + (st.quietOn ? 'off' : 'on')),
+      hours, qFrom: String(st.qFrom), qTo: String(st.qTo),
+      onQFrom: e => this.save({ qFrom: +e.target.value }, 'quiet hours'), onQTo: e => this.save({ qTo: +e.target.value }, 'quiet hours'),
+
+      hideOpenStr: String(st.hideOpen), toggleHideOpen: () => this.save({ hideOpen: !st.hideOpen }, 'hide balances on open'),
+      pages: PAGES.map(([v, l]) => ({ v, l })), openPage: st.openPage, onOpenPage: e => this.save({ openPage: e.target.value }, 'opening page'),
+      acctOpts: [{ v: 'all', l: 'All accounts' }, { v: 'brokerage', l: 'Brokerage' }, { v: 'retirement', l: 'Retirement' }],
+      openAcct: st.openAcct, onOpenAcct: e => this.save({ openAcct: e.target.value }, 'opening account'),
+      fmts, onFmtKey: this.radioKey(FK, st.fmt, k => this.save({ fmt: k }, 'number format'), 'fmt-'),
+      fmtPreview: hide ? '€ ••••••' : fmtMoney(7792840, st.fmt),
+
+      exports,
+      delIdle: st.del === 'idle', delAsk: st.del === 'ask', delDone: st.del === 'done',
+      askDelete: () => { this.setState({ del: 'ask', delText: '' }); this.focus('del-input'); },
+      cancelDelete: () => this.setState({ del: 'idle', delText: '' }),
+      delText: st.delText, onDelText: e => this.setState({ delText: e.target.value }),
+      delHint: delMatch ? 'Matches. Deleting removes everything now.' : 'Letters and spaces must match exactly.',
+      delBlockedStr: String(!delMatch),
+      delBg: delMatch ? 'var(--p-b8300a)' : 'var(--p-eef0ea)', delFg: delMatch ? 'var(--p-f2f3ef)' : 'var(--p-5b616b)', delCursor: delMatch ? 'pointer' : 'not-allowed',
+      doDelete: () => { if (delMatch) this.setState({ del: 'done' }); },
+    };
+  }
+}
+</script>
+</body>
+</html>

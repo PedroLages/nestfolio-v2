@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nestfolio · Sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F3EF}
+body:has(.nf[data-theme="dark"]){background:#0E1013;color-scheme:dark}
+.nf{--p-0e1013:#0E1013;--p-3d424a:#3D424A;--p-5b616b:#5B616B;--p-e3e5df:#E3E5DF;--p-eef0ea:#EEF0EA;--p-f2f3ef:#F2F3EF;--p-f7f8f5:#F7F8F5;--p-ffffff:#FFFFFF;--p-glass86:rgba(242,243,239,.86);--h-0e1013:#0E1013;--h-1c1f25:#1C1F25;--h-2e333b:#2E333B;--h-panel:none;--p-dash:#9AA0A8}
+.nf[data-theme="dark"]{--p-0e1013:#F4F5F1;--p-3d424a:#D5D8DD;--p-5b616b:#A9AEB6;--p-e3e5df:#2A2E35;--p-eef0ea:#23272E;--p-f2f3ef:#0E1013;--p-f7f8f5:#1C1F25;--p-ffffff:#16191E;--p-glass86:rgba(14,16,19,.86);--h-0e1013:#20242A;--h-1c1f25:#14171B;--h-2e333b:#3E4550;--h-panel:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px #343A43;--p-dash:#5E646D}
+a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
+.nf button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.nf button:focus-visible,.nf a:focus-visible{outline:2px solid var(--p-0e1013);outline-offset:2px;border-radius:10px}
+.nf .ink a:focus-visible,.nf .ink button:focus-visible{outline-color:#F4F5F1}
+.nf .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum","ss01"}
+.nf .mono{font-family:'Geist Mono',monospace}
+.nf .thm{transition:background-color 120ms,color 120ms}.nf .thm[aria-checked="false"]:hover{background:var(--p-f2f3ef);color:var(--p-0e1013)}
+.nf .jump{transition:background-color 120ms}.nf .jump[aria-checked="false"]:hover{background:var(--p-f7f8f5)}
+.nf .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:28px;align-items:start}
+.nf .jumps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:8px}
+@media (max-width: 960px){.nf .stage{grid-template-columns:minmax(0,1fr)}.nf .stage-card{order:-1;justify-self:center;width:100%;max-width:460px}}
+@media (max-width: 860px){
+.nf header{position:static !important}
+.nf .wrap{padding-left:16px !important;padding-right:16px !important}
+.nf .ink{padding:22px 20px !important}
+.nf .big{font-size:26px !important}
+.nf .jump{min-height:48px}
+.nf .tap{min-height:44px}
+}
+@media (max-width: 420px){.nf .hide-xs{display:none !important}.nf .fact{grid-template-columns:minmax(0,1fr) !important}}
+@media (prefers-reduced-motion: reduce){.nf *{animation-duration:1ms !important;transition-duration:1ms !important}}
+</style>
+</helmet>
+<div class="nf" data-theme="{{themeName}}" style="min-height: 100vh; background: var(--p-f2f3ef); color: var(--p-0e1013); font-family: Geist, Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+
+  <header style="position: sticky; top: 0; z-index: 20; background: var(--p-glass86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--p-e3e5df)">
+    <div class="wrap" style="max-width: 1180px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap">
+      <a href="SignIn.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--p-0e1013)">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" style="fill: var(--p-0e1013)"></rect><path d="M8 19V10.5c1.6-2.3 3.4-1.6 5.6.8l4.8 6.6c1.8 2.2 3 1.5 3-1.1V9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--p-f2f3ef)"></path></svg>
+        <span style="font-weight: 650; font-size: 16px; letter-spacing: -0.02em">Nestfolio</span>
+      </a>
+      <sc-if value="{{signedOut}}" hint-placeholder-val="{{ true }}"><span role="status" style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-size: 12.5px; font-weight: 540; color: var(--p-3d424a); box-sizing: border-box">{{identity}}</span></sc-if>
+      <div style="flex: 1 1 10px"></div>
+      <sc-if value="{{signedOut}}" hint-placeholder-val="{{ true }}">
+        <a href="MainSample.dc.html" class="hide-xs tap" style="height: 40px; padding: 0 12px; border-radius: 12px; display: inline-flex; align-items: center; font-weight: 560; text-decoration: none; box-sizing: border-box">Explore sample</a>
+      </sc-if>
+      <sc-if value="{{signedIn}}" hint-placeholder-val="{{ false }}">
+        <dc-import name="AccountMenu" session="signed-in" theme="{{themeName}}" hint-size="190px,40px"></dc-import>
+      </sc-if>
+      <div role="radiogroup" aria-label="Colour theme" onKeyDown="{{onThemeKey}}" style="display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df)">
+        <sc-for list="{{themes}}" as="m" hint-placeholder-count="3">
+          <button id="{{m.id}}" class="thm" role="radio" aria-checked="{{m.on}}" aria-label="{{m.label}}" title="{{m.label}}" tabIndex="{{m.tab}}" onClick="{{m.pick}}" style="width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: {{m.bg}}; color: {{m.fg}}">
+            <sc-if value="{{m.isLight}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></sc-if>
+            <sc-if value="{{m.isDark}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg></sc-if>
+            <sc-if value="{{m.isAuto}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 2.2a5.8 5.8 0 0 1 0 11.6Z" fill="currentColor"></path></svg></sc-if>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" style="max-width: 1180px; margin: 0 auto; padding: 40px 32px 64px; display: grid; gap: 28px">
+    <div class="stage">
+      <section aria-labelledby="why-h" class="ink" style="background: var(--h-0e1013); color: #F4F5F1; box-shadow: var(--h-panel); border-radius: 24px; padding: 36px 36px 32px; display: grid; gap: 28px; align-content: start">
+        <div style="display: grid; gap: 12px">
+          <p class="mono" style="margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #A9AEB6">Read-only by design</p>
+          <h2 id="why-h" class="big" style="margin: 0; font-size: 34px; font-weight: 560; letter-spacing: -0.03em; line-height: 1.15; max-width: 16em">Nestfolio reads your accounts. It can’t trade or move money.</h2>
+          <p style="margin: 0; font-size: 15px; color: #D5D8DD; max-width: 36em">Every figure comes from your broker or your own files, checked after each close. Signing in only opens your private workspace.</p>
+        </div>
+        <dl style="margin: 0; display: grid; gap: 0; border-top: 1px solid #2A2E35">
+          <sc-for list="{{facts}}" as="f" hint-placeholder-count="3">
+            <div class="fact" style="display: grid; grid-template-columns: minmax(0, 120px) minmax(0, 1fr); gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid #2A2E35">
+              <dt style="font-size: 13px; color: #A9AEB6">{{f.k}}</dt>
+              <dd style="margin: 0; font-size: 14px; color: #F4F5F1">{{f.v}}</dd>
+            </div>
+          </sc-for>
+        </dl>
+        <div style="padding: 14px 16px; border-radius: 16px; background: var(--h-1c1f25); box-shadow: inset 0 0 0 1px var(--h-2e333b); display: flex; gap: 12px; align-items: center">
+          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; color: #A9AEB6"><path d="M8 4.5 3.5 9 8 13.5M3.8 9H12a4.5 4.5 0 0 1 0 9h-1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span style="display: grid"><span style="font-size: 12.5px; color: #A9AEB6">{{returnNote}}</span><b style="font-size: 14.5px; font-weight: 600">{{returnLabel}}</b></span>
+        </div>
+      </section>
+
+      <div class="stage-card" style="display: grid; justify-items: center">
+        <dc-import name="SignInCard" step="{{cardStep}}" error="{{cardError}}" mode="{{cardMode}}" email="{{cardEmail}}" theme="{{themeName}}" offline="{{cardOffline}}" nonce="{{nonce}}" return-to="{{returnTo}}" on-step="{{onStep}}" hint-size="100%,620px"></dc-import>
+      </div>
+    </div>
+
+    <section aria-labelledby="jump-h" style="background: var(--p-ffffff); border-radius: 24px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 24px 28px; display: grid; gap: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap">
+        <h2 id="jump-h" style="margin: 0; font-size: 16px; font-weight: 620">Prototype · start from a state</h2>
+        <span class="num" style="font-size: 12.5px; color: var(--p-5b616b)">Any 6 digits sign in. 000000 is a wrong code; five wrong codes pause code sign-in.</span>
+      </div>
+      <div role="radiogroup" aria-labelledby="jump-h" onKeyDown="{{onJumpKey}}" class="jumps">
+        <sc-for list="{{jumps}}" as="j" hint-placeholder-count="9">
+          <button id="{{j.id}}" class="jump" role="radio" aria-checked="{{j.on}}" tabIndex="{{j.tab}}" onClick="{{j.pick}}" style="min-height: 44px; padding: 8px 12px; border-radius: 12px; box-shadow: inset 0 0 0 {{j.ringW}} {{j.ring}}; display: grid; gap: 1px">
+            <b style="font-weight: 600; font-size: 13.5px">{{j.label}}</b>
+            <span style="font-size: 12px; color: var(--p-5b616b)">{{j.detail}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light"},"start":{"editor":"enum","options":["start","revoked","wrong","expired","locked","nopasskey","phoneqr","offline","create","first"],"default":"start"},"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { scen: null, nonce: 0, phase: null, themePref: null, sysDark: false };
+  }
+  componentDidMount() {
+    if (typeof matchMedia === 'function') {
+      this.mq = matchMedia('(prefers-color-scheme: dark)');
+      this.onScheme = e => this.setState({ sysDark: e.matches });
+      if (this.mq.addEventListener) this.mq.addEventListener('change', this.onScheme);
+      this.setState({ sysDark: this.mq.matches });
+    }
+  }
+  componentWillUnmount() { if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onScheme); }
+  focus(id) { const el = document.getElementById(id); if (el) el.focus(); }
+  radioKey(list, cur, pick, prefix) {
+    return e => {
+      const i = Math.max(0, list.indexOf(cur)), n = list.length;
+      const j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+      if (j === undefined) return;
+      e.preventDefault(); e.stopPropagation();
+      const id = list[(j + n) % n]; pick(id); this.focus(prefix + id);
+    };
+  }
+  renderVals() {
+    const st = this.state || {};
+    const p = this.props || {};
+    // ---- theme (same control as Today, Holdings, Activity, Accounts)
+    const TH = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Match system']];
+    const pref = st.themePref || (['light', 'dark', 'auto'].includes(p.theme) ? p.theme : 'light');
+    const themeName = pref === 'auto' ? (st.sysDark ? 'dark' : 'light') : pref;
+    const themes = TH.map(([id, label]) => ({
+      id: 'thm-' + id, label: id === 'auto' ? label + (pref === 'auto' ? ' (now ' + themeName + ')' : '') : label,
+      on: String(pref === id), tab: pref === id ? 0 : -1, isLight: id === 'light', isDark: id === 'dark', isAuto: id === 'auto',
+      bg: pref === id ? 'var(--p-0e1013)' : 'transparent', fg: pref === id ? 'var(--p-f2f3ef)' : 'var(--p-5b616b)',
+      pick: () => this.setState({ themePref: id }),
+    }));
+
+    // ---- where the card starts (the prototype strip); each one restarts the card, keeping the theme
+    const S = {
+      start: { step: 'entry', label: 'Signed out', detail: 'The entry screen' },
+      revoked: { step: 'revoked', email: 'you@example.com', label: 'Session ended', detail: 'Was on Holdings · 2 Dec' },
+      wrong: { step: 'code', error: 'wrong', email: 'you@example.com', label: 'Wrong code', detail: 'Attempts left' },
+      expired: { step: 'code', error: 'expired', email: 'you@example.com', label: 'Code expired', detail: 'Send a new one' },
+      locked: { step: 'locked', email: 'you@example.com', label: 'Too many attempts', detail: 'Paused 15 minutes' },
+      nopasskey: { step: 'passkey', error: 'nopasskey', email: 'you@example.com', label: 'No passkey here', detail: 'Phone passkey or a code' },
+      phoneqr: { step: 'phonePasskey', email: 'you@example.com', label: 'Phone passkey (QR)', detail: 'Scan, confirm on the phone' },
+      offline: { step: 'email', error: 'offline', email: 'you@example.com', label: 'Offline', detail: 'Email kept, retry' },
+      create: { step: 'email', mode: 'create', label: 'Create workspace', detail: 'Email, code, passkey' },
+      first: { step: 'empty', mode: 'create', email: 'you@example.com', label: 'First account', detail: 'Connection or CSV' },
+    };
+    const ids = Object.keys(S);
+    const scen = st.scen || (ids.includes(p.start) ? p.start : 'start');
+    const sc = S[scen];
+    const pickScen = id => this.setState({ scen: id, nonce: (st.nonce || 0) + 1, phase: null });
+    const jumps = ids.map(id => ({ id: 'jump-' + id, label: S[id].label, detail: S[id].detail, on: String(scen === id), tab: scen === id ? 0 : -1,
+      ring: scen === id ? 'var(--p-0e1013)' : 'var(--p-e3e5df)', ringW: scen === id ? '2px' : '1px', pick: () => pickScen(id) }));
+
+    // ---- signed in once the card reaches any step past authentication
+    const IN = ['signedIn', 'addHere', 'makePasskey', 'empty', 'add', 'broker', 'consent', 'handoff', 'syncing', 'csvUpload', 'csvMap', 'csvPreview', 'awaiting', 'firstClose'];
+    const phase = st.phase || sc.step;
+    const signedIn = IN.includes(phase);
+    const returnTo = scen === 'revoked' ? { label: 'Holdings · Wed 2 Dec', href: 'Holdings.dc.html' } : { label: 'Today · Wed 2 Dec', href: 'Main.dc.html' };
+
+    return {
+      themeName, themes, onThemeKey: this.radioKey(TH.map(t => t[0]), pref, id => this.setState({ themePref: id }), 'thm-'),
+      identity: signedIn ? 'Private workspace' : phase === 'revoked' ? 'Session ended' : 'Signed out',
+      signedIn, signedOut: !signedIn,
+      facts: [
+        { k: 'Reads', v: 'Holdings, cash and activity, from a read-only connection or your CSV files' },
+        { k: 'Never', v: 'Trades, transfers, withdrawals, or any change at your broker' },
+        { k: 'Sign-in', v: 'A passkey on this device or on your phone, or a 6-digit code by email. No password exists to leak.' },
+      ],
+      returnNote: signedIn ? 'Signed in. You’re going back to' : scen === 'revoked' ? 'After you sign in, you go back to' : 'After you sign in, you go back to the last page you had open',
+      returnLabel: returnTo.label,
+      cardStep: sc.step, cardError: sc.error || 'none', cardMode: sc.mode || 'signin', cardEmail: sc.email || '', cardOffline: !!sc.offline,
+      nonce: st.nonce || 0, returnTo,
+      onStep: s => { if (s !== (this.state || {}).phase) this.setState({ phase: s }); },
+      jumps, onJumpKey: this.radioKey(ids, scen, pickScen, 'jump-'),
+    };
+  }
+}
+</script>
+</body>
+</html>

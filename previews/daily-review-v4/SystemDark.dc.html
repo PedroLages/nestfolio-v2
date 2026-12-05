@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nestfolio · Design language · dark</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+body{margin:0}
+a{color:#F4F5F1}a:hover{color:#D5D8DD}
+.ds .num{font-variant-numeric:tabular-nums}
+.ds button{font:inherit;border:0;cursor:pointer}
+</style>
+</helmet>
+<div class="ds" style="width: 860px; height: 1280px; box-sizing: border-box; padding: 48px; background: #16191E; color: #F4F5F1; font-family: Geist, Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45; display: flex; flex-direction: column; gap: 34px">
+  <div>
+    <p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #A9AEB6">Nestfolio · design language · dark</p>
+    <h1 style="margin: 8px 0 0; font-size: 40px; font-weight: 560; letter-spacing: -0.035em; line-height: 1.05">Porcelain ledger, after hours</h1>
+    <p style="margin: 10px 0 0; font-size: 15px; color: #D5D8DD; max-width: 64ch">The same ledger on an ink ground. Surfaces step up in lightness instead of casting shadows, the statement panel is the highest surface with a fine edge of light, and colour still only ever means something: green earned, coral lost, violet moved. Every text colour passes WCAG AA on the surface it sits on.</p>
+  </div>
+
+  <section aria-labelledby="ds-s" style="display: grid; gap: 14px">
+    <h2 id="ds-s" style="margin: 0; font-size: 15px; font-weight: 620">Surfaces, lowest to highest</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+      <div style="display: grid; gap: 8px"><span style="height: 72px; border-radius: 14px; background: #0E1013; box-shadow: inset 0 0 0 1px #2A2E35"></span><span><b style="display: block; font-weight: 600">Ink ground</b><span class="num" style="font-size: 12px; color: #A9AEB6">#0E1013 · page</span></span></div>
+      <div style="display: grid; gap: 8px"><span style="height: 72px; border-radius: 14px; background: #16191E; box-shadow: inset 0 0 0 1px #2A2E35"></span><span><b style="display: block; font-weight: 600">Card</b><span class="num" style="font-size: 12px; color: #A9AEB6">#16191E · edge #2A2E35</span></span></div>
+      <div style="display: grid; gap: 8px"><span style="height: 72px; border-radius: 14px; background: #1C1F25; box-shadow: inset 0 0 0 1px #2A2E35"></span><span><b style="display: block; font-weight: 600">Raised</b><span class="num" style="font-size: 12px; color: #A9AEB6">#1C1F25 · notes, sheets, hover</span></span></div>
+      <div style="display: grid; gap: 8px"><span style="height: 72px; border-radius: 14px; background: #20242A; box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px #343A43"></span><span><b style="display: block; font-weight: 600">Statement</b><span class="num" style="font-size: 12px; color: #A9AEB6">#20242A · edge #343A43 + top light</span></span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ds-c" style="display: grid; gap: 14px">
+    <h2 id="ds-c" style="margin: 0; font-size: 15px; font-weight: 620">Text and colour roles · contrast on card</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+      <div style="display: grid; gap: 8px"><span style="height: 56px; border-radius: 14px; background: #F4F5F1"></span><span><b style="display: block; font-weight: 600">Primary</b><span class="num" style="font-size: 12px; color: #A9AEB6">#F4F5F1 · figures, titles · 16.1:1</span></span></div>
+      <div style="display: grid; gap: 8px"><span style="height: 56px; border-radius: 14px; background: #D5D8DD"></span><span><b style="display: block; font-weight: 600">Body</b><span class="num" style="font-size: 12px; color: #A9AEB6">#D5D8DD · story, names · 12.3:1</span></span></div>
+      <div style="display: grid; gap: 8px"><span style="height: 56px; border-radius: 14px; background: #A9AEB6"></span><span><b style="display: block; font-weight: 600">Secondary</b><span class="num" style="font-size: 12px; color: #A9AEB6">#A9AEB6 · labels, meta · 7.9:1</span></span></div>
+      <div style="display: grid; gap: 8px"><span style="height: 56px; border-radius: 14px; background: #F5C26B"></span><span><b style="display: block; font-weight: 600">Waiting</b><span class="num" style="font-size: 12px; color: #A9AEB6">#F5C26B · needs you · 10.8:1 · pending: dashed graphite</span></span></div>
+      <div style="display: grid; gap: 8px"><span style="height: 56px; border-radius: 14px; background: #3ECF8E"></span><span><b style="display: block; font-weight: 600">Earned</b><span class="num" style="font-size: 12px; color: #A9AEB6">#3ECF8E · gain · 8.8:1 · soft #7BE3B3</span></span></div>
+      <div style="display: grid; gap: 8px"><span style="height: 56px; border-radius: 14px; background: #FF5E45"></span><span><b style="display: block; font-weight: 600">Lost</b><span class="num" style="font-size: 12px; color: #A9AEB6">#FF5E45 · loss · 5.8:1</span></span></div>
+      <div style="display: grid; gap: 8px"><span style="height: 56px; border-radius: 14px; background: #B3A6FF"></span><span><b style="display: block; font-weight: 600">Moved</b><span class="num" style="font-size: 12px; color: #A9AEB6">#B3A6FF text · 8.2:1 · fill #8B78FF</span></span></div>
+      <div style="display: grid; gap: 8px"><span style="height: 56px; border-radius: 14px; background: #2A2E35"></span><span><b style="display: block; font-weight: 600">Hairline</b><span class="num" style="font-size: 12px; color: #A9AEB6">#2A2E35 · edges · rows #23272E</span></span></div>
+    </div>
+    <p style="margin: 0; font-size: 12.5px; color: #A9AEB6">Every amount carries + or −, so colour is never the only signal. In the contribution field, gains are the brighter side and losses the deeper one, so they differ in lightness too. Text gain and loss differ as well (L* 75 / 61). Focus is a light ring, never violet.</p>
+  </section>
+
+  <section aria-labelledby="ds-k" style="display: grid; gap: 14px">
+    <h2 id="ds-k" style="margin: 0; font-size: 15px; font-weight: 620">Signature components</h2>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+      <div style="padding: 18px; border-radius: 18px; background: #20242A; box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px #343A43; display: grid; gap: 10px">
+        <b style="font-weight: 600">Reconciliation bar</b>
+        <span aria-hidden="true" style="display: flex; height: 8px; gap: 3px; border-radius: 4px; overflow: hidden; background: #14171B"><span style="width: 70.3%; background: #8B78FF"></span><span style="width: 29.7%; background: #3ECF8E"></span></span>
+        <span style="font-size: 12.5px; color: #A9AEB6">On the statement panel. Opening + moved + market = closing, always.</span>
+      </div>
+      <div style="padding: 18px; border-radius: 18px; box-shadow: 0 0 0 1px #2A2E35; display: grid; gap: 10px">
+        <b style="font-weight: 600">Contribution field</b>
+        <span aria-hidden="true" style="display: grid; grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr); gap: 3px"><span style="display: flex; justify-content: flex-end; gap: 2px"><span style="width: 22%; height: 26px; border-radius: 5px; background: #7A3826"></span><span style="width: 46%; height: 26px; border-radius: 5px; background: #E8704A"></span></span><span style="background: #F4F5F1"></span><span style="display: flex; gap: 2px"><span style="width: 60%; height: 26px; border-radius: 5px; background: #3ECF8E"></span><span style="width: 30%; height: 26px; border-radius: 5px; background: #1D5A41"></span></span></span>
+        <span class="num" style="font-size: 12px; color: #A9AEB6">Strong #3ECF8E / #E8704A, labels #062A1B / #1F0801. Small #1D5A41 / #7A3826, labels #BFF2DA / #FFD9CB.</span>
+      </div>
+      <div style="padding: 18px; border-radius: 18px; box-shadow: 0 0 0 1px #2A2E35; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+        <b style="font-weight: 600; width: 100%">States and actions</b>
+        <span style="display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: #17342A; color: #7BE3B3; font-size: 12.5px; font-weight: 560"><span style="width: 7px; height: 7px; border-radius: 50%; background: #3ECF8E"></span>Verified close</span>
+        <span style="display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: #332A17; color: #F5C26B; font-size: 12.5px; font-weight: 560"><span style="width: 7px; height: 7px; border-radius: 50%; background: #F5C26B"></span>Waiting on you</span>
+        <button style="height: 44px; padding: 0 18px; border-radius: 14px; background: #F4F5F1; color: #0E1013; font-weight: 600">Confirm and measure</button>
+        <button style="height: 44px; padding: 0 18px; border-radius: 14px; background: #1C1F25; color: #F4F5F1; box-shadow: 0 0 0 1px #2A2E35; font-weight: 560">Review source</button>
+      </div>
+      <div style="padding: 18px; border-radius: 18px; box-shadow: 0 0 0 1px #2A2E35; display: grid; gap: 8px">
+        <b style="font-weight: 600">Money, four ways</b>
+        <span class="num" style="display: flex; justify-content: space-between; font-size: 17px; font-weight: 600"><span style="color: #3ECF8E">+€240.00</span><span style="color: #FF5E45">−€184.80</span><span style="color: #B3A6FF">+€1,000.00</span><span style="color: #A9AEB6">€ ••••••</span></span>
+        <span style="font-size: 12.5px; color: #A9AEB6">Gain · loss · money moved · hidden balance. True minus sign, cents always shown, euro first.</span>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":860,"height":1280}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

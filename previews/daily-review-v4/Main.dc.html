@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nestfolio · Today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F3EF}
+body:has(.nf[data-theme="dark"]){background:#0E1013;color-scheme:dark}
+.nf{--h-0e1013:#0E1013;--h-1a1d22:#1A1D22;--h-1c1f25:#1C1F25;--h-262a31:#262A31;--h-2a2e35:#2A2E35;--h-2e333b:#2E333B;--h-5b616b:#5B616B;--h-panel:none;--p-0a7a52:#0A7A52;--p-0e1013:#0E1013;--p-3d424a:#3D424A;--p-5436e8:#5436E8;--p-5b616b:#5B616B;--p-9aa0a8:#9AA0A8;--p-area:.14;--p-b8300a:#B8300A;--p-cfe8db:#CFE8DB;--p-e3e5df:#E3E5DF;--p-e3f3ea:#E3F3EA;--p-eef0ea:#EEF0EA;--p-f0f1ec:#F0F1EC;--p-f2f3ef:#F2F3EF;--p-f7f8f5:#F7F8F5;--p-ffffff:#FFFFFF;--p-glass86:rgba(242,243,239,.86)}
+.nf[data-theme="dark"]{--h-0e1013:#20242A;--h-1a1d22:#2A2F36;--h-1c1f25:#14171B;--h-262a31:#353B44;--h-2a2e35:#343A43;--h-2e333b:#3E4550;--h-5b616b:#6B717B;--h-panel:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px #343A43;--p-0a7a52:#3ECF8E;--p-0e1013:#F4F5F1;--p-3d424a:#D5D8DD;--p-5436e8:#8B78FF;--p-5b616b:#A9AEB6;--p-9aa0a8:#5E646D;--p-area:.16;--p-b8300a:#FF5E45;--p-cfe8db:#1F4537;--p-e3e5df:#2A2E35;--p-e3f3ea:#17342A;--p-eef0ea:#23272E;--p-f0f1ec:#191C21;--p-f2f3ef:#0E1013;--p-f7f8f5:#1C1F25;--p-ffffff:#16191E;--p-glass86:rgba(14,16,19,.86)}
+a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
+.nf button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.nf button:focus-visible,.nf a:focus-visible{outline:2px solid var(--p-0e1013);outline-offset:2px;border-radius:10px}
+.nf .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum","ss01"}
+.nf .row:hover{background:var(--p-f7f8f5)}
+.nf .acct:hover{background:var(--p-f7f8f5)}
+.nf .step:hover[aria-disabled="false"],.nf .day-btn:hover{background:var(--p-f2f3ef)}
+.nf .cal-cell[data-open="true"][data-sel="false"]:hover{background:var(--p-f2f3ef) !important}
+.nf .cal-nav:hover[aria-disabled="false"],.nf .cal-latest:hover{background:var(--p-f2f3ef)}
+.nf .cal-cell:focus-visible{outline-offset:1px}
+.nf .thm{transition:background-color 120ms,color 120ms}.nf .thm[aria-checked="false"]:hover{background:var(--p-f2f3ef);color:var(--p-0e1013)}
+.nf .kbd-l{font-family:'Geist Mono',monospace;font-size:10.5px;padding:0 4px;border-radius:4px;background:var(--p-f2f3ef);box-shadow:inset 0 0 0 1px var(--p-e3e5df);color:var(--p-3d424a)}
+.nf .scope-btn{color:#F4F5F1;transition:color 120ms}.nf .scope-btn:hover .scope-u{border-bottom-color:#F4F5F1}.nf .scope-btn:focus-visible{outline:2px solid #F4F5F1} /*hero*/
+.nf .kbd{font-family:'Geist Mono',monospace;font-size:11px;padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#D5D8DD} /*hero*/
+@keyframes nfInA{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes nfInB{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes nfPop{from{opacity:0;transform:translateY(-4px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes nfFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.nf .sw,.nf .pop{animation-name:nfFade !important;animation-duration:120ms !important;animation-delay:0ms !important}.nf .bar>span{transition:none !important}}
+</style>
+</helmet>
+<div class="nf" data-theme="{{themeName}}" style="min-height: 100vh; background: var(--p-f2f3ef); color: var(--p-0e1013); font-family: Geist, Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+
+  <header style="position: sticky; top: 0; z-index: 20; background: var(--p-glass86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--p-e3e5df)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+      <a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--p-0e1013)">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" style="fill: var(--p-0e1013)"></rect><path d="M8 19V10.5c1.6-2.3 3.4-1.6 5.6.8l4.8 6.6c1.8 2.2 3 1.5 3-1.1V9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--p-f2f3ef)"></path></svg>
+        <span style="font-weight: 650; font-size: 16px; letter-spacing: -0.02em">Nestfolio</span>
+      </a>
+      <nav aria-label="Primary" style="display: flex; gap: 2px; flex-wrap: wrap">
+        <a href="#" aria-current="page" style="padding: 8px 12px; border-radius: 10px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); font-weight: 560; text-decoration: none">Today</a>
+        <a href="Holdings.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Holdings</a>
+        <a href="Activity.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Activity</a>
+        <a href="Accounts.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Accounts</a>
+        <a href="Performance.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Performance</a>
+      </nav>
+      <div style="flex: 1 1 20px"></div>
+      <sc-if value="{{chip}}" hint-placeholder-val="{{ false }}">
+        <button class="pop" onClick="{{chipOpen}}" aria-label="Accounts: {{scopeName}}. Change" style="height: 40px; padding: 0 12px 0 6px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: flex; align-items: center; gap: 8px; font-weight: 560; animation: nfPop 180ms cubic-bezier(.2,.8,.2,1) both">
+          <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 8px; background: var(--p-f2f3ef); box-shadow: inset 0 0 0 1px var(--p-e3e5df); display: grid; place-items: center; font-family: 'Geist Mono', monospace; font-size: 10px; font-weight: 600">{{scopeMono}}</span>{{scopeName}}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--p-0e1013)"></path></svg>
+        </button>
+      </sc-if>
+      <div style="position: relative">
+        <div role="group" aria-label="Day under review" onKeyDown="{{onStepKey}}" style="display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df)">
+          <button class="step" aria-label="{{prevAria}}" aria-disabled="{{prevDis}}" title="{{prevTitle}}" onClick="{{goPrev}}" style="width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; opacity: {{prevOp}}; cursor: {{prevCur}}; transition: background-color 120ms"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--p-0e1013)"></path></svg></button>
+          <button id="day-trigger" class="day-btn" aria-haspopup="dialog" aria-expanded="{{calOpenStr}}" aria-controls="cal-dialog" aria-label="Day: {{dayLongAria}}. Open calendar" onClick="{{toggleCalHeader}}" style="height: 32px; padding: 0 8px 0 10px; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-weight: 600; transition: background-color 120ms">
+            <span class="sw" style="min-width: 74px; text-align: left; animation: {{swA}}">{{dayShort}}</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="transform: {{calChev}}; transition: transform 200ms cubic-bezier(.2,.8,.2,1)"><path d="m3 4.5 3 3 3-3" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--p-0e1013)"></path></svg>
+          </button>
+          <button class="step" aria-label="{{nextAria}}" aria-disabled="{{nextDis}}" title="{{nextTitle}}" onClick="{{goNext}}" style="width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; opacity: {{nextOp}}; cursor: {{nextCur}}; transition: background-color 120ms"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--p-0e1013)"></path></svg></button>
+        </div>
+
+        <sc-if value="{{calOpen}}" hint-placeholder-val="{{ false }}">
+          <div id="cal-dialog" role="dialog" aria-modal="true" aria-labelledby="cal-h" onKeyDown="{{onCalKey}}" class="pop" style="position: absolute; top: calc(100% + 10px); right: 0; z-index: 31; width: 372px; box-sizing: border-box; background: var(--p-ffffff); color: var(--p-0e1013); border-radius: 18px; box-shadow: 0 0 0 1px var(--p-e3e5df), 0 24px 56px rgba(14,16,19,.18); padding: 16px 16px 12px; display: grid; gap: 12px; animation: nfPop 160ms cubic-bezier(.2,.8,.2,1) both">
+            <div style="display: flex; align-items: center; gap: 6px">
+              <div style="flex: 1; min-width: 0">
+                <h2 id="cal-h" aria-live="polite" style="margin: 0; font-size: 15px; font-weight: 620; letter-spacing: -0.01em">{{monthName}}</h2>
+                <p style="margin: 1px 0 0; font-size: 12px; color: var(--p-5b616b)">Day results · {{scopeName}}</p>
+              </div>
+              <button class="cal-nav" aria-label="Previous month" aria-disabled="{{mPrevDis}}" title="{{mPrevTitle}}" onClick="{{monthPrev}}" style="width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; opacity: {{mPrevOp}}; cursor: {{mPrevCur}}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--p-0e1013)"></path></svg></button>
+              <button class="cal-nav" aria-label="Next month" aria-disabled="{{mNextDis}}" title="{{mNextTitle}}" onClick="{{monthNext}}" style="width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; opacity: {{mNextOp}}; cursor: {{mNextCur}}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--p-0e1013)"></path></svg></button>
+            </div>
+
+            <div role="grid" aria-labelledby="cal-h" style="display: grid; gap: 4px">
+              <div role="row" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+                <sc-for list="{{wkHead}}" as="h" hint-placeholder-count="7">
+                  <span role="columnheader" aria-label="{{h.full}}" style="text-align: center; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .06em; color: var(--p-5b616b); padding: 2px 0">{{h.s}}</span>
+                </sc-for>
+              </div>
+              <sc-for list="{{weeks}}" as="w" hint-placeholder-count="5">
+                <div role="row" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+                  <sc-for list="{{w.days}}" as="c" hint-placeholder-count="7">
+                    <span role="gridcell" aria-selected="{{c.sel}}" style="display: grid">
+                      <sc-if value="{{c.real}}" hint-placeholder-val="{{ true }}">
+                        <button id="{{c.id}}" class="cal-cell" data-open="{{c.open}}" data-sel="{{c.sel}}" tabIndex="{{c.tab}}" aria-disabled="{{c.dis}}" aria-label="{{c.label}}" title="{{c.title}}" onClick="{{c.pick}}" onFocus="{{c.focus}}" style="height: 46px; box-sizing: border-box; border-radius: 10px; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; display: grid; align-content: center; justify-items: center; gap: 1px; cursor: {{c.cursor}}; transition: background-color 120ms">
+                          <span class="num" style="font-size: 13.5px; font-weight: {{c.fw}}; line-height: 1.1">{{c.n}}</span>
+                          <span class="num" style="height: 13px; font-family: 'Geist Mono', monospace; font-size: 10px; line-height: 13px; letter-spacing: -0.02em; color: {{c.subC}}">{{c.sub}}</span>
+                        </button>
+                      </sc-if>
+                    </span>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+
+            <p aria-live="polite" style="margin: 0; min-height: 36px; padding: 9px 11px; border-radius: 11px; background: var(--p-f7f8f5); font-size: 12.5px; line-height: 1.4; color: var(--p-3d424a)"><b style="font-weight: 600; color: var(--p-0e1013)">{{noteHead}}</b> {{noteBody}}</p>
+
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--p-5b616b)">
+              <span class="num" style="display: inline-flex; gap: 5px"><span style="color: var(--p-0a7a52)">▲</span>gain <span style="color: var(--p-b8300a)">▼</span>loss</span>
+              <span style="display: inline-flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: repeating-linear-gradient(135deg, var(--p-e3e5df) 0 1.5px, transparent 1.5px 4px)"></span>no prices</span>
+              <span style="display: inline-flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 12px; height: 12px; box-sizing: border-box; border-radius: 3px; border: 1.5px dashed var(--p-5b616b); background: transparent"></span>closing</span>
+              <span style="flex: 1"></span>
+              <button class="cal-latest" onClick="{{goLatest}}" style="height: 30px; padding: 0 10px; border-radius: 8px; box-shadow: 0 0 0 1px var(--p-e3e5df); font-size: 12px; font-weight: 560; color: var(--p-0e1013)">Latest closed day</button>
+            </div>
+            <p style="margin: -4px 0 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--p-5b616b)"><span><span class="kbd-l">←</span> <span class="kbd-l">→</span> <span class="kbd-l">↑</span> <span class="kbd-l">↓</span> move</span><span><span class="kbd-l">PgUp</span> <span class="kbd-l">PgDn</span> month</span><span><span class="kbd-l">Enter</span> open day</span><span><span class="kbd-l">Esc</span> close</span></p>
+          </div>
+        </sc-if>
+      </div>
+      <button onClick="{{togglePrivacy}}" aria-pressed="{{hidden}}" aria-label="Hide balances" style="height: 40px; padding: 0 12px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: flex; align-items: center; gap: 8px; font-weight: 540">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z" fill="none" stroke-width="1.6" style="stroke: var(--p-0e1013)"></path><circle cx="10" cy="10" r="2.6" fill="none" stroke-width="1.6" style="stroke: var(--p-0e1013)"></circle></svg>{{privacyLabel}}
+      </button>
+      <div role="radiogroup" aria-label="Colour theme" onKeyDown="{{onThemeKey}}" style="display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df)">
+        <sc-for list="{{themes}}" as="m" hint-placeholder-count="3">
+          <button id="{{m.id}}" class="thm" role="radio" aria-checked="{{m.on}}" aria-label="{{m.label}}" title="{{m.label}}" tabIndex="{{m.tab}}" onClick="{{m.pick}}" style="width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: {{m.bg}}; color: {{m.fg}}">
+            <sc-if value="{{m.isLight}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></sc-if>
+            <sc-if value="{{m.isDark}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg></sc-if>
+            <sc-if value="{{m.isAuto}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 2.2a5.8 5.8 0 0 1 0 11.6Z" fill="currentColor"></path></svg></sc-if>
+          </button>
+        </sc-for>
+      </div>
+      <dc-import name="AccountMenu" session="{{session}}" theme="{{themeName}}" hide="{{hidden}}" hint-size="140px,40px"></dc-import>
+    </div>
+  </header>
+  <sc-if value="{{isSample}}" hint-placeholder-val="{{ false }}"><dc-import name="SampleBanner" hint-size="100%,56px"></dc-import></sc-if>
+
+  <main onKeyDown="{{onMainKey}}" style="max-width: 1280px; margin: 0 auto; padding: 28px 32px 64px; display: grid; gap: 20px">
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+      <section id="nf-hero" aria-labelledby="hero-h" style="flex: 999 1 640px; min-width: 0; position: relative; background: var(--h-0e1013); color: #F4F5F1; box-shadow: var(--h-panel); border-radius: 24px; padding: 32px 36px; display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+          <p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #A9AEB6; display: flex; align-items: center; gap: 2px; flex-wrap: wrap">
+            <button id="day-trigger-hero" class="scope-btn" aria-haspopup="dialog" aria-expanded="{{calOpenStr}}" aria-controls="cal-dialog" aria-label="Day: {{dayLongAria}}. Open calendar" onClick="{{toggleCalHero}}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px; margin: -6px 0; border-radius: 8px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase">
+              <span class="scope-u sw" style="border-bottom: 1px dotted var(--h-5b616b); padding-bottom: 1px; animation: {{swA}}">{{dayLong}}</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="transform: {{calChev}}; transition: transform 200ms cubic-bezier(.2,.8,.2,1)"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button><span aria-hidden="true" style="padding: 0 4px">·</span>
+            <button class="scope-btn" role="combobox" aria-haspopup="listbox" aria-expanded="{{openStr}}" aria-controls="scope-list" aria-activedescendant="{{activeId}}" aria-label="Accounts: {{scopeName}}" onClick="{{toggleOpen}}" onKeyDown="{{onComboKey}}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px; margin: -6px 0; border-radius: 8px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase">
+              <span class="scope-u sw" style="border-bottom: 1px dotted var(--h-5b616b); padding-bottom: 1px; animation: {{swA}}">{{scopeName}}</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="transform: {{chevRot}}; transition: transform 200ms cubic-bezier(.2,.8,.2,1)"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+          </p>
+          <span style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px; border-radius: 999px; background: rgba(62,207,142,.12); color: #7BE3B3; font-size: 12.5px; font-weight: 560"><span style="width: 7px; height: 7px; border-radius: 50%; background: #3ECF8E"></span>{{badge}}</span>
+        </div>
+
+        <sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+          <button tabIndex="-1" aria-hidden="true" onClick="{{closeMenu}}" style="position: fixed; inset: 0; z-index: 11; background: transparent; cursor: default"></button>
+          <div class="pop" style="position: absolute; top: 62px; left: 24px; width: 380px; max-width: calc(100% - 48px); z-index: 12; background: var(--h-1a1d22); color: #F4F5F1; border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 0 1px var(--h-2e333b), 0 24px 48px rgba(0,0,0,.36); padding: 6px; animation: nfPop 160ms cubic-bezier(.2,.8,.2,1) both">
+            <ul id="scope-list" role="listbox" aria-label="Accounts" style="list-style: none; margin: 0; padding: 0; display: grid; gap: 2px">
+              <sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+                <li id="{{o.id}}" class="num" role="option" aria-selected="{{o.sel}}" onClick="{{o.pick}}" onMouseEnter="{{o.hover}}" style="display: grid; grid-template-columns: 32px minmax(0, 1fr) auto 16px; gap: 12px; align-items: center; padding: 10px; border-radius: 11px; background: {{o.bg}}; cursor: pointer; transition: background-color 120ms">
+                  <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 9px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); display: grid; place-items: center; font-family: 'Geist Mono', monospace; font-size: 10.5px; font-weight: 600; color: #F4F5F1">
+                    <sc-if value="{{o.isAll}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="5" width="9" height="9" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M5 2.6h6.2A2.2 2.2 0 0 1 13.4 4.8V11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></sc-if>
+                    <sc-if value="{{o.notAll}}" hint-placeholder-val="{{ true }}"><span>{{o.mono}}</span></sc-if>
+                  </span>
+                  <span style="min-width: 0"><b style="display: block; font-weight: 580">{{o.name}}</b><span style="display: block; font-size: 12px; color: #A9AEB6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{o.source}}</span></span>
+                  <span style="text-align: right"><b style="display: block; font-weight: 560">{{o.value}}</b><span style="display: block; font-size: 12px; color: {{o.color}}">{{o.gain}}</span></span>
+                  <span aria-hidden="true" style="opacity: {{o.checkOp}}"><svg width="16" height="16" viewBox="0 0 16 16"><path d="m3.5 8.4 2.9 2.9 6.1-6.6" fill="none" stroke="#F4F5F1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                </li>
+                <sc-if value="{{o.sepAfter}}" hint-placeholder-val="{{ false }}"><li role="presentation" aria-hidden="true" style="height: 1px; margin: 3px 10px; background: var(--h-2e333b)"></li></sc-if>
+              </sc-for>
+            </ul>
+            <p style="margin: 4px 0 0; padding: 8px 10px 6px; border-top: 1px solid var(--h-2e333b); display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: #A9AEB6"><span><span class="kbd">↑</span> <span class="kbd">↓</span> choose</span><span><span class="kbd">[</span> <span class="kbd">]</span> switch without opening</span><span><span class="kbd">Esc</span> close</span></p>
+          </div>
+        </sc-if>
+
+        <div style="display: flex; align-items: flex-end; gap: 16px 28px; flex-wrap: wrap">
+          <div>
+            <h1 id="hero-h" class="sw" style="margin: 0 0 6px; font-size: 14px; font-weight: 500; color: #A9AEB6; animation: {{swA}}">{{heroTitle}}</h1>
+            <p class="num sw" style="margin: 0; font-size: 76px; line-height: .95; font-weight: 500; letter-spacing: -0.045em; color: {{heroColor}}; animation: {{swB}}">{{gainBig}}</p>
+          </div>
+          <sc-if value="{{hasRet}}" hint-placeholder-val="{{ true }}">
+          <div class="sw" style="display: grid; gap: 6px; padding-bottom: 8px; animation: {{swB}}">
+            <span class="num" style="font-size: 22px; font-weight: 560; letter-spacing: -0.02em; color: {{heroColor}}">{{ret}}</span>
+            <span title="Modified Dietz: the gain divided by the opening value plus half of any money moved during the day" style="font-size: 12.5px; color: #A9AEB6; border-bottom: 1px dotted var(--h-5b616b); cursor: help">{{retLabel}}</span>
+          </div>
+          </sc-if>
+        </div>
+        <p class="sw" style="margin: 0; font-size: 18px; line-height: 1.5; color: #D5D8DD; max-width: 60ch; letter-spacing: -0.01em; animation: {{swC}}">{{story}}</p>
+        <sc-if value="{{isBase}}" hint-placeholder-val="{{ false }}">
+          <p class="sw" style="margin: 0; border-top: 1px solid var(--h-2a2e35); padding-top: 18px; font-size: 13px; color: #A9AEB6; animation: {{swD}}">From 1 Dec, every day reads as one sum: opening value + money moved + investment gain = closing value.</p>
+        </sc-if>
+        <sc-if value="{{notBase}}" hint-placeholder-val="{{ true }}">
+        <div style="border-top: 1px solid var(--h-2a2e35); padding-top: 20px; display: grid; gap: 14px">
+          <div class="sw" style="display: grid; grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr) 18px minmax(0, 1fr) 18px minmax(0, 1fr); gap: 8px; align-items: end; animation: {{swD}}">
+            <div><p style="margin: 0; font-size: 12px; color: #A9AEB6">Opening value</p><p class="num" style="margin: 2px 0 0; font-size: 17px; font-weight: 560">{{opening}}</p></div>
+            <span aria-hidden="true" class="num" style="font-size: 17px; line-height: 1.45; color: #A9AEB6; text-align: center">{{op1}}</span>
+            <div><p style="margin: 0; font-size: 12px; color: #A9AEB6">{{flowLabel}}</p><p class="num" style="margin: 2px 0 0; font-size: 17px; font-weight: 560; color: {{flowColor}}"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">{{op1Word}} </span>{{flowAbs}}</p></div>
+            <span aria-hidden="true" class="num" style="font-size: 17px; line-height: 1.45; color: #A9AEB6; text-align: center">{{op2}}</span>
+            <div><p style="margin: 0; font-size: 12px; color: #A9AEB6">{{gainLabel}}</p><p class="num" style="margin: 2px 0 0; font-size: 17px; font-weight: 560; color: {{heroColor}}"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">{{op2Word}} </span>{{gainAbs}}</p></div>
+            <span aria-hidden="true" class="num" style="font-size: 17px; line-height: 1.45; color: #A9AEB6; text-align: center">=</span>
+            <div><p style="margin: 0; font-size: 12px; color: #A9AEB6">Closing value</p><p class="num" style="margin: 2px 0 0; font-size: 17px; font-weight: 600; color: #FFFFFF">{{close}}</p></div>
+          </div>
+          <div class="bar" aria-hidden="true" style="display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--h-1c1f25)">
+            <sc-for list="{{barSegs}}" as="b" hint-placeholder-count="3">
+              <span style="box-sizing: border-box; width: {{b.w}}; background: {{b.bg}}; border-left: {{b.sep}} solid var(--h-1c1f25); transition: width 320ms cubic-bezier(.2,.8,.2,1), border-left-width 320ms"></span>
+            </sc-for>
+          </div>
+          <p style="margin: 0; font-size: 12.5px; color: #A9AEB6">{{barNote}}</p>
+        </div>
+        </sc-if>
+      </section>
+
+      <aside aria-labelledby="check-h" style="flex: 1 1 320px; min-width: 0; background: var(--p-ffffff); border-radius: 24px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 26px; display: flex; flex-direction: column; gap: 16px">
+        <div>
+          <h2 id="check-h" style="margin: 0; font-size: 16px; font-weight: 620; letter-spacing: -0.01em">{{checkTitle}}</h2>
+          <p style="margin: 4px 0 0; font-size: 13px; color: var(--p-5b616b)">Nothing is estimated. If one of these were missing, the gain would wait.</p>
+        </div>
+        <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 2px">
+          <sc-for list="{{checks}}" as="c" hint-placeholder-count="4">
+            <li class="sw" style="animation: {{swC}}; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--p-eef0ea)">
+              <span style="width: 22px; height: 22px; border-radius: 50%; background: var(--p-e3f3ea); display: grid; place-items: center"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 6.3 2.2 2.2 4.8-5" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--p-0a7a52)"></path></svg></span>
+              <span><span style="display: block; font-weight: 560">{{c.title}}</span><span style="display: block; font-size: 12.5px; color: var(--p-5b616b)">{{c.detail}}</span></span>
+            </li>
+          </sc-for>
+        </ul>
+        <div style="margin-top: auto; padding: 14px; border-radius: 14px; background: var(--p-f7f8f5); display: flex; gap: 10px; align-items: flex-start">
+          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="10" cy="10" r="7.4" fill="none" stroke-width="1.6" style="stroke: var(--p-5b616b)"></circle><path d="M10 5.8V10l2.8 1.8" fill="none" stroke-width="1.6" stroke-linecap="round" style="stroke: var(--p-5b616b)"></path></svg>
+          <p style="margin: 0; font-size: 13px; color: var(--p-3d424a)"><b style="font-weight: 600">Thursday 3 December</b> is still closing. It publishes once every closing price and rate is in, so numbers never change after you've seen them.</p>
+        </div>
+      </aside>
+    </div>
+
+    <sc-if value="{{isFull}}" hint-placeholder-val="{{ true }}">
+    <dc-import name="ContributionField" theme="{{themeName}}" embedded="{{ true }}" account="{{scopeId}}" masked="{{hideOn}}" hint-size="100%,760px"></dc-import>
+    </sc-if>
+    <sc-if value="{{notFull}}" hint-placeholder-val="{{ false }}">
+      <section aria-labelledby="nd-h" class="sw" style="background: var(--p-ffffff); border-radius: 24px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 24px 28px; display: flex; gap: 16px 28px; align-items: center; flex-wrap: wrap; animation: {{swC}}">
+        <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--p-f2f3ef); box-shadow: inset 0 0 0 1px var(--p-e3e5df); display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="13" rx="2.5" fill="none" stroke-width="1.6" style="stroke: var(--p-5b616b)"></rect><path d="M3 8h14M7 2.5v3M13 2.5v3" stroke-width="1.6" stroke-linecap="round" style="stroke: var(--p-5b616b)"></path></svg></span>
+        <div style="flex: 999 1 420px; min-width: 0">
+          <h2 id="nd-h" style="margin: 0; font-size: 18px; font-weight: 620; letter-spacing: -0.015em">{{ndTitle}}</h2>
+          <p style="margin: 4px 0 0; font-size: 13.5px; color: var(--p-5b616b); max-width: 72ch">{{ndNote}}</p>
+        </div>
+        <button onClick="{{goLatest}}" style="flex: none; height: 44px; padding: 0 18px; border-radius: 14px; background: var(--p-0e1013); color: var(--p-f2f3ef); font-weight: 600">Open Wed 2 Dec</button>
+      </section>
+    </sc-if>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+      <section aria-labelledby="chart-h" style="flex: 999 1 620px; min-width: 0; background: var(--p-ffffff); border-radius: 24px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 26px 28px; display: grid; gap: 14px">
+        <div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-end">
+          <div>
+            <h2 id="chart-h" style="margin: 0; font-size: 18px; font-weight: 620; letter-spacing: -0.015em">Value against money invested</h2>
+            <p style="margin: 4px 0 0; font-size: 13px; color: var(--p-5b616b)">The gap between the lines is what your investments earned since 30 Nov.</p>
+          </div>
+          <div style="text-align: right">
+            <p class="num" style="margin: 0; font-size: 22px; font-weight: 560; letter-spacing: -0.02em; color: {{sinceColor}}">{{sinceGain}}</p>
+            <p class="num" style="margin: 0; font-size: 12.5px; color: var(--p-5b616b)">{{sinceRet}} {{sinceSpan}}, time-weighted</p>
+          </div>
+        </div>
+        <svg viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="{{chartLabel}}" style="width: 100%; height: 260px; display: block">
+          <line x1="0" x2="1000" y1="{{g1}}" y2="{{g1}}" vector-effect="non-scaling-stroke" style="stroke: var(--p-eef0ea)"></line>
+          <line x1="0" x2="1000" y1="{{g2}}" y2="{{g2}}" vector-effect="non-scaling-stroke" style="stroke: var(--p-eef0ea)"></line>
+          <line x1="0" x2="1000" y1="{{g3}}" y2="{{g3}}" vector-effect="non-scaling-stroke" style="stroke: var(--p-eef0ea)"></line>
+          <path d="{{fillPath}}" style="fill: var(--p-0a7a52); fill-opacity: var(--p-area)"></path>
+          <path d="{{invPath}}" fill="none" stroke-width="1.6" stroke-dasharray="6 5" vector-effect="non-scaling-stroke" style="stroke: var(--p-5436e8)"></path>
+          <path d="{{valPath}}" fill="none" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke: var(--p-0e1013)"></path>
+          <line x1="{{markX}}" x2="{{markX}}" y1="6" y2="254" stroke-width="1" stroke-dasharray="2 3" vector-effect="non-scaling-stroke" style="stroke: var(--p-5b616b)"></line>
+          <sc-for list="{{flowMarks}}" as="f" hint-placeholder-count="1">
+            <path d="{{f.d}}" style="fill: var(--p-5436e8)"></path>
+          </sc-for>
+        </svg>
+        <div class="num" style="display: flex; justify-content: space-between; font-size: 11.5px; color: var(--p-5b616b); font-family: 'Geist Mono', monospace">
+          <span>23 Nov</span><span>25 Nov</span><span>27 Nov</span><span>29 Nov</span><span>1 Dec</span><span>2 Dec</span>
+        </div>
+        <div style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: var(--p-3d424a)">
+          <span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 16px; height: 2px; background: var(--p-0e1013)"></span>Closing value</span>
+          <span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 16px; height: 0; border-top: 2px dashed var(--p-5436e8)"></span>Money invested</span>
+          <span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--p-cfe8db)"></span>Investment gain</span>
+          <span style="display: inline-flex; align-items: center; gap: 7px"><svg width="10" height="9" viewBox="0 0 10 9" aria-hidden="true"><path d="M0 9 5 0l5 9Z" style="fill: var(--p-5436e8)"></path></svg>Money in / out</span>
+          <span style="color: var(--p-5b616b)">Before 30 Nov, activity isn't confirmed, so no gain is claimed.</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="acct-h" style="flex: 1 1 320px; min-width: 0; background: var(--p-ffffff); border-radius: 24px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 26px; display: flex; flex-direction: column; gap: 12px">
+        <h2 id="acct-h" style="margin: 0; font-size: 16px; font-weight: 620">Accounts</h2>
+        <sc-for list="{{accts}}" as="a" hint-placeholder-count="2">
+          <button class="acct" onClick="{{a.pick}}" aria-pressed="{{a.pressed}}" style="text-align: left; padding: 16px; border-radius: 16px; box-shadow: 0 0 0 {{a.ringW}} {{a.ring}}; display: grid; gap: 10px; transition: box-shadow 160ms, background-color 120ms; width: 327px; height: 156px">
+            <span style="display: flex; justify-content: space-between; gap: 10px; align-items: center">
+              <span style="display: flex; gap: 12px; align-items: center; min-width: 0">
+                <span aria-hidden="true" style="width: 32px; height: 32px; flex: none; border-radius: 9px; background: var(--p-f2f3ef); box-shadow: inset 0 0 0 1px var(--p-e3e5df); display: grid; place-items: center; font-family: 'Geist Mono', monospace; font-size: 10.5px; font-weight: 600">{{a.mono}}</span>
+                <span style="min-width: 0"><b style="display: block; font-weight: 600; font-size: 15px">{{a.name}}</b><span style="font-size: 12.5px; color: var(--p-5b616b)">{{a.source}}</span></span>
+              </span>
+              <span class="num" style="text-align: right"><b style="display: block; font-weight: 600; font-size: 15px">{{a.value}}</b><span style="font-size: 12.5px; color: {{a.color}}">{{a.gain}}</span></span>
+            </span>
+            <span aria-hidden="true" style="height: 4px; border-radius: 2px; background: var(--p-eef0ea); overflow: hidden"><span style="display: block; height: 100%; width: {{a.share}}; background: var(--p-0e1013)"></span></span>
+            <span class="num" style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--p-5b616b)"><span>{{a.shareText}} of the total{{a.flowNote}}</span><span style="font-weight: 560; color: var(--p-3d424a)">{{a.action}}</span></span>
+          </button>
+        </sc-for>
+        <div style="margin-top: auto; padding-top: 12px; border-top: 1px solid var(--p-eef0ea); display: flex; justify-content: space-between; font-size: 13px">
+          <span style="color: var(--p-5b616b)">Cash across accounts</span><b class="num" style="font-weight: 600">{{cash}}</b>
+        </div>
+      </section>
+    </div>
+
+    <sc-if value="{{isFull}}" hint-placeholder-val="{{ true }}">
+    <section aria-labelledby="hold-h" style="background: var(--p-ffffff); border-radius: 24px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 26px 28px 14px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 12px">
+        <div>
+          <h2 id="hold-h" style="margin: 0; font-size: 18px; font-weight: 620; letter-spacing: -0.015em">Holdings</h2>
+          <p class="num" style="margin: 4px 0 0; font-size: 13px; color: var(--p-5b616b)">{{holdCount}} · weights include cash and add up to {{close}}</p>
+        </div>
+        <label style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 12px; box-shadow: 0 0 0 1px var(--p-e3e5df); min-width: 240px">
+          <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke-width="1.6" style="stroke: var(--p-5b616b)"></circle><path d="m13.2 13.2 3.6 3.6" stroke-width="1.6" stroke-linecap="round" style="stroke: var(--p-5b616b)"></path></svg>
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Search holdings</span>
+          <input type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Search by name or ticker" style="border: 0; outline: 0; font: inherit; color: inherit; background: transparent; width: 100%">
+        </label>
+      </div>
+      <div style="overflow-x: auto">
+        <div style="min-width: 760px">
+          <div style="display: grid; grid-template-columns: minmax(220px, 2.2fr) 1fr 1.2fr 1.4fr 1.1fr; gap: 16px; padding: 10px 8px; font-size: 12px; color: var(--p-5b616b); font-weight: 520; border-bottom: 1px solid var(--p-e3e5df)">
+            <span>Holding</span><span style="text-align: right">Price today</span><span style="text-align: right">Value</span><span>Weight</span><span style="text-align: right">Contribution ↓</span>
+          </div>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+            <div class="row num" style="display: grid; grid-template-columns: minmax(220px, 2.2fr) 1fr 1.2fr 1.4fr 1.1fr; gap: 16px; align-items: center; padding: 11px 8px; border-bottom: 1px solid var(--p-eef0ea); border-radius: 10px">
+              <span style="display: flex; align-items: center; gap: 12px; min-width: 0">
+                <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 50%; overflow: hidden; background: var(--p-f2f3ef); box-shadow: inset 0 0 0 1px var(--p-e3e5df); display: grid; place-items: center; font-size: 14px; font-weight: 620; letter-spacing: -0.01em">
+                  <sc-if value="{{r.hasLogo}}" hint-placeholder-val="{{ false }}"><img src="{{r.logo}}" alt="" style="width: 100%; height: 100%; box-sizing: border-box; padding: {{r.lpad}}; object-fit: {{r.fit}}; background: #FFFFFF"></sc-if>
+                  <sc-if value="{{r.noLogo}}" hint-placeholder-val="{{ true }}"><span>{{r.mono}}</span></sc-if>
+                </span>
+                <span style="min-width: 0"><b style="display: block; font-weight: 560">{{r.n}}</b><span style="font-size: 12px; color: var(--p-5b616b)"><span style="font-family: 'Geist Mono', monospace; font-size: 11.5px; font-weight: 600; color: var(--p-3d424a)">{{r.t}}</span> · {{r.acct}}</span></span>
+              </span>
+              <span style="text-align: right; color: {{r.pColor}}">{{r.p}}</span>
+              <span style="text-align: right; font-weight: 520">{{r.v}}</span>
+              <span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: 1; height: 4px; border-radius: 2px; background: var(--p-eef0ea); overflow: hidden"><span style="display: block; height: 100%; width: {{r.wBar}}; background: var(--p-3d424a)"></span></span><span style="width: 44px; text-align: right; font-size: 12.5px; color: var(--p-3d424a)">{{r.w}}</span></span>
+              <span style="text-align: right; font-weight: 600; color: {{r.gColor}}">{{r.g}}</span>
+            </div>
+          </sc-for>
+          <sc-if value="{{noMatch}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; padding: 22px 8px; color: var(--p-5b616b)">No holdings match “{{q}}”. Try a ticker like NVDA, or a name like Apple.</p>
+          </sc-if>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light"},"session":{"editor":"enum","options":["signed-in","sample"],"default":"signed-in"},"$preview":{"width":1440,"height":2660}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { scope: 'all', hidden: false, open: false, act: 0, swapN: 0, chip: false, q: '',
+      day: '2026-12-02', calOpen: false, calFocus: '2026-12-02', calMonth: 11, calFrom: 'day-trigger', calMoved: false, themePref: null, sysDark: false };
+    this.timers = [];
+  }
+  componentDidMount() {
+    this.rm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // "Match system" follows the device's light/dark setting live
+    if (typeof matchMedia === 'function') {
+      this.mq = matchMedia('(prefers-color-scheme: dark)');
+      this.onScheme = e => this.setState({ sysDark: e.matches });
+      if (this.mq.addEventListener) this.mq.addEventListener('change', this.onScheme);
+      this.setState({ sysDark: this.mq.matches });
+    }
+    this.onScroll = () => {
+      const el = document.getElementById('nf-hero');
+      if (!el) return;
+      const chip = el.getBoundingClientRect().bottom < 72;
+      if (chip !== this.state.chip) this.setState({ chip, open: chip ? false : this.state.open });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    // the header's backdrop blur traps fixed overlays, so outside clicks are caught here instead
+    this.onDown = e => {
+      if (!this.state.calOpen) return;
+      const t = e.target, box = document.getElementById('cal-dialog');
+      if (box && box.contains(t)) return;
+      if (t.closest && t.closest('#day-trigger, #day-trigger-hero')) return;
+      this.setState({ calOpen: false });
+    };
+    document.addEventListener('pointerdown', this.onDown);
+  }
+  componentDidUpdate(pp, ps) {
+    const st = this.state;
+    ps = ps || {};
+    // roving focus inside the calendar grid; give focus back to whichever trigger opened it
+    if (st.calOpen && (!ps.calOpen || ps.calFocus !== st.calFocus || ps.calMonth !== st.calMonth)) {
+      const el = document.getElementById('cal-' + st.calFocus);
+      if (el && document.activeElement !== el) el.focus();
+    }
+    if (!st.calOpen && ps.calOpen && st.calMoved) {
+      const t = document.getElementById(st.calFrom);
+      if (t) t.focus();
+    }
+  }
+  componentWillUnmount() { if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onScheme); window.removeEventListener('scroll', this.onScroll); document.removeEventListener('pointerdown', this.onDown); this.timers.forEach(clearTimeout); }
+  setScope(id) {
+    if (id === this.state.scope) { this.setState({ open: false }); return; }
+    this.setState({ scope: id, open: false, swapN: this.state.swapN + 1 });
+  }
+  cycle(dir) {
+    const order = ['all', 'brokerage', 'retirement'];
+    const i = order.indexOf(this.state.scope);
+    this.setScope(order[(i + dir + order.length) % order.length]);
+  }
+  setDay(id, closeCal) {
+    const st = this.state;
+    const patch = closeCal ? { calOpen: false, calMoved: true } : {};
+    if (id === st.day) { this.setState(patch); return; }
+    this.setState(Object.assign({ day: id, swapN: st.swapN + 1, calFocus: id, calMonth: +id.slice(5, 7) - 1 }, patch));
+  }
+  openCal(from) {
+    const st = this.state;
+    if (st.calOpen) { this.setState({ calOpen: false, calMoved: true }); return; }
+    this.setState({ calOpen: true, calFrom: from, calFocus: st.day, calMonth: +st.day.slice(5, 7) - 1, open: false, calMoved: false });
+  }
+  renderVals() {
+    const st = this.state, sc = st.scope, hide = st.hidden;
+    const order = ['all', 'brokerage', 'retirement'];
+    const eur = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
+    const money = (v, signed) => hide ? '€ ••••••' : (v < 0 ? '−' : signed && v > 0 ? '+' : '') + eur.format(Math.abs(v));
+    const pct = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 100).toFixed(2) + '%';
+    const N = { VOO: 'Vanguard S&P 500 ETF', MSFT: 'Microsoft', SPCX: 'SpaceX', TSLA: 'Tesla', NVDA: 'Nvidia', ALAB: 'Astera Labs', AAPL: 'Apple', TSM: 'Taiwan Semiconductor', AVGO: 'Broadcom', MU: 'Micron Technology', PLTR: 'Palantir' };
+    const P = { VOO: .0062, MSFT: .0101, SPCX: .0197, TSLA: -.0377, NVDA: .0702, ALAB: .0655, AAPL: -.0028, TSM: .0082, AVGO: -.0143, MU: -.0231, PLTR: .0217 };
+    // Logo images by ticker (same map as ContributionField). pad: inset for marks that aren't full-bleed. Missing = letter monogram.
+    const LOGO = {
+      AAPL: { src: '/_blob/2fa0c8e6b77e5241953af3ab885aa4c4', pad: '20%' },
+      MSFT: { src: '/_blob/d691d96b41dcd2a7255c0ddb912facb4', pad: '22%' },
+      SPCX: { src: '/_blob/07371af54b6d52d684295b8f3ec4ed33', pad: '0' },
+      TSLA: { src: '/_blob/7566e0dbad889ede8f0f6e7dce418058', pad: '16%' },
+      VOO: { src: '/_blob/97d30736cd0ecaa19be05d2cc05ec22d', pad: '0' },
+    };
+    const lg = t => LOGO[t] ? { logo: LOGO[t].src, lpad: LOGO[t].pad, fit: LOGO[t].pad === '0' ? 'cover' : 'contain' } : { logo: '', lpad: '0', fit: 'cover' };
+    const H = {
+      brokerage: [['VOO', 17532.47, 108], ['MSFT', 11000, 110], ['SPCX', 2980.8, 57.6], ['TSLA', 4720.8, -184.8], ['NVDA', 3657.6, 240], ['ALAB', 2224.8, 136.8]],
+      retirement: [['VOO', 7467.53, 46], ['AAPL', 8500, -24], ['TSM', 3948.8, 32], ['AVGO', 5770.8, -84], ['MU', 3348, -79.2], ['PLTR', 3026.8, 64.4]],
+    };
+    const CASH = { brokerage: -82.47, retirement: 3832.47 };
+    const D = {
+      all: { name: 'All accounts', mono: 'ALL', source: '2 accounts', open: 76505.6, flow: 1000, gain: 422.8, close: 77928.4,
+        hist: [75855.2, 76175.2, 76115.2, 76115.2, 75985.2, 75985.2, 75985.2, 76214.2, 76505.6, 77928.4], inv: [null, null, null, null, null, null, null, 76214.2, 76214.2, 77214.2], gains: [291.4, 422.8], flows: [0, 1000] },
+      brokerage: { name: 'Brokerage', mono: 'BR', source: 'Read-only connection · synced', open: 40566.4, flow: 1000, gain: 467.6, close: 42034,
+        hist: [40508, 40758, 40708, 40708, 40658, 40658, 40658, 40085.55, 40566.4, 42034], inv: [null, null, null, null, null, null, null, 40085.55, 40385.55, 41385.55], gains: [180.85, 467.6], flows: [300, 1000] },
+      retirement: { name: 'Retirement', mono: 'RT', source: 'CSV import · through 2 Dec', open: 35939.2, flow: 0, gain: -44.8, close: 35894.4,
+        hist: [35347.2, 35417.2, 35407.2, 35407.2, 35327.2, 35327.2, 35327.2, 36128.65, 35939.2, 35894.4], inv: [null, null, null, null, null, null, null, 36128.65, 35828.65, 35828.65], gains: [110.55, -44.8], flows: [-300, 0] },
+    };
+    const dayRet = a => a.gain / (a.open + a.flow / 2);
+
+    // ---- days: one closed day with full detail (2 Dec), one with totals only (1 Dec), the baseline (30 Nov)
+    const PICK = ['2026-11-30', '2026-12-01', '2026-12-02'];
+    const LATEST = '2026-12-02';
+    const IDX = { '2026-11-30': 7, '2026-12-01': 8, '2026-12-02': 9 };
+    const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const parse = id => new Date(Date.UTC(+id.slice(0, 4), +id.slice(5, 7) - 1, +id.slice(8, 10)));
+    const iso = dt => dt.toISOString().slice(0, 10);
+    const add = (id, n) => { const dt = parse(id); dt.setUTCDate(dt.getUTCDate() + n); return iso(dt); };
+    const fmtShort = id => { const dt = parse(id); return WD[dt.getUTCDay()].slice(0, 3) + ' ' + dt.getUTCDate() + ' ' + MON[dt.getUTCMonth()].slice(0, 3); };
+    const fmtLong = id => { const dt = parse(id); return WD[dt.getUTCDay()] + ' ' + dt.getUTCDate() + ' ' + MON[dt.getUTCMonth()]; };
+    const kindOf = id => {
+      if (id === '2026-11-30') return 'start';
+      if (id === '2026-12-01' || id === '2026-12-02') return 'closed';
+      if (id === '2026-12-03') return 'closing';
+      if (id > '2026-12-03') return 'future';
+      if (id < '2026-11-23') return 'none';
+      if (id === '2026-11-26') return 'holiday';
+      const wd = parse(id).getUTCDay();
+      return wd === 0 || wd === 6 ? 'weekend' : 'pre';
+    };
+    const ONE = {
+      all: { open: 76214.2, flow: 0, gain: 291.4, close: 76505.6, xfer: 300 },
+      brokerage: { open: 40085.55, flow: 300, gain: 180.85, close: 40566.4, xfer: 300 },
+      retirement: { open: 36128.65, flow: -300, gain: 110.55, close: 35939.2, xfer: 300 },
+    };
+    const dayVals = (id, s) => {
+      if (id === '2026-12-02') return Object.assign({ xfer: 0 }, D[s]);
+      if (id === '2026-12-01') return ONE[s];
+      const c = D[s].hist[7]; return { open: c, flow: 0, gain: 0, close: c, xfer: 0 };
+    };
+    const day = st.day, isFull = day === LATEST, isBase = day === '2026-11-30';
+    const di = PICK.indexOf(day);
+
+    const d0 = D[sc];
+    const d = Object.assign({ name: d0.name, mono: d0.mono, source: d0.source }, dayVals(day, sc));
+    const ids = sc === 'all' ? ['brokerage', 'retirement'] : [sc];
+    const merged = {};
+    ids.forEach(id => H[id].forEach(([t, v, g]) => { merged[t] = merged[t] || { t, v: 0, g: 0, accts: [] }; merged[t].v += v; merged[t].g += g; merged[t].accts.push(D[id].name); }));
+    const list = Object.values(merged).sort((a, b) => Math.abs(b.g) - Math.abs(a.g));
+    const cash = ids.reduce((a, id) => a + CASH[id], 0);
+    const top = list.find(h => h.g > 0), drag = list.find(h => h.g < 0);
+    const neg = d.gain < 0;
+    let story;
+    if (isBase) {
+      story = 'Tracking starts here. Every holding and cash balance was confirmed at the 30 Nov close, so gains are measured from this value. Earlier values were imported but never verified.';
+    } else if (!isFull) {
+      const x = money(d.xfer);
+      story = sc === 'all'
+        ? `Both accounts rose: Brokerage ${money(ONE.brokerage.gain, true)}, Retirement ${money(ONE.retirement.gain, true)}. You moved ${x} from Retirement to Brokerage; a transfer between your own accounts isn't money in or out.`
+        : sc === 'brokerage'
+          ? `Brokerage earned ${money(d.gain, true)}. The ${x} that arrived from Retirement is a transfer, not performance.`
+          : `Retirement earned ${money(d.gain, true)}. The ${x} sent to Brokerage is a transfer, not a loss.`;
+    } else {
+      story = d.gain >= 0
+        ? `${N[top.t]} led the day at ${money(top.g, true)}${drag ? `, while ${N[drag.t]} gave back ${money(drag.g, true)}` : ''}.`
+        : `${N[drag.t]} (${money(drag.g, true)}) and ${N[list.filter(h => h.g < 0)[1].t]} (${money(list.filter(h => h.g < 0)[1].g, true)}) outweighed ${N[top.t]} (${money(top.g, true)}).`;
+      story += d.flow ? ` The ${money(Math.abs(d.flow))} you ${d.flow > 0 ? 'added' : 'took out'} is money ${d.flow > 0 ? 'in' : 'out'}, not performance.` : ' No money moved in or out.';
+    }
+    const heroC = isBase ? '#F4F5F1' : neg ? '#FF5E45' : '#3ECF8E';
+
+    // ---- signed reconciliation bar: violet = money moved, green/orange = market, hatched = market loss taken out of a deposit
+    const F = d.flow, Gn = d.gain, isX = !!d.xfer;
+    let A = 0, B = 0, C = 0;
+    if (Gn >= 0) { A = Math.abs(F); B = Gn; }
+    else if (F > 0) { C = Math.min(-Gn, F); A = F - C; B = -Gn - C; }
+    else { A = Math.abs(F); B = -Gn; }
+    const span = A + B + C || 1;
+    const w = v => (v / span * 100).toFixed(2) + '%';
+    const barSegs = [
+      { w: w(A), bg: '#8B78FF', sep: '0px' },
+      { w: w(C), bg: 'repeating-linear-gradient(135deg, #FF5E45 0 2px, rgba(255,94,69,.22) 2px 5px)', sep: C && A ? '3px' : '0px' },
+      { w: w(B), bg: heroC, sep: B && (A || C) ? '3px' : '0px' },
+    ];
+    let barNote = "The bar is the day's change in value. Violet is money you moved; it never counts as performance.";
+    if (C) barNote += ' Hatched is the part the market took back.';
+    if (!F && neg) barNote = "The bar is the day's change in value: all of it from the market. No money moved.";
+    if (!F && !neg) barNote = isX ? `The bar is the day's change in value: all of it from the market. The ${money(d.xfer)} transfer between your accounts nets to zero.` : "The bar is the day's change in value: all of it from the market. No money moved.";
+    if (F && isX) barNote = `The bar is the day's change in value. Violet is the transfer ${F > 0 ? 'from Retirement' : 'to Brokerage'}; it never counts as performance.`;
+
+    // ---- swap animation: restarts on every scope or day change, never on first paint
+    const nm = st.swapN ? (st.swapN % 2 ? 'nfInA' : 'nfInB') : '';
+    const anim = ms => nm ? `${nm} 240ms cubic-bezier(.2,.8,.2,1) ${ms}ms both` : 'none';
+
+    // ---- chart (whole history; numbers run through the chosen day)
+    const vals = d0.hist.concat(d0.inv.filter(v => v !== null));
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const padV = (hi - lo) * .14; lo -= padV; hi += padV;
+    const X = i => 12 + i * (976 / 9), Y = v => 250 - (v - lo) / (hi - lo) * 236;
+    const valPath = d0.hist.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join('');
+    let invPath = '';
+    d0.inv.forEach((v, i) => { if (v === null) return; invPath += invPath ? `H${X(i).toFixed(1)}V${Y(v).toFixed(1)}` : `M${X(i).toFixed(1)},${Y(v).toFixed(1)}`; });
+    let fill = '';
+    for (let i = 7; i <= 9; i++) fill += (i === 7 ? 'M' : 'L') + X(i).toFixed(1) + ',' + Y(d0.hist[i]).toFixed(1);
+    fill += `L${X(9).toFixed(1)},${Y(d0.inv[9]).toFixed(1)}V${Y(d0.inv[8]).toFixed(1)}H${X(8).toFixed(1)}V${Y(d0.inv[7]).toFixed(1)}H${X(7).toFixed(1)}Z`;
+    const flowMarks = d0.flows.map((f, k) => f ? { d: f > 0 ? `M${X(8 + k) - 7},258L${X(8 + k)},244L${X(8 + k) + 7},258Z` : `M${X(8 + k) - 7},244L${X(8 + k)},258L${X(8 + k) + 7},244Z` } : null).filter(Boolean);
+    const ix = IDX[day];
+    const since = d0.hist[ix] - d0.inv[ix];
+    const r1 = d0.gains[0] / (d0.hist[7] + d0.flows[0] / 2), r2 = d0.gains[1] / (d0.hist[8] + d0.flows[1] / 2);
+    const sinceRet = ix === 7 ? 0 : ix === 8 ? r1 : (1 + r1) * (1 + r2) - 1;
+    const g = v => Y(v).toFixed(1);
+    const step = (hi - lo) / 4;
+
+    // ---- holdings
+    const total = d.close;
+    const q = st.q.trim().toLowerCase();
+    const match = (t, n) => !q || t.toLowerCase().includes(q) || n.toLowerCase().includes(q);
+    const rows = list.filter(h => match(h.t, N[h.t])).map(h => ({ ...lg(h.t), t: h.t, n: N[h.t], mono: h.t[0], hasLogo: !!LOGO[h.t], noLogo: !LOGO[h.t],
+      acct: h.accts.join(', '), p: pct(P[h.t]), pColor: P[h.t] < 0 ? 'var(--p-b8300a)' : 'var(--p-0a7a52)',
+      v: money(h.v), w: (h.v / total * 100).toFixed(1) + '%', wBar: (h.v / total * 100 * 2.5).toFixed(1) + '%', g: money(h.g, true), gColor: h.g < 0 ? 'var(--p-b8300a)' : 'var(--p-0a7a52)' }));
+    if (match('EUR', 'Cash')) rows.push({ t: 'EUR', n: 'Cash', mono: '€', logo: '', lpad: '0', fit: 'cover', hasLogo: false, noLogo: true, acct: ids.map(id => D[id].name + ' ' + money(CASH[id])).join(' · '), p: '—', pColor: 'var(--p-5b616b)',
+      v: money(cash), w: (cash / total * 100).toFixed(1) + '%', wBar: (Math.max(0, cash) / total * 250).toFixed(1) + '%', g: money(0), gColor: 'var(--p-5b616b)' });
+
+    // ---- accounts (values for the chosen day)
+    const allClose = dayVals(day, 'all').close;
+    const acctRow = id => { const a = Object.assign({}, D[id], dayVals(day, id));
+      const flowNote = !a.flow ? '' : a.xfer ? ' · ' + money(a.flow, true) + (a.flow > 0 ? ' transferred in' : ' transferred out') : ' · ' + money(a.flow, true) + ' deposited';
+      return { name: a.name, mono: a.mono, source: a.source, value: money(a.close),
+        gain: isBase ? 'Starting value' : money(a.gain, true) + ' · ' + pct(dayRet(a)), color: isBase ? 'var(--p-5b616b)' : a.gain < 0 ? 'var(--p-b8300a)' : 'var(--p-0a7a52)', share: (a.close / allClose * 100).toFixed(1) + '%',
+        shareText: (a.close / allClose * 100).toFixed(1) + '%', flowNote,
+        pressed: String(sc === id), ring: sc === id ? 'var(--p-0e1013)' : 'var(--p-e3e5df)', ringW: sc === id ? '1.5px' : '1px',
+        action: sc === id ? 'Show all accounts' : 'Show only this',
+        pick: () => this.setScope(sc === id ? 'all' : id) }; };
+
+    // ---- account picker
+    const POP = { on: 'var(--h-262a31)' }; /*hero*/
+    const opts = order.map((id, i) => { const a = Object.assign({}, D[id], dayVals(day, id));
+      return { id: 'scope-opt-' + id, name: a.name, mono: a.mono, isAll: id === 'all', notAll: id !== 'all', source: a.source,
+        value: money(a.close), gain: isBase ? 'Starting value' : money(a.gain, true) + ' · ' + pct(dayRet(a)), color: isBase ? '#A9AEB6' : a.gain < 0 ? '#FF5E45' : '#7BE3B3', /*hero*/
+        sel: String(sc === id), checkOp: sc === id ? 1 : 0, bg: st.act === i ? POP.on : 'transparent', sepAfter: id === 'all',
+        pick: () => this.setScope(id), hover: () => { if (st.act !== i) this.setState({ act: i }); } }; });
+    const onComboKey = e => {
+      const k = e.key, open = st.open, n = order.length;
+      if (k === '[' || k === ']') return;
+      if (!open) {
+        if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'Enter' || k === ' ') { e.preventDefault(); this.setState({ open: true, act: order.indexOf(sc) }); }
+        return;
+      }
+      if (k === 'ArrowDown') { e.preventDefault(); this.setState({ act: Math.min(st.act + 1, n - 1) }); }
+      else if (k === 'ArrowUp') { e.preventDefault(); this.setState({ act: Math.max(st.act - 1, 0) }); }
+      else if (k === 'Home') { e.preventDefault(); this.setState({ act: 0 }); }
+      else if (k === 'End') { e.preventDefault(); this.setState({ act: n - 1 }); }
+      else if (k === 'Enter' || k === ' ') { e.preventDefault(); this.setScope(order[st.act]); }
+      else if (k === 'Escape') { e.preventDefault(); this.setState({ open: false }); }
+      else if (k === 'Tab') { this.setState({ open: false }); }
+      else if (/^[a-z]$/i.test(k)) {
+        for (let j = 1; j <= n; j++) { const c = (st.act + j) % n; if (D[order[c]].name[0].toLowerCase() === k.toLowerCase()) { this.setState({ act: c }); break; } }
+      }
+    };
+    const onMainKey = e => {
+      if (e.key !== '[' && e.key !== ']') return;
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      e.preventDefault(); this.cycle(e.key === ']' ? 1 : -1);
+    };
+
+    // ---- day stepper: skips days with nothing to review
+    const canPrev = di > 0, canNext = di < PICK.length - 1;
+    const goPrev = () => { if (canPrev) this.setDay(PICK[di - 1]); };
+    const goNext = () => { if (canNext) this.setDay(PICK[di + 1]); };
+    const onStepKey = e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goPrev(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); goNext(); }
+      else if (e.key === 'ArrowDown' && e.target && e.target.id === 'day-trigger') { e.preventDefault(); this.openCal('day-trigger'); }
+    };
+
+    // ---- calendar (Mon-first; Nov and Dec 2026 hold the whole history)
+    const MIN_M = 10, MAX_M = 11;
+    const cm = st.calMonth, foc = st.calFocus;
+    const KD = { closed: 0, start: 1, closing: 2, holiday: 3, weekend: 4, pre: 5, none: 6, future: 7 };
+    const describe = id => {
+      const k = kindOf(id);
+      if (k === 'closed') { const v = dayVals(id, sc); return { head: fmtShort(id) + ' · ' + money(v.gain, true), body: id === LATEST ? 'Latest closed day, with every detail.' : 'Closed and verified. Totals by account; holding detail is only in this prototype for 2 Dec.', aria: (v.gain < 0 ? 'loss ' : 'gain ') + (hide ? 'hidden' : eur.format(Math.abs(v.gain))) }; }
+      if (k === 'start') return { head: fmtShort(id) + ' · Tracking starts', body: 'Starting value confirmed at the close. No gain is claimed on the first day.', aria: 'tracking starts, starting value' };
+      if (k === 'closing') return { head: fmtShort(id) + ' · Still closing', body: 'It publishes once every closing price and rate is in, so its numbers never change after you see them.', aria: 'still closing, not available yet' };
+      if (k === 'holiday') return { head: fmtShort(id) + ' · US markets closed', body: 'Thanksgiving. No prices, so there is nothing to review.', aria: 'US markets closed for Thanksgiving, not available' };
+      if (k === 'weekend') return { head: fmtShort(id) + ' · Weekend', body: 'Markets were closed and nothing was priced.', aria: 'weekend, nothing priced, not available' };
+      if (k === 'pre') return { head: fmtShort(id) + ' · Before tracking', body: 'Values were imported but not verified, so no gain is claimed.', aria: 'before tracking started, not available' };
+      if (k === 'future') return { head: fmtShort(id) + ' · Not closed yet', body: 'Nothing to review until the day closes.', aria: 'not closed yet, not available' };
+      return { head: fmtShort(id) + ' · No history', body: 'Your Nestfolio history starts on 23 Nov.', aria: 'no history, not available' };
+    };
+    const first = Date.UTC(2026, cm, 1), last = new Date(Date.UTC(2026, cm + 1, 0)).getUTCDate();
+    const lead = (new Date(first).getUTCDay() + 6) % 7;
+    const cells = [];
+    for (let i = 0; i < lead; i++) cells.push({ real: false, id: 'x' + i, sel: 'false' });
+    for (let n = 1; n <= last; n++) {
+      const id = iso(new Date(Date.UTC(2026, cm, n))), k = kindOf(id), open = k === 'closed' || k === 'start';
+      const isSel = id === day, v = open ? dayVals(id, sc) : null, ds = describe(id);
+      let sub = '', subC = 'var(--p-5b616b)', bg = 'transparent', fg = 'var(--p-0e1013)', border = '1px solid transparent', fw = 560;
+      if (k === 'closed') { const up = v.gain >= 0; sub = (up ? '▲ ' : '▼ ') + (hide ? '•••' : Math.round(Math.abs(v.gain)).toLocaleString('en-IE')); subC = up ? 'var(--p-0a7a52)' : 'var(--p-b8300a)'; fw = 620; }
+      else if (k === 'start') { sub = 'start'; }
+      else if (k === 'closing') { sub = 'closing'; subC = 'var(--p-5b616b)'; border = '1.5px dashed var(--p-5b616b)'; }
+      else if (k === 'holiday' || k === 'weekend') { sub = k === 'holiday' ? 'holiday' : ''; fg = 'var(--p-9aa0a8)'; subC = 'var(--p-9aa0a8)'; bg = 'repeating-linear-gradient(135deg, var(--p-f0f1ec) 0 2px, transparent 2px 6px)'; }
+      else if (k === 'pre') { sub = '—'; fg = 'var(--p-9aa0a8)'; subC = 'var(--p-9aa0a8)'; }
+      else { fg = 'var(--p-9aa0a8)'; fw = 500; }
+      if (isSel) { bg = 'var(--p-0e1013)'; fg = 'var(--p-f2f3ef)'; subC = 'var(--p-f2f3ef)'; }
+      cells.push({ real: true, id: 'cal-' + id, n, sub, subC, bg, fg, border, fw, sel: String(isSel), open: String(open),
+        dis: String(!open), tab: id === foc ? 0 : -1, cursor: open ? 'pointer' : 'default',
+        title: open ? '' : ds.head.split(' · ')[1] + '. ' + ds.body,
+        label: fmtLong(id) + ', ' + ds.aria + (isSel ? ', selected' : ''),
+        pick: () => { this.setState({ calFocus: id }); if (open) this.setDay(id, true); },
+        focus: () => { if (st.calFocus !== id) this.setState({ calFocus: id }); } });
+    }
+    while (cells.length % 7) cells.push({ real: false, id: 'y' + cells.length, sel: 'false' });
+    const weeks = [];
+    for (let i = 0; i < cells.length; i += 7) weeks.push({ days: cells.slice(i, i + 7) });
+    const moveFocus = id => {
+      if (id < '2026-11-01') id = '2026-11-01';
+      if (id > '2026-12-31') id = '2026-12-31';
+      this.setState({ calFocus: id, calMonth: +id.slice(5, 7) - 1 });
+    };
+    const shiftMonth = (id, dm) => {
+      const dt = parse(id), m = dt.getUTCMonth() + dm;
+      if (m < MIN_M || m > MAX_M) return id;
+      const lastD = new Date(Date.UTC(2026, m + 1, 0)).getUTCDate();
+      return iso(new Date(Date.UTC(2026, m, Math.min(dt.getUTCDate(), lastD))));
+    };
+    const onCalKey = e => {
+      const k = e.key, inGrid = e.target && /^cal-\d/.test(e.target.id || '');
+      if (k === 'Escape') { e.preventDefault(); this.setState({ calOpen: false, calMoved: true }); return; }
+      if (k === 'Tab') {
+        const box = document.getElementById('cal-dialog');
+        const f = box ? Array.from(box.querySelectorAll('button')).filter(b => b.tabIndex >= 0) : [];
+        if (f.length) {
+          const i = f.indexOf(document.activeElement);
+          if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+          else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+        }
+        return;
+      }
+      if (!inGrid) return;
+      const wd = (parse(foc).getUTCDay() + 6) % 7;
+      const map = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -wd, End: 6 - wd };
+      if (k in map) { e.preventDefault(); moveFocus(add(foc, map[k])); }
+      else if (k === 'PageUp') { e.preventDefault(); moveFocus(shiftMonth(foc, e.shiftKey ? -12 : -1)); }
+      else if (k === 'PageDown') { e.preventDefault(); moveFocus(shiftMonth(foc, e.shiftKey ? 12 : 1)); }
+      else if (k === 'Enter' || k === ' ') {
+        e.preventDefault();
+        const kk = kindOf(foc);
+        if (kk === 'closed' || kk === 'start') this.setDay(foc, true);
+      }
+    };
+    const fd = describe(foc);
+    const monthTo = dm => () => { const m = cm + dm; if (m < MIN_M || m > MAX_M) return; this.setState({ calMonth: m, calFocus: shiftMonth(foc, dm) }); };
+
+    // ---- what each day's numbers rest on
+    let checks;
+    if (isFull) checks = [
+      { title: `${list.length} closing prices`, detail: 'Regular-session closes for 2 Dec' },
+      { title: 'USD → EUR 0.8000', detail: '2 Dec fixing, applied to every US listing' },
+      { title: ids.length === 2 ? 'Both sources up to date' : d.name + ' up to date', detail: ids.length === 2 ? 'Brokerage synced · Retirement CSV covers 2 Dec' : (sc === 'brokerage' ? 'Read-only connection synced' : 'CSV import covers 2 Dec') },
+      { title: d.flow ? 'Deposit confirmed as money in' : 'No cash movements', detail: d.flow ? `${money(d.flow, true)} into Brokerage, kept out of the gain` : 'Confirmed for 2 Dec' },
+    ];
+    else if (!isBase) checks = [
+      { title: 'Closing prices for 1 Dec', detail: 'Every holding priced at the regular-session close' },
+      { title: 'USD → EUR fixing for 1 Dec', detail: 'Applied to every US listing' },
+      { title: ids.length === 2 ? 'Both sources up to date' : d.name + ' up to date', detail: ids.length === 2 ? 'Brokerage synced · Retirement CSV covers 1 Dec' : (sc === 'brokerage' ? 'Read-only connection synced' : 'CSV import covers 1 Dec') },
+      { title: 'Transfer matched across accounts', detail: `${money(ONE.all.xfer)} out of Retirement and into Brokerage, kept out of the gain` },
+    ];
+    else checks = [
+      { title: 'Holdings confirmed', detail: 'Every position matched to its source at the 30 Nov close' },
+      { title: 'Cash confirmed', detail: ids.length === 2 ? 'Brokerage and Retirement balances' : d.name + ' balance' },
+      { title: 'Starting value set', detail: 'Gains are measured from this value' },
+      { title: 'Earlier values imported', detail: '23–27 Nov shown for context; no gain claimed' },
+    ];
+
+    // colour theme: the board's prop sets the starting choice, the header control changes it
+    const TH = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Match system']];
+    const pref = st.themePref || (['light', 'dark', 'auto'].includes(this.props.theme) ? this.props.theme : 'light');
+    const themeName = pref === 'auto' ? (st.sysDark ? 'dark' : 'light') : pref;
+    const pickTheme = (id, focus) => {
+      this.setState({ themePref: id });
+      if (focus) { const el = document.getElementById('thm-' + id); if (el) el.focus(); }
+    };
+    const themes = TH.map(([id, label]) => ({
+      id: 'thm-' + id, label: id === 'auto' ? label + (pref === 'auto' ? ' (now ' + themeName + ')' : '') : label,
+      on: String(pref === id), tab: pref === id ? 0 : -1, isLight: id === 'light', isDark: id === 'dark', isAuto: id === 'auto',
+      bg: pref === id ? 'var(--p-0e1013)' : 'transparent', fg: pref === id ? 'var(--p-f2f3ef)' : 'var(--p-5b616b)',
+      pick: () => pickTheme(id, false),
+    }));
+    const onThemeKey = e => {
+      const i = TH.findIndex(t => t[0] === pref), n = TH.length;
+      const j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+      if (j === undefined) return;
+      e.preventDefault(); e.stopPropagation();
+      pickTheme(TH[(j + n) % n][0], true);
+    };
+    return {
+      session: this.props.session === 'sample' ? 'sample' : 'signed-in', isSample: this.props.session === 'sample',
+      themeName, themes, onThemeKey,
+      scopeId: sc, hideOn: hide, scopeName: d.name, scopeMono: d.mono,
+      open: st.open, openStr: String(st.open), activeId: st.open ? 'scope-opt-' + order[st.act] : '',
+      chevRot: st.open ? 'rotate(180deg)' : 'none', opts, onComboKey, onMainKey,
+      toggleOpen: () => this.setState({ open: !st.open, act: order.indexOf(sc), calOpen: false }),
+      closeMenu: () => this.setState({ open: false }),
+      chip: st.chip, chipOpen: () => {
+        window.scrollTo({ top: 0, behavior: this.rm ? 'auto' : 'smooth' });
+        this.timers.push(setTimeout(() => this.setState({ open: true, act: order.indexOf(this.state.scope) }), this.rm ? 0 : 380));
+      },
+      swA: anim(0), swB: anim(40), swC: anim(80), swD: anim(120),
+      hidden: String(hide), privacyLabel: hide ? 'Show' : 'Hide', togglePrivacy: () => this.setState({ hidden: !hide }),
+
+      dayShort: fmtShort(day), dayLong: fmtLong(day), dayLongAria: fmtLong(day),
+      badge: isBase ? 'Verified baseline' : 'Verified close',
+      calOpen: st.calOpen, calOpenStr: String(st.calOpen), calChev: st.calOpen ? 'rotate(180deg)' : 'none',
+      toggleCalHeader: () => this.openCal('day-trigger'), toggleCalHero: () => this.openCal('day-trigger-hero'),
+      prevDis: String(!canPrev), prevOp: canPrev ? 1 : .35, prevCur: canPrev ? 'pointer' : 'default',
+      prevAria: canPrev ? 'Previous day, ' + fmtLong(PICK[di - 1]) : 'Previous day, not available: tracking starts on 30 Nov',
+      prevTitle: canPrev ? fmtShort(PICK[di - 1]) : 'Tracking starts on 30 Nov',
+      nextDis: String(!canNext), nextOp: canNext ? 1 : .35, nextCur: canNext ? 'pointer' : 'default',
+      nextAria: canNext ? 'Next day, ' + fmtLong(PICK[di + 1]) : 'Next day, not available: Thursday 3 December is still closing',
+      nextTitle: canNext ? fmtShort(PICK[di + 1]) : '3 Dec is still closing',
+      goPrev, goNext, onStepKey,
+      monthName: MON[cm] + ' 2026', weeks, onCalKey,
+      wkHead: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map(f => ({ full: f, s: f.slice(0, 2) })),
+      mPrevDis: String(cm <= MIN_M), mPrevOp: cm <= MIN_M ? .35 : 1, mPrevCur: cm <= MIN_M ? 'default' : 'pointer', mPrevTitle: cm <= MIN_M ? 'Your history starts in November' : 'November',
+      mNextDis: String(cm >= MAX_M), mNextOp: cm >= MAX_M ? .35 : 1, mNextCur: cm >= MAX_M ? 'default' : 'pointer', mNextTitle: cm >= MAX_M ? 'Nothing after December yet' : 'December',
+      monthPrev: monthTo(-1), monthNext: monthTo(1),
+      noteHead: fd.head + '.', noteBody: fd.body,
+      goLatest: () => this.setDay(LATEST, true),
+
+      isBase, notBase: !isBase, hasRet: !isBase, isFull, notFull: !isFull,
+      heroTitle: isBase ? 'Starting value' : neg ? 'Net investment loss' : 'Net investment gain',
+      gainBig: isBase ? money(d.close) : money(d.gain, true), ret: pct(dayRet(d)), heroColor: heroC,
+      retLabel: !F ? 'day return' : isX ? (F > 0 ? 'day return, adjusted for the transfer in' : 'day return, adjusted for the transfer out') : F > 0 ? 'day return, adjusted for your deposit' : 'day return, adjusted for your withdrawal',
+      story, opening: money(d.open), close: money(d.close),
+      op1: F < 0 ? '−' : '+', op1Word: F < 0 ? 'minus' : 'plus',
+      flowLabel: isX ? (F > 0 ? 'Transfer in' : F < 0 ? 'Transfer out' : 'Transfers, net') : F > 0 ? 'Money in' : F < 0 ? 'Money out' : 'No money moved',
+      flowAbs: money(Math.abs(F)), flowColor: F ? '#B3A6FF' : '#A9AEB6',
+      op2: neg ? '−' : '+', op2Word: neg ? 'minus' : 'plus', gainLabel: neg ? 'Investment loss' : 'Investment gain', gainAbs: money(Math.abs(Gn)),
+      barSegs, barNote,
+      checkTitle: isBase ? 'What the starting value rests on' : isFull ? "What today's numbers rest on" : `What ${fmtShort(day).slice(4)}'s numbers rest on`,
+      checks,
+      ndTitle: isBase ? 'Nothing moved yet on 30 Nov' : `What moved on ${fmtShort(day)}`,
+      ndNote: isBase
+        ? 'The starting day has no gain to break down. Contributions and holdings start from 1 Dec.'
+        : 'The totals above are real and reconcile into the 2 Dec opening value. Contributions by holding and per-holding prices are only in this prototype for 2 Dec.',
+      valPath, invPath, fillPath: fill, flowMarks, g1: g(lo + step), g2: g(lo + step * 2), g3: g(lo + step * 3), markX: X(ix).toFixed(1),
+      sinceGain: money(since, true), sinceRet: pct(sinceRet), sinceColor: since < 0 ? 'var(--p-b8300a)' : since > 0 ? 'var(--p-0a7a52)' : 'var(--p-5b616b)',
+      sinceSpan: isFull ? 'since 30 Nov' : isBase ? 'on the first day' : 'from 30 Nov to 1 Dec',
+      chartLabel: `${d.name}: closing value from 23 Nov to 2 Dec, ending at ${money(d0.close)}. Marked day ${fmtLong(day)}, with ${money(since, true)} of investment gain since 30 Nov.`,
+      accts: ['brokerage', 'retirement'].map(acctRow), cash: isFull ? money(cash) : 'Only for 2 Dec here',
+      holdCount: `${list.length} holdings and cash`, rows, q: st.q, noMatch: rows.length === 0,
+      onQ: e => this.setState({ q: e.target.value }),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nestfolio · Accounts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F3EF}
+body:has(.nf[data-theme="dark"]){background:#0E1013;color-scheme:dark}
+.nf{--h-0e1013:#0E1013;--h-1a1d22:#1A1D22;--h-1c1f25:#1C1F25;--h-262a31:#262A31;--h-2a2e35:#2A2E35;--h-2e333b:#2E333B;--h-5b616b:#5B616B;--h-panel:none;--p-0a7a52:#0A7A52;--p-0e1013:#0E1013;--p-3d424a:#3D424A;--p-5436e8:#5436E8;--p-5b616b:#5B616B;--p-9aa0a8:#9AA0A8;--p-area:.14;--p-b8300a:#B8300A;--p-cfe8db:#CFE8DB;--p-e3e5df:#E3E5DF;--p-e3f3ea:#E3F3EA;--p-eef0ea:#EEF0EA;--p-f0f1ec:#F0F1EC;--p-f2f3ef:#F2F3EF;--p-f7f8f5:#F7F8F5;--p-ffffff:#FFFFFF;--p-glass86:rgba(242,243,239,.86)}
+.nf[data-theme="dark"]{--h-0e1013:#20242A;--h-1a1d22:#2A2F36;--h-1c1f25:#14171B;--h-262a31:#353B44;--h-2a2e35:#343A43;--h-2e333b:#3E4550;--h-5b616b:#6B717B;--h-panel:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px #343A43;--p-0a7a52:#3ECF8E;--p-0e1013:#F4F5F1;--p-3d424a:#D5D8DD;--p-5436e8:#8B78FF;--p-5b616b:#A9AEB6;--p-9aa0a8:#5E646D;--p-area:.16;--p-b8300a:#FF5E45;--p-cfe8db:#1F4537;--p-e3e5df:#2A2E35;--p-e3f3ea:#17342A;--p-eef0ea:#23272E;--p-f0f1ec:#191C21;--p-f2f3ef:#0E1013;--p-f7f8f5:#1C1F25;--p-ffffff:#16191E;--p-glass86:rgba(14,16,19,.86)}
+.nf{--mv-t:#5436E8;--mv-soft:#EEEBFF;--mv-edge:#D9D2FF;--loss-soft:#FBE8E2;--stripe:rgba(255,255,255,.28)}
+.nf[data-theme="dark"]{--mv-t:#B3A6FF;--mv-soft:#221D3A;--mv-edge:#3A3266;--loss-soft:#3A1D17;--stripe:rgba(14,16,19,.30)}
+a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
+.nf button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.nf button:focus-visible,.nf a:focus-visible{outline:2px solid var(--p-0e1013);outline-offset:2px;border-radius:10px}
+.nf .ink a:focus-visible,.nf .ink button:focus-visible{outline-color:#F4F5F1}
+.nf .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum","ss01"}
+.nf .mono{font-family:'Geist Mono',monospace}
+.nf .thm{transition:background-color 120ms,color 120ms}.nf .thm[aria-checked="false"]:hover{background:var(--p-f2f3ef);color:var(--p-0e1013)}
+.nf .lbtn{transition:background-color 120ms}
+.nf .lbtn:hover{background:var(--p-f7f8f5)}
+.nf .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.nf .acards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:20px;align-items:start}
+.nf .crow{display:grid;grid-template-columns:minmax(150px,1.3fr) minmax(0,1.1fr) minmax(0,.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:0 14px;align-items:center}
+.nf .cov{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:0 10px;align-items:center}
+.nf .mv{background-image:repeating-linear-gradient(135deg,var(--stripe) 0 2px,transparent 2px 6px)}
+.nf a.btnlink{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:12px;background:var(--p-ffffff);box-shadow:0 0 0 1px var(--p-e3e5df);font-weight:560;font-size:13px;text-decoration:none;color:var(--p-0e1013);box-sizing:border-box}
+.nf a.btnlink:hover{background:var(--p-f7f8f5)}
+@media (max-width: 1100px){.nf .layout{grid-template-columns:minmax(0,1fr)}}
+@media (max-width: 860px){
+.nf header{position:static !important}
+.nf .hero-line{font-size:26px !important}
+.nf .wrap{padding-left:16px !important;padding-right:16px !important}
+.nf .card{padding-left:16px !important;padding-right:16px !important}
+.nf .crow{grid-template-columns:minmax(0,1fr) auto auto}
+.nf .c-hide{display:none !important}
+.nf a.btnlink{min-height:44px}
+.nf .big{font-size:28px !important}
+}
+@media (max-width: 420px){.nf .hide-xs{display:none !important}.nf .crow{font-size:13px;gap:0 10px}}
+@keyframes nfIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.nf *{animation-duration:1ms !important;transition-duration:1ms !important}}
+</style>
+</helmet>
+<div class="nf" data-theme="{{themeName}}" style="min-height: 100vh; background: var(--p-f2f3ef); color: var(--p-0e1013); font-family: Geist, Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+
+  <header style="position: sticky; top: 0; z-index: 20; background: var(--p-glass86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--p-e3e5df)">
+    <div class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--p-0e1013)">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" style="fill: var(--p-0e1013)"></rect><path d="M8 19V10.5c1.6-2.3 3.4-1.6 5.6.8l4.8 6.6c1.8 2.2 3 1.5 3-1.1V9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--p-f2f3ef)"></path></svg>
+        <span style="font-weight: 650; font-size: 16px; letter-spacing: -0.02em">Nestfolio</span>
+      </a>
+      <nav aria-label="Primary" style="display: flex; gap: 2px; flex-wrap: wrap">
+        <a href="Main.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Today</a>
+        <a href="Holdings.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Holdings</a>
+        <a href="Activity.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Activity</a>
+        <a href="Accounts.dc.html" aria-current="page" style="padding: 8px 12px; border-radius: 10px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); font-weight: 560; text-decoration: none">Accounts</a>
+        <a href="Performance.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Performance</a>
+      </nav>
+      <div style="flex: 1 1 20px"></div>
+      <button onClick="{{togglePrivacy}}" aria-pressed="{{hiddenStr}}" aria-label="Hide balances" style="height: 40px; padding: 0 12px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: flex; align-items: center; gap: 8px; font-weight: 540">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z" fill="none" stroke="currentColor" stroke-width="1.6"></path><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle></svg>{{privacyLabel}}
+      </button>
+      <div role="radiogroup" aria-label="Colour theme" onKeyDown="{{onThemeKey}}" style="display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df)">
+        <sc-for list="{{themes}}" as="m" hint-placeholder-count="3">
+          <button id="{{m.id}}" class="thm" role="radio" aria-checked="{{m.on}}" aria-label="{{m.label}}" title="{{m.label}}" tabIndex="{{m.tab}}" onClick="{{m.pick}}" style="width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: {{m.bg}}; color: {{m.fg}}">
+            <sc-if value="{{m.isLight}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></sc-if>
+            <sc-if value="{{m.isDark}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg></sc-if>
+            <sc-if value="{{m.isAuto}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 2.2a5.8 5.8 0 0 1 0 11.6Z" fill="currentColor"></path></svg></sc-if>
+          </button>
+        </sc-for>
+      </div>
+      <dc-import name="AccountMenu" session="{{session}}" theme="{{themeName}}" hide="{{hiddenStr}}" hint-size="140px,40px"></dc-import>
+    </div>
+  </header>
+  <sc-if value="{{isSample}}" hint-placeholder-val="{{ false }}"><dc-import name="SampleBanner" hint-size="100%,56px"></dc-import></sc-if>
+
+  <main class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 28px 32px 64px; display: grid; gap: 20px">
+
+    <section aria-labelledby="hero-h" class="card ink" style="background: var(--h-0e1013); color: #F4F5F1; box-shadow: var(--h-panel); border-radius: 24px; padding: 28px 32px; display: grid; gap: 22px">
+      <div style="display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: flex-end; justify-content: space-between">
+        <div style="min-width: 0; flex: 999 1 420px">
+          <p class="mono" style="margin: 0 0 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #A9AEB6">Accounts · at the Wed 2 Dec close</p>
+          <h1 id="hero-h" class="num hero-line" style="margin: 0; font-size: 34px; font-weight: 560; letter-spacing: -0.03em; line-height: 1.15">{{heroTotal}} <span style="color: #A9AEB6; font-weight: 500">in 2 accounts</span></h1>
+          <p class="num" style="margin: 10px 0 0; font-size: 14px; color: #D5D8DD; max-width: 46em">Wed 2 Dec <span style="color: {{heroDayInk}}; font-weight: 560; white-space: nowrap">{{heroDay}}</span>. Since Mon 30 Nov you moved in <span style="color: #B3A6FF; font-weight: 560; white-space: nowrap">{{heroMoved}}</span> and the market added <span style="color: {{heroMktInk}}; font-weight: 560; white-space: nowrap">{{heroMkt}}</span> ({{heroTwr}}, time-weighted).</p>
+        </div>
+        <div role="status" style="flex: 1 1 260px; max-width: 360px; padding: 14px 16px; border-radius: 16px; background: var(--h-1c1f25); box-shadow: inset 0 0 0 1px var(--h-2e333b); display: grid; gap: 4px">
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #A9AEB6"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="m4.3 7.2 1.8 1.8 3.6-3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Needs you</span>
+          <b style="font-size: 15px; font-weight: 600">Nothing right now</b>
+          <span style="font-size: 12.5px; line-height: 1.45; color: #A9AEB6">Both accounts are confirmed through Wed 2 Dec. Thu 3 Dec is still closing; nothing is estimated before it does.</span>
+        </div>
+      </div>
+      <div style="display: grid; gap: 12px">
+        <div aria-hidden="true" style="display: flex; gap: 3px; height: 10px">
+          <sc-for list="{{alloc}}" as="al" hint-placeholder-count="2">
+            <span style="width: {{al.w}}; border-radius: 5px; box-sizing: border-box; background: {{al.bg}}; border: {{al.edge}}"></span>
+          </sc-for>
+        </div>
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px">
+          <sc-for list="{{alloc}}" as="al" hint-placeholder-count="2">
+            <li class="num" style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #D5D8DD"><span aria-hidden="true" style="width: 14px; height: 10px; border-radius: 3px; box-sizing: border-box; background: {{al.bg}}; border: {{al.edge}}"></span><span class="mono" style="font-size: 11px; color: #A9AEB6">{{al.mono}}</span><b style="font-weight: 560; color: #F4F5F1">{{al.name}}</b>{{al.value}} · {{al.share}}</li>
+          </sc-for>
+        </ul>
+      </div>
+    </section>
+
+    <div class="acards">
+      <sc-for list="{{accts}}" as="a" hint-placeholder-count="2">
+        <article aria-labelledby="{{a.hid}}" class="card" style="background: var(--p-ffffff); border-radius: 24px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 24px 28px; display: grid; gap: 18px; align-content: start; min-width: 0">
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+            <span aria-hidden="true" class="mono" style="width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 13px; font-weight: 600; background: var(--p-f2f3ef); box-shadow: inset 0 0 0 1px var(--p-e3e5df)">{{a.mono}}</span>
+            <div style="display: grid; min-width: 0; flex: 1 1 150px">
+              <h2 id="{{a.hid}}" style="margin: 0; font-size: 18px; font-weight: 620; letter-spacing: -0.015em">{{a.name}}</h2>
+              <span style="font-size: 12.5px; color: var(--p-5b616b)">{{a.src}}</span>
+            </div>
+            <span style="display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-size: 12px; font-weight: 540; color: var(--p-3d424a)"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 6.3 2.2 2.2L9.5 3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Confirmed through Wed 2 Dec</span>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 8px 16px; flex-wrap: wrap">
+            <div style="display: grid; gap: 2px">
+              <span style="font-size: 12px; color: var(--p-5b616b)">Value at the Wed 2 Dec close</span>
+              <b class="num big" style="font-size: 32px; font-weight: 580; letter-spacing: -0.03em; line-height: 1.1">{{a.value}}</b>
+            </div>
+            <div class="num" style="display: grid; gap: 2px">
+              <span style="font-size: 12px; color: var(--p-5b616b)">Wed 2 Dec</span>
+              <span style="font-size: 15px; font-weight: 600; color: {{a.dayColor}}; white-space: nowrap">{{a.day}} <span style="font-weight: 500">{{a.dayPct}}</span></span>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid var(--p-eef0ea)">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap">
+              <h3 style="margin: 0; font-size: 13px; font-weight: 600">Since Mon 30 Nov</h3>
+              <span class="num" style="font-size: 12.5px; color: var(--p-5b616b)">{{a.span}}</span>
+            </div>
+            <div aria-hidden="true" style="position: relative; height: 14px; border-radius: 6px; background: var(--p-f7f8f5)">
+              <span style="position: absolute; top: -4px; bottom: -4px; left: {{zeroAt}}; width: 1px; background: var(--p-9aa0a8)"></span>
+              <sc-for list="{{a.segs}}" as="g" hint-placeholder-count="2">
+                <span class="{{g.cls}}" style="position: absolute; top: 0; bottom: 0; left: {{g.left}}; width: {{g.width}}; min-width: 2px; border-radius: 4px; background-color: {{g.bg}}"></span>
+              </sc-for>
+            </div>
+            <dl class="num" style="margin: 0; display: grid; gap: 6px; font-size: 13.5px">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><dt style="display: flex; align-items: center; gap: 8px; white-space: nowrap"><span aria-hidden="true" class="mv" style="width: 14px; height: 10px; border-radius: 3px; background-color: var(--p-5436e8)"></span>Money you moved</dt><dd style="margin: 0; display: grid; justify-items: end; text-align: right"><span style="font-weight: 600; color: var(--mv-t); white-space: nowrap">{{a.moved}}</span><span style="font-size: 12px; color: var(--p-5b616b)">{{a.movedNote}}</span></dd></div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><dt style="display: flex; align-items: center; gap: 8px; white-space: nowrap"><span aria-hidden="true" style="width: 14px; height: 10px; border-radius: 3px; background: {{a.mktColor}}"></span>Market result</dt><dd style="margin: 0; text-align: right; font-weight: 600; color: {{a.mktColor}}; white-space: nowrap">{{a.mkt}} <span style="font-weight: 500; font-size: 12px">{{a.twr}}</span></dd></div>
+            </dl>
+            <p class="num" style="margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--p-3d424a)">{{a.read}}</p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 10px">
+            <div class="num" style="padding: 12px 14px; border-radius: 14px; background: var(--p-f7f8f5); display: grid; gap: 2px; align-content: start">
+              <span style="font-size: 12px; color: var(--p-5b616b)">Holdings · {{a.npos}} positions</span>
+              <b style="font-size: 15px; font-weight: 600">{{a.invested}}</b>
+              <span style="font-size: 12px; color: var(--p-5b616b)">{{a.top}}</span>
+            </div>
+            <div class="num" style="padding: 12px 14px; border-radius: 14px; background: var(--p-f7f8f5); display: grid; gap: 2px; align-content: start">
+              <span style="font-size: 12px; color: var(--p-5b616b)">Euro cash</span>
+              <b style="font-size: 15px; font-weight: 600">{{a.cash}}</b>
+              <span style="font-size: 12px; color: var(--p-5b616b)">{{a.cashNote}}</span>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: 6px">
+            <button class="lbtn" onClick="{{a.toggle}}" aria-expanded="{{a.openStr}}" aria-controls="{{a.pid}}" style="width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 10px; border-radius: 12px; display: flex; align-items: center; gap: 10px; font-weight: 560">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="flex: none; color: var(--p-5b616b); transform: {{a.chev}}; transition: transform 200ms cubic-bezier(.2,.8,.2,1)"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span>Source and evidence</span>
+              <span class="mono hide-xs" style="margin-left: auto; font-size: 11.5px; font-weight: 500; color: var(--p-5b616b)">{{a.refs}}</span>
+            </button>
+            <sc-if value="{{a.open}}" hint-placeholder-val="{{ false }}">
+              <div id="{{a.pid}}" role="region" aria-label="{{a.panelLabel}}" class="num" style="padding: 16px 18px; border-radius: 16px; background: var(--p-f7f8f5); display: grid; gap: 12px; animation: nfIn 200ms cubic-bezier(.2,.8,.2,1) both">
+                <dl style="margin: 0; display: grid; gap: 8px">
+                  <sc-for list="{{a.facts}}" as="f" hint-placeholder-count="5">
+                    <div style="display: flex; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; font-size: 13px"><dt style="color: var(--p-5b616b)">{{f.k}}</dt><dd style="margin: 0; text-align: right; font-weight: 540; color: {{f.c}}">{{f.v}}</dd></div>
+                  </sc-for>
+                </dl>
+                <p class="mono" style="margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); font-size: 12px; line-height: 1.6; color: var(--p-3d424a)">{{a.eq}}</p>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <a class="btnlink" href="Holdings.dc.html">{{a.name}} holdings<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+            <a class="btnlink" href="Activity.dc.html">{{a.name}} activity<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+
+    <div class="layout">
+      <section aria-labelledby="cmp-h" class="card" style="background: var(--p-ffffff); border-radius: 24px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 24px 28px 16px; min-width: 0; display: grid; gap: 8px">
+        <h2 id="cmp-h" style="margin: 0 0 6px; font-size: 18px; font-weight: 620; letter-spacing: -0.015em">Side by side</h2>
+        <div role="table" aria-label="Accounts side by side" class="num">
+          <div role="row" class="crow" style="padding: 0 0 8px; border-bottom: 1px solid var(--p-e3e5df); font-size: 12px; color: var(--p-5b616b)">
+            <span role="columnheader">Account</span>
+            <span role="columnheader" style="text-align: right">Value</span>
+            <span role="columnheader" class="c-hide" style="text-align: right">Share</span>
+            <span role="columnheader" class="c-day" style="text-align: right">Wed 2 Dec</span>
+            <span role="columnheader" class="c-hide" style="text-align: right">Moved since 30 Nov</span>
+            <span role="columnheader" class="c-hide" style="text-align: right">Market since 30 Nov</span>
+            <span role="columnheader" class="c-hide" style="text-align: right">Time-weighted</span>
+          </div>
+          <sc-for list="{{cmp}}" as="r" hint-placeholder-count="3">
+            <div role="row" class="crow" style="min-height: 52px; padding: 8px 0; border-top: {{r.rule}}; font-weight: {{r.fw}}">
+              <span role="rowheader" style="display: flex; align-items: center; gap: 8px; min-width: 0"><span aria-hidden="true" class="mono hide-xs" style="font-size: 10px; padding: 2px 4px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); color: var(--p-5b616b)">{{r.mono}}</span><span style="font-weight: 560">{{r.name}}</span></span>
+              <span role="cell" style="text-align: right; font-weight: 600">{{r.value}}</span>
+              <span role="cell" class="c-hide" style="text-align: right; color: var(--p-3d424a)">{{r.share}}</span>
+              <span role="cell" class="c-day" style="display: grid; justify-items: end; color: {{r.dayColor}}"><span style="font-weight: 600; white-space: nowrap">{{r.day}}</span><span style="font-size: 12px">{{r.dayPct}}</span></span>
+              <span role="cell" class="c-hide" style="text-align: right; color: var(--mv-t); font-weight: 560">{{r.moved}}</span>
+              <span role="cell" class="c-hide" style="text-align: right; color: {{r.mktColor}}; font-weight: 560">{{r.mkt}}</span>
+              <span role="cell" class="c-hide" style="text-align: right; color: {{r.mktColor}}">{{r.twr}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <p class="num" style="margin: 0; padding-top: 8px; font-size: 12.5px; line-height: 1.45; color: var(--p-5b616b)">{{cmpNote}}</p>
+      </section>
+
+      <aside style="display: grid; gap: 20px; min-width: 0">
+        <section aria-labelledby="cov-h" class="card" style="background: var(--p-ffffff); border-radius: 24px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 22px 24px; display: grid; gap: 10px">
+          <h2 id="cov-h" style="margin: 0; font-size: 16px; font-weight: 620; letter-spacing: -0.01em">Every close on record</h2>
+          <div role="table" aria-label="Closing value of each account by day" class="num">
+            <div role="row" class="cov" style="padding-bottom: 6px; border-bottom: 1px solid var(--p-e3e5df); font-size: 12px; color: var(--p-5b616b)">
+              <span role="columnheader">Close</span><span role="columnheader" style="text-align: right">Brokerage</span><span role="columnheader" style="text-align: right">Retirement</span>
+            </div>
+            <sc-for list="{{cov}}" as="cv" hint-placeholder-count="4">
+              <div role="row" class="cov" style="padding: 9px 0; border-bottom: 1px solid var(--p-eef0ea); font-size: 12.5px">
+                <span role="rowheader" style="display: grid"><span style="font-weight: 560">{{cv.day}}</span><span style="font-size: 11.5px; color: var(--p-5b616b)">{{cv.status}}</span></span>
+                <sc-for list="{{cv.cells}}" as="cc" hint-placeholder-count="2">
+                  <span role="cell" style="display: flex; justify-content: flex-end"><span style="padding: {{cc.pad}}; border-radius: 6px; border: {{cc.border}}; color: {{cc.c}}; white-space: nowrap">{{cc.v}}</span></span>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+          <p style="margin: 0; font-size: 12px; line-height: 1.45; color: var(--p-5b616b)">Mon 30 Nov is where tracking starts, so it claims no gain. Nothing earlier is confirmed.</p>
+        </section>
+
+        <section aria-labelledby="rule-h" class="card" style="background: var(--p-ffffff); border-radius: 24px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 22px 24px; display: grid; gap: 12px">
+          <h2 id="rule-h" style="margin: 0; font-size: 16px; font-weight: 620; letter-spacing: -0.01em">How an account is read</h2>
+          <div style="display: grid; grid-template-columns: 14px minmax(0,1fr); gap: 10px 10px; font-size: 13px; line-height: 1.45; color: var(--p-3d424a)">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 12 12" style="margin-top: 3px; color: var(--p-3d424a)"><path d="m2.5 6.3 2.2 2.2L9.5 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><b style="font-weight: 600; color: var(--p-0e1013)">Confirmed through</b> is the last day with both a closing price for every holding and the account's full activity.</span>
+            <span aria-hidden="true" class="mv" style="margin-top: 4px; width: 14px; height: 10px; border-radius: 3px; background-color: var(--p-5436e8)"></span><span><b style="font-weight: 600; color: var(--p-0e1013)">Money you moved</b> in or out of one account counts there. Between your own accounts it cancels in the total.</span>
+            <span aria-hidden="true" style="margin-top: 4px; width: 14px; height: 10px; border-radius: 3px; background: var(--p-0a7a52)"></span><span><b style="font-weight: 600; color: var(--p-0e1013)">Market result</b> is prices and the USD/EUR rate only. Cash never shows a gain.</span>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <section aria-labelledby="states-h" class="card" style="background: var(--p-ffffff); border-radius: 24px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 24px 28px; display: grid; gap: 14px">
+      <div style="display: grid; gap: 2px">
+        <h2 id="states-h" style="margin: 0; font-size: 18px; font-weight: 620; letter-spacing: -0.015em">When an account isn't up to date</h2>
+        <p style="margin: 0; font-size: 12.5px; color: var(--p-5b616b)">Not in your portfolio. Each card is a different scenario in fixtures.js, named at its top.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px">
+        <sc-for list="{{states}}" as="s" hint-placeholder-count="8">
+          <div class="num" style="padding: 16px; border-radius: 16px; background: var(--p-f7f8f5); display: grid; gap: 12px; align-content: start; min-width: 0">
+            <p class="mono" style="margin: 0; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--p-5b616b)">Scenario · {{s.scen}}</p>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+              <span aria-hidden="true" class="mono" style="width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; box-sizing: border-box; font-size: 11.5px; font-weight: 600; background: var(--p-ffffff); border: {{s.tileBorder}}; color: {{s.tileFg}}">{{s.mono}}</span>
+              <span style="display: grid; min-width: 0; flex: 1 1 120px"><b style="font-weight: 600">{{s.title}}</b><span style="font-size: 12px; color: var(--p-5b616b)">{{s.sub}}</span></span>
+            </div>
+            <span style="justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 10px; border-radius: 999px; box-sizing: border-box; font-size: 12px; font-weight: 560; background: {{s.chipBg}}; color: {{s.chipFg}}; border: {{s.chipBorder}}; box-shadow: {{s.chipRing}}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{s.chipDot}}"></span>{{s.chip}}</span>
+            <sc-if value="{{s.hasRows}}" hint-placeholder-val="{{ false }}">
+              <dl style="margin: 0; display: grid; gap: 6px; font-size: 13px">
+                <sc-for list="{{s.rows}}" as="sr" hint-placeholder-count="2">
+                  <div style="display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap"><dt style="color: var(--p-5b616b)">{{sr.k}}</dt><dd style="margin: 0; text-align: right; font-weight: 560; color: {{sr.c}}">{{sr.v}}</dd></div>
+                </sc-for>
+              </dl>
+            </sc-if>
+            <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--p-3d424a)">{{s.body}}</p>
+            <span style="display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{s.acts}}" as="ac" hint-placeholder-count="1">
+                <span style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 12px; box-sizing: border-box; font-weight: 560; font-size: 13px; background: {{ac.bg}}; color: {{ac.fg}}; box-shadow: {{ac.ring}}">{{ac.label}}</span>
+              </sc-for>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <footer class="num" style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 12.5px; color: var(--p-5b616b); padding: 0 4px">
+      <span>Values use closing prices × quantity × USD/EUR 0.80, plus euro cash. Reporting days end at midnight, Europe/Amsterdam.</span>
+    </footer>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light"},"session":{"editor":"enum","options":["signed-in","sample"],"default":"signed-in"},"$preview":{"width":1440,"height":2520}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { hidden: false, open: {}, themePref: null, sysDark: false };
+  }
+  componentDidMount() {
+    if (typeof matchMedia === 'function') {
+      this.mq = matchMedia('(prefers-color-scheme: dark)');
+      this.onScheme = e => this.setState({ sysDark: e.matches });
+      if (this.mq.addEventListener) this.mq.addEventListener('change', this.onScheme);
+      this.setState({ sysDark: this.mq.matches });
+    }
+  }
+  componentWillUnmount() { if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onScheme); }
+  focus(id) { const el = document.getElementById(id); if (el) el.focus(); }
+  radioKey(list, cur, pick, prefix) {
+    return e => {
+      const i = Math.max(0, list.indexOf(cur)), n = list.length;
+      const j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+      if (j === undefined) return;
+      e.preventDefault(); e.stopPropagation();
+      const id = list[(j + n) % n]; pick(id); this.focus(prefix + id);
+    };
+  }
+  renderVals() {
+    const st = this.state || {};
+    // ---- fixtures (previews/daily-review/fixtures.js, "portfolio" scenario): quantities in 1/100,000 shares, USD closes in cents, EUR per USD 4/5
+    const QTY = {
+      brokerage: { VOO: 3506494, MSFT: 2500000, SPCX: 1800000, TSLA: 1400000, NVDA: 2400000, ALAB: 1800000 },
+      retirement: { VOO: 1493506, AAPL: 5000000, TSM: 1600000, AVGO: 2100000, MU: 1800000, PLTR: 2300000 },
+    };
+    const CLOSE = {
+      '30 Nov': { VOO: 62010, MSFT: 54325, AAPL: 21250, SPCX: 20100, TSLA: 43100, NVDA: 17550, TSM: 30300, AVGO: 34600, MU: 24100, PLTR: 15900, ALAB: 14700 },
+      '1 Dec': { VOO: 62115, MSFT: 54450, AAPL: 21310, SPCX: 20300, TSLA: 43800, NVDA: 17800, TSM: 30600, AVGO: 34850, MU: 23800, PLTR: 16100, ALAB: 14500 },
+      '2 Dec': { VOO: 62500, MSFT: 55000, AAPL: 21250, SPCX: 20700, TSLA: 42150, NVDA: 19050, TSM: 30850, AVGO: 34350, MU: 23250, PLTR: 16450, ALAB: 15450 },
+    };
+    const DAYS = ['30 Nov', '1 Dec', '2 Dec'];
+    const WD = { '30 Nov': 'Mon 30 Nov', '1 Dec': 'Tue 1 Dec', '2 Dec': 'Wed 2 Dec', '3 Dec': 'Thu 3 Dec' };
+    const CASH_OPEN = { brokerage: -138247, retirement: 413247 };
+    const EVENTS = [
+      { id: 'tr-out', day: '1 Dec', acc: 'retirement', kind: 'transfer', c: -30000, src: 'CSV-014', pair: 'tr-in' },
+      { id: 'tr-in', day: '1 Dec', acc: 'brokerage', kind: 'transfer', c: 30000, src: 'LINK-041', pair: 'tr-out' },
+      { id: 'dep', day: '2 Dec', acc: 'brokerage', kind: 'deposit', c: 100000, src: 'LINK-042' },
+    ];
+    const ACC = {
+      brokerage: { name: 'Brokerage', mono: 'BR', src: 'Read-only connection · synced', kind: 'Read-only connection' },
+      retirement: { name: 'Retirement', mono: 'RT', src: 'CSV import · through 2 Dec', kind: 'CSV import' },
+    };
+    const IDS = ['brokerage', 'retirement'];
+    const valueC = (units, cents) => Math.sign(units * cents) * Math.floor((Math.abs(units * cents) * 4 + 250000) / 500000);
+
+    // ---- theme
+    const TH = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Match system']];
+    const pref = st.themePref || (['light', 'dark', 'auto'].includes(this.props.theme) ? this.props.theme : 'light');
+    const themeName = pref === 'auto' ? (st.sysDark ? 'dark' : 'light') : pref;
+    const themes = TH.map(([id, label]) => ({
+      id: 'thm-' + id, label: id === 'auto' ? label + (pref === 'auto' ? ' (now ' + themeName + ')' : '') : label,
+      on: String(pref === id), tab: pref === id ? 0 : -1, isLight: id === 'light', isDark: id === 'dark', isAuto: id === 'auto',
+      bg: pref === id ? 'var(--p-0e1013)' : 'transparent', fg: pref === id ? 'var(--p-f2f3ef)' : 'var(--p-5b616b)',
+      pick: () => this.setState({ themePref: id }),
+    }));
+
+    // ---- formatting (same rules as Holdings and Activity: hide masks euros, keeps percentages)
+    const hide = !!st.hidden;
+    const eur = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
+    const MASK = '€ ••••••';
+    const money = (c, signed) => hide ? MASK : (c < 0 ? '−⁠' : signed && c > 0 ? '+⁠' : '') + eur.format(Math.abs(c) / 100);
+    const pct = (v, signed) => (v < 0 ? '−' : signed && v > 0 ? '+' : '') + Math.abs(v * 100).toFixed(2) + '%';
+    const share = v => (v * 100).toFixed(1) + '%';
+    const arrow = v => v > 0 ? '▲ ' : v < 0 ? '▼ ' : '';
+    const tone = v => v > 0 ? 'var(--p-0a7a52)' : v < 0 ? 'var(--p-b8300a)' : 'var(--p-5b616b)';
+    const inkTone = v => v > 0 ? '#3ECF8E' : v < 0 ? '#FF5E45' : '#A9AEB6';
+
+    // ---- per account, the same way fixtures.js review() works it out (one account = every transfer is external)
+    const cashAt = (a, d) => CASH_OPEN[a] + EVENTS.filter(e => e.acc === a && DAYS.indexOf(e.day) <= DAYS.indexOf(d) && DAYS.indexOf(e.day) > 0).reduce((s, e) => s + e.c, 0);
+    const posVal = (a, d) => Object.entries(QTY[a]).reduce((s, [t, u]) => s + valueC(u, CLOSE[d][t]), 0);
+    const valAt = (ids, d) => ids.reduce((s, a) => s + posVal(a, d) + cashAt(a, d), 0);
+    const external = (e, ids) => !(e.pair && ids.includes(EVENTS.find(x => x.id === e.pair).acc));
+    const series = ids => {
+      const R = {};
+      DAYS.forEach((d, i) => {
+        const close = valAt(ids, d);
+        if (!i) { R[d] = { close }; return; }
+        const open = valAt(ids, DAYS[i - 1]);
+        const ext = EVENTS.filter(e => e.day === d && ids.includes(e.acc) && external(e, ids)).reduce((s, e) => s + e.c, 0);
+        const gain = close - open - ext;
+        R[d] = { open, close, ext, gain, ret: gain / (open + ext / 2) };
+      });
+      R.moved = R['1 Dec'].ext + R['2 Dec'].ext;
+      R.market = R['1 Dec'].gain + R['2 Dec'].gain;
+      R.twr = (1 + R['1 Dec'].ret) * (1 + R['2 Dec'].ret) - 1;
+      return R;
+    };
+    const S = { all: series(IDS) };
+    IDS.forEach(a => { S[a] = series([a]); });
+    const total = S.all['2 Dec'].close;
+
+    // ---- one diverging scale for both accounts' since-30-Nov split
+    const P = Math.max(...IDS.map(a => Math.max(S[a].moved, 0) + Math.max(S[a].market, 0)), 1);
+    const N = Math.max(...IDS.map(a => Math.max(-S[a].moved, 0) + Math.max(-S[a].market, 0)), 0);
+    const span = P + N, z = N / span * 100, pc = v => (v / span * 100).toFixed(2) + '%';
+    const segsFor = (moved, mkt) => {
+      const segs = []; let pos = 0, neg = 0;
+      const add = (v, bg, cls) => { if (!v) return; if (v > 0) { segs.push({ left: pc(N + pos), width: pc(v), bg, cls }); pos += v; } else { neg += -v; segs.push({ left: pc(N - neg), width: pc(-v), bg, cls }); } };
+      add(moved, 'var(--p-5436e8)', 'mv');
+      add(mkt, mkt > 0 ? 'var(--p-0a7a52)' : 'var(--p-b8300a)', '');
+      return segs;
+    };
+
+    // ---- hero
+    const alloc = IDS.map((a, i) => ({
+      mono: ACC[a].mono, name: ACC[a].name, value: money(S[a]['2 Dec'].close), share: share(S[a]['2 Dec'].close / total),
+      w: (S[a]['2 Dec'].close / total * 100).toFixed(2) + '%',
+      bg: i ? 'repeating-linear-gradient(135deg, #9AA0A8 0 2px, transparent 2px 5px)' : '#D5D8DD', edge: i ? '1px solid #9AA0A8' : '0',
+    }));
+
+    // ---- account cards
+    const open = st.open || {};
+    const accts = IDS.map(a => {
+      const R = S[a], d2 = R['2 Dec'];
+      const evs = EVENTS.filter(e => e.acc === a);
+      const ins = evs.filter(e => e.c > 0), outs = evs.filter(e => e.c < 0);
+      const what = e => e.kind === 'deposit' ? 'deposit' : 'transfer ' + (e.c > 0 ? 'from ' : 'to ') + ACC[EVENTS.find(x => x.id === e.pair).acc].name;
+      const movedNote = evs.map(what).join(' + ');
+      const mv = Object.entries(QTY[a]).map(([t, u]) => ({ t, v: valueC(u, CLOSE['2 Dec'][t]) })).sort((x, y) => y.v - x.v)[0];
+      const inv = posVal(a, '2 Dec'), cash = cashAt(a, '2 Dec');
+      const cashes = DAYS.map(d => cashAt(a, d));
+      const allNeg = cashes.every(c => c < 0);
+      const lower = R['2 Dec'].close < R['30 Nov'].close;
+      let read = 'Worth ' + money(R['2 Dec'].close - R['30 Nov'].close) + ' more than at the start. ';
+      if (lower) read = 'Worth ' + money(R['30 Nov'].close - R['2 Dec'].close) + ' less than at the start, yet it lost nothing: the money was moved out, and the market added ' + money(R.market) + '.';
+      else read += Math.round(R.moved / (R['2 Dec'].close - R['30 Nov'].close) * 100) + '% of that is money you put in, not returns.';
+      if (hide) read = lower ? 'Lower than at the start, yet it lost nothing: the money was moved out.' : 'Most of the rise is money you put in, not returns.';
+      const isOpen = !!open[a];
+      return {
+        hid: 'acct-' + a, name: ACC[a].name, mono: ACC[a].mono, src: ACC[a].src,
+        value: money(d2.close), day: arrow(d2.gain) + money(d2.gain, true), dayPct: pct(d2.ret, true), dayColor: tone(d2.gain),
+        span: money(R['30 Nov'].close) + ' → ' + money(d2.close),
+        segs: segsFor(R.moved, R.market),
+        moved: money(R.moved, true), movedNote, mkt: arrow(R.market) + money(R.market, true), twr: pct(R.twr, true), mktColor: tone(R.market), read,
+        npos: Object.keys(QTY[a]).length, invested: money(inv), top: 'Largest: ' + mv.t + ' ' + share(mv.v / inv),
+        cash: money(cash), cashNote: allNeg ? 'Below zero at all three closes' : 'Changed only by the transfer',
+        toggle: () => this.setState({ open: Object.assign({}, open, { [a]: !isOpen }) }),
+        open: isOpen, openStr: String(isOpen), chev: isOpen ? 'rotate(90deg)' : 'none', pid: 'ev-' + a, panelLabel: ACC[a].name + ' source and evidence',
+        refs: evs.map(e => e.src).join(' · '),
+        facts: [
+          ['Source', ACC[a].kind], ['Reporting boundary', '2 Dec 2026 · Europe/Amsterdam'], ['Activity confirmed through', '2 Dec 2026'],
+        ].concat(evs.map(e => [WD[e.day] + ' · ' + e.src, money(e.c, true) + ' ' + what(e), 'var(--mv-t)']))
+          .concat([['Cash at each close', cashes.map(c => money(c)).join(' · ')], ['Required from you', 'Nothing']])
+          .map(([k, v, c]) => ({ k, v, c: c || 'var(--p-0e1013)' })),
+        eq: money(R['30 Nov'].close) + (R.moved < 0 ? ' − ' : ' + ') + money(Math.abs(R.moved)) + ' moved ' + (R.market < 0 ? '− ' : '+ ') + money(Math.abs(R.market)) + ' market = ' + money(d2.close),
+      };
+    });
+    accts.forEach(x => { if (hide) x.eq = 'Start + money moved + market result = close. Amounts hidden.'; });
+
+    // ---- side by side
+    const cmp = IDS.map(a => ({ a, R: S[a], name: ACC[a].name, mono: ACC[a].mono, fw: 500 })).concat([{ a: 'all', R: S.all, name: 'All accounts', mono: 'ALL', fw: 600 }]).map((x, i) => ({
+      name: x.name, mono: x.mono, fw: x.fw, rule: i === 2 ? '1px solid var(--p-e3e5df)' : i ? '1px solid var(--p-eef0ea)' : 'none',
+      value: money(x.R['2 Dec'].close), share: share(x.R['2 Dec'].close / total),
+      day: arrow(x.R['2 Dec'].gain) + money(x.R['2 Dec'].gain, true), dayPct: pct(x.R['2 Dec'].ret, true), dayColor: tone(x.R['2 Dec'].gain),
+      moved: money(x.R.moved, true), mkt: arrow(x.R.market) + money(x.R.market, true), twr: pct(x.R.twr, true), mktColor: tone(x.R.market),
+    }));
+    const cmpNote = 'The ' + money(30000) + ' transfer on Tue 1 Dec is money out of Retirement and into Brokerage, so it shows in both rows and cancels in All accounts. Totals match Today, Holdings and Activity.';
+
+    // ---- every close on record
+    const cell = (v, c) => ({ v, c: c || 'var(--p-0e1013)', pad: '0', border: '0' });
+    const cov = [{ day: 'Thu 3 Dec', status: 'still closing', cells: IDS.map(() => ({ v: 'Closing', c: 'var(--p-5b616b)', pad: '1px 6px', border: '1px dashed var(--p-5b616b)' })) }]
+      .concat(['2 Dec', '1 Dec', '30 Nov'].map(d => ({ day: WD[d], status: d === '30 Nov' ? 'tracking starts' : 'confirmed', cells: IDS.map(a => cell(money(S[a][d].close))) })));
+
+    // ---- other states (fixtures.js accountResult / issueDescription / showSource)
+    const NEED = { chip: 'Needs you', chipBg: 'var(--h-0e1013)', chipFg: '#F5C26B', chipBorder: '0', chipRing: 'var(--h-panel)', chipDot: '#F5C26B' };
+    const WAIT = { chipBg: 'transparent', chipFg: 'var(--p-3d424a)', chipBorder: '1px dashed var(--p-5b616b)', chipRing: 'none', chipDot: 'var(--p-5b616b)' };
+    const PLAIN = { chipBg: 'var(--p-ffffff)', chipFg: 'var(--p-3d424a)', chipBorder: '0', chipRing: 'inset 0 0 0 1px var(--p-e3e5df)', chipDot: 'var(--p-5b616b)' };
+    const PRI = { bg: 'var(--p-0e1013)', fg: 'var(--p-f2f3ef)', ring: 'none' }, SEC = { bg: 'var(--p-ffffff)', fg: 'var(--p-0e1013)', ring: '0 0 0 1px var(--p-e3e5df)' };
+    const act = (label, s) => Object.assign({ label }, s);
+    const solid = { tileBorder: '1px solid var(--p-e3e5df)', tileFg: 'var(--p-0e1013)' };
+    const dashed = { tileBorder: '1.5px dashed var(--p-5b616b)', tileFg: 'var(--p-3d424a)' };
+    const row = (k, v, c) => ({ k, v, c: c || 'var(--p-0e1013)' });
+    const rt = S.retirement, br = S.brokerage;
+    const states = [
+      Object.assign({ scen: 'Retirement stale', mono: 'RT', title: 'Retirement', sub: 'CSV import', rows: [
+        row('Wed 2 Dec close', 'Not shown', 'var(--p-5b616b)'), row('Tue 1 Dec close', money(rt['1 Dec'].close)),
+        row('Last import', '2 Dec, 07:40 Amsterdam'), row('Total on Today', '1 of 2 accounts')],
+        body: 'Retirement confirmed through 1 Dec. Import its activity through 2 Dec, including days with no activity, and the close comes back.',
+        acts: [act('Open import', PRI), act('View source', SEC)] }, NEED, solid),
+      Object.assign({ scen: 'Missing Apple quote', mono: 'RT', title: 'Retirement', sub: 'CSV import', rows: [
+        row('Wed 2 Dec close', 'Not shown', 'var(--p-5b616b)'), row('Priced', '5 of 6 holdings'), row('AAPL', '50 shares · no 2 Dec close')],
+        body: 'AAPL closing price missing · Retirement. Nothing is estimated, so the account and the total wait for it.',
+        acts: [act('View evidence', SEC)] }, NEED, solid),
+      Object.assign({ scen: 'Missing USD/EUR rate', mono: 'RT', title: 'Retirement', sub: 'CSV import', rows: [
+        row('Wed 2 Dec close', 'Not shown', 'var(--p-5b616b)'), row('USD price', 'AAPL $212.50 · recorded'), row('USD/EUR rate', 'Missing for 2 Dec', 'var(--p-5b616b)')],
+        body: 'USD/EUR rate missing · AAPL, Retirement. The dollar price is in, but it can’t become euros yet.',
+        acts: [act('View evidence', SEC)] }, NEED, solid),
+      Object.assign({ scen: 'Unverified cash flows', mono: 'BR', title: 'Brokerage', sub: 'Read-only connection', rows: [
+        row('Wed 2 Dec close', money(br['2 Dec'].close)), row('Money in · LINK-042', money(100000, true) + ' · not confirmed', 'var(--mv-t)'), row('Day result', 'Unsplit until confirmed', 'var(--p-5b616b)')],
+        body: 'The closing value is supported. Say where the money came from and the day splits into money moved and market result.',
+        acts: [act('Confirm the deposit', PRI)] }, NEED, solid),
+      Object.assign({ scen: 'Awaiting first data', mono: 'BR', title: 'Brokerage', sub: 'Read-only connection', chip: 'Awaiting first data', rows: [row('Closes on record', 'None yet', 'var(--p-5b616b)')],
+        body: 'This account needs its first connection update or activity import: starting holdings, cash, then activity.',
+        acts: [act('Open connection', PRI)] }, WAIT, dashed),
+      Object.assign({ scen: 'Private workspace', mono: 'ALL', title: 'Private workspace', sub: 'Your own accounts, not the sample', chip: 'Up to date', rows: [
+        row('BR · Brokerage', money(br['2 Dec'].close * 2)), row('RT · Retirement', money(rt['2 Dec'].close * 2)), row('Wed 2 Dec', arrow(S.all['2 Dec'].gain) + money(S.all['2 Dec'].gain * 2, true) + ' · ' + pct(S.all['2 Dec'].ret, true), tone(S.all['2 Dec'].gain))],
+        body: 'Same two accounts, same rules. The percentages match the sample because every amount scales together.',
+        acts: [] }, PLAIN, solid),
+      Object.assign({ scen: 'New private workspace', mono: '+', title: 'Add your first account', sub: 'No tracked accounts', chip: 'Empty', rows: [],
+        body: 'This private workspace has no tracked accounts. Connect a broker read-only or import a CSV.',
+        acts: [act('Add account', PRI), act('Explore sample', SEC)] }, WAIT, dashed),
+      Object.assign({ scen: 'Workspace access revoked', mono: '—', title: 'Workspace access ended', sub: 'Balances aren’t shown', chip: 'Signed out', rows: [],
+        body: 'Sign in again to recover access to your private workspace. Nothing about your accounts is shown until you do.',
+        acts: [act('Sign in', PRI), act('Explore sample', SEC)] }, PLAIN, dashed),
+    ].map(s => Object.assign({ hasRows: !!s.rows.length }, s));
+
+    return {
+      session: this.props.session === 'sample' ? 'sample' : 'signed-in', isSample: this.props.session === 'sample',
+      themeName, themes, onThemeKey: this.radioKey(TH.map(t => t[0]), pref, id => this.setState({ themePref: id }), 'thm-'),
+      hiddenStr: String(hide), privacyLabel: hide ? 'Show' : 'Hide', togglePrivacy: () => this.setState({ hidden: !hide }),
+      heroTotal: money(total), heroDay: arrow(S.all['2 Dec'].gain) + money(S.all['2 Dec'].gain, true) + ' (' + pct(S.all['2 Dec'].ret, true) + ')', heroDayInk: inkTone(S.all['2 Dec'].gain),
+      heroMoved: money(S.all.moved, true), heroMkt: arrow(S.all.market) + money(S.all.market, true), heroMktInk: inkTone(S.all.market), heroTwr: pct(S.all.twr, true),
+      alloc, accts, zeroAt: z.toFixed(2) + '%', cmp, cmpNote, cov, states,
+    };
+  }
+}
+</script>
+</body>
+</html>
