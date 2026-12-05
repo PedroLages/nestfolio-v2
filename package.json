@@ -1,0 +1,14 @@
+{
+  "name": "nestfolio-v2",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "decimal.js": "10.6.0"
+  }
+}
