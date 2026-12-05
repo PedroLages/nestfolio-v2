@@ -1,13 +1,24 @@
-import { createContext, useContext, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { createContext, useContext, useId, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useRouteLoaderData } from 'react-router';
 import type { loader } from '../../root.tsx';
 import { THEME_COOKIE, type Theme } from './theme.ts';
 
+const DisplayContext = createContext<{
+  theme: Theme;
+  hidden: boolean;
+  select: (theme: Theme) => void;
+  toggle: () => void;
+} | null>(null);
 const BalancesHidden = createContext(false);
 export function useBalanceText() {
   const hidden = useContext(BalancesHidden);
-  return (value: string) => hidden ? value.replace(/([+−]?)€[\d,]+(?:\.\d+)?/g,
-    (_, sign: string) => (sign === '+' ? '▲ ' : sign === '−' ? '▼ ' : '') + '••••') : value;
+  return (value: string) =>
+    hidden
+      ? value.replace(
+          /([+−]?)€[\d,]+(?:\.\d+)?/g,
+          (_, sign: string) => (sign === '+' ? '▲ ' : sign === '−' ? '▼ ' : '') + '••••',
+        )
+      : value;
 }
 
 function remember(name: string, value: string) {
@@ -24,6 +35,22 @@ export function DisplayPreferences({ children }: { children: (controls: ReactNod
     else document.documentElement.dataset.theme = choice;
     remember(THEME_COOKIE, choice);
   }
+  function toggle() {
+    remember('nf-hide', hidden ? '0' : '1');
+    setHidden(!hidden);
+  }
+  return (
+    <DisplayContext.Provider value={{ theme, hidden, select, toggle }}>
+      <BalancesHidden.Provider value={hidden}>{children(<DisplayControls />)}</BalancesHidden.Provider>
+    </DisplayContext.Provider>
+  );
+}
+
+export function DisplayControls() {
+  const group = useId();
+  const preferences = useContext(DisplayContext);
+  if (!preferences) return null;
+  const { theme, hidden, select, toggle } = preferences;
   function keyboard(event: KeyboardEvent<HTMLFieldSetElement>) {
     if (event.key !== 'Home' && event.key !== 'End') return;
     event.preventDefault();
@@ -31,17 +58,52 @@ export function DisplayPreferences({ children }: { children: (controls: ReactNod
     select(choice);
     event.currentTarget.querySelector<HTMLInputElement>(`input[value="${choice}"]`)?.focus();
   }
-  const controls = <div className="display-controls">
-    <fieldset className="theme-choices" role="radiogroup" aria-label="Theme" onKeyDown={keyboard}>
-      {(['light', 'dark', 'system'] as const).map(choice => <label key={choice}>
-        <input type="radio" name="theme" value={choice} checked={theme === choice} onChange={() => select(choice)} />
-        <span>{choice === 'system' ? 'Match system' : choice === 'light' ? 'Light' : 'Dark'}</span>
-      </label>)}
-    </fieldset>
-    <button type="button" aria-pressed={hidden} onClick={() => {
-      remember('nf-hide', hidden ? '0' : '1');
-      setHidden(!hidden);
-    }}>{hidden ? 'Show balances' : 'Hide balances'}</button>
-  </div>;
-  return <BalancesHidden.Provider value={hidden}>{children(controls)}</BalancesHidden.Provider>;
+  return (
+    <div className="display-controls">
+      <fieldset className="theme-choices" role="radiogroup" aria-label="Theme" onKeyDown={keyboard}>
+        {(['light', 'dark', 'system'] as const).map((choice) => (
+          <label key={choice}>
+            <input
+              type="radio"
+              name={group}
+              value={choice}
+              checked={theme === choice}
+              onChange={() => select(choice)}
+            />
+            <span>
+              <svg
+                aria-hidden="true"
+                width="17"
+                height="17"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              >
+                {choice === 'dark' ? (
+                  <path d="M16.5 12.2a7 7 0 0 1-8.7-8.7 7 7 0 1 0 8.7 8.7Z" />
+                ) : choice === 'light' ? (
+                  <>
+                    <circle cx="10" cy="10" r="3.3" />
+                    <path d="M10 1v2m0 14v2M1 10h2m14 0h2M3.6 3.6l1.5 1.5m9.8 9.8 1.5 1.5M3.6 16.4l1.5-1.5m9.8-9.8 1.5-1.5" />
+                  </>
+                ) : (
+                  <>
+                    <circle cx="10" cy="10" r="7" />
+                    <path fill="currentColor" d="M10 3a7 7 0 0 1 0 14Z" />
+                  </>
+                )}
+              </svg>
+              <i className="theme-label">
+                {choice === 'system' ? 'Match system' : choice === 'light' ? 'Light' : 'Dark'}
+              </i>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+      <button type="button" aria-pressed={hidden} onClick={toggle}>
+        {hidden ? 'Show balances' : 'Hide balances'}
+      </button>
+    </div>
+  );
 }

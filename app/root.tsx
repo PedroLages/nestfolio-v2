@@ -5,6 +5,7 @@ import geistMono from '@fontsource-variable/geist-mono/files/geist-mono-latin-wg
 import { themeFromCookie, type Theme } from './features/review/theme.ts';
 import './styles/tokens.css';
 import './styles/app.css';
+import './features/review/portfolio.css';
 
 export const links: Route.LinksFunction = () => [
   { rel: 'preload', href: geistSans, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },

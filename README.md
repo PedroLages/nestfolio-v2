@@ -25,14 +25,22 @@ echo "$snapshot_dir"
 
 The captured v4 tree is `cee2b45d67af9a24e3d3e862a010e6101a9c0be6`. The extracted v4 directory was compared recursively against the working canvas with identical results.
 
+The portable ZIP in `backups/nestfolio-prototypes-with-holdings-revisions.zip` also includes the subsequent Holdings edits and sibling assets. All 112 entries passed the ZIP integrity check and file contents were compared with the source. Its SHA-256 is `5134526536221c9aab0aa3ca982c66ae5197a763dd41e31c9d5c5b561e43f6d6`. Extract into an empty directory with `unzip backups/nestfolio-prototypes-with-holdings-revisions.zip -d /path/to/recovery`.
+
+## Private pilot
+
+Use `npm run invite -- investor@example.test "Pilot workspace"` against the local stack. Open Sign in and enter the code from the local Supabase test inbox. An empty workspace can add an account from Settings. For local broker testing set the server environment variable `NESTFOLIO_IBKR_CONFIG` to a private JSON file. The synthetic example in `e2e/broker.spec.ts` binds a workspace to an XML report and independently specified balances and dates. CSV imports accept Trading 212 activity headers and preview each row before posting. Unqualified activity or incomplete evidence stays visible as such.
+
 ## Cutover verification
 
-| Workflow | Result |
+| Workflow | Local evidence |
 | --- | --- |
-| Open Today from the normal entry on desktop and phone | The 2 December sample shows €77,928.40 closing value and +€422.80 net investment gain at 1440, 390 and 330 px in both themes. The €1,000 deposit appears as money in. |
-| Combined and single-account transfers | Financial regression tests cover both scopes. Today also explains the combined 1 December transfer in the browser. |
-| Holdings, Activity, Accounts, scoped Settings, evidence navigation and phone controls | Awaiting the corresponding pilot feature tickets. |
-| Private emailed-code access, workspace isolation, classification and ingestion | Awaiting the corresponding pilot feature tickets. |
-| Visual comparison of all agreed screens and prototype retirement | Pending the remaining workflows. |
+| Today and shared selection | 2 December closes at €77,928.40 with +€422.80 net investment gain and €1,000.00 external money in. Keyboard navigation, account filtering and mobile day selection run at 1440, 390 and 330 px in both themes. |
+| Holdings, Activity and Accounts | Browser tests check evidence focus restoration, cross-page reconciliation and preserved day/scope. Financial tests exercise both sides of a transfer, missing FX, missing prices and stale activity. |
+| Private access and Settings | Emailed codes are delivered through the local inbox. The suite exercises an empty workspace, profile edits, revoked membership and workspace isolation. |
+| Classification and ingestion | Synthetic tests post an append-only classification, inspect a CSV receipt, re-upload it and reconcile a read-only Flex report. |
+| Screen comparisons | The browser suite captures Today, Holdings, Activity, Accounts, Settings and sign-in in both themes at three widths. See the [light comparison](docs/design/verification/pilot-light.jpg) and [dark comparison](docs/design/verification/pilot-dark.jpg). The left column uses a local static rendering of the historical canvas. The right uses the running app with a synthetic private workspace. |
 
-[Cutover issue #33](https://github.com/PedroLages/nestfolio-v2/issues/33) tracks retirement. [Pilot spec #15](https://github.com/PedroLages/nestfolio-v2/issues/15) defines the individual feature tickets.
+Real-account cutoff, final availability and live market-data qualification are separate launch checks. The local workflows use illustrative inputs.
+
+[Cutover issue #33](https://github.com/PedroLages/nestfolio-v2/issues/33) and [pilot spec #15](https://github.com/PedroLages/nestfolio-v2/issues/15).

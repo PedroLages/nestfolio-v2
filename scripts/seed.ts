@@ -92,6 +92,10 @@ export async function seedWorkspace(
       [workspace.id, eventIds[e.sourceEventId], e.kind, e.day, e.cashAmount, e.currency, e.counterpart ? eventIds[e.counterpart] : null],
     );
   }
+  for (const account of sample.accounts) {
+    await db.query('update accounts set confirmed_through = $1 where workspace_id = $2 and id = $3',
+      [account.confirmedThrough ?? marketData.sessions.at(-1)?.day, workspace.id, accountIds[account.slug]]);
+  }
   return { workspaceId: workspace.id, accountIds };
 }
 

@@ -6,8 +6,20 @@ import { scopedDailyResult, type DailyResultInput, type ScopedDailyResult } from
 import { isIsoDay, latestCompletedDay, previousReportingDay } from '../domain/reporting-day.ts';
 import type { Db } from './db.server.ts';
 
-export type ReviewAccount = { id: string; slug: string; name: string; monogram: string; sourceLabel: string };
-export type ReviewWorkspace = { id: string; name: string; kind: 'sample' | 'private'; marketDataRevisionId: string };
+export type ReviewAccount = {
+  id: string;
+  slug: string;
+  name: string;
+  monogram: string;
+  sourceLabel: string;
+  confirmedThrough: string | null;
+};
+export type ReviewWorkspace = {
+  id: string;
+  name: string;
+  kind: 'sample' | 'private';
+  marketDataRevisionId: string;
+};
 
 export type DailyReview = {
   workspace: ReviewWorkspace;
@@ -19,6 +31,9 @@ export type DailyReview = {
   /** Market data that backs the figures is illustrative (the sample), not real closes. */
   illustrative: boolean;
   result: ScopedDailyResult;
+  history: ScopedDailyResult[];
+  pendingDays: string[];
+  inputs: DailyResultInput;
 };
 
 export class ReviewSelectionError extends Error {
@@ -50,23 +65,28 @@ export async function loadDailyReview(
 ): Promise<DailyReview> {
   const [{ rows: accounts }, { rows: sessions }, { rows: revisionRows }] = await Promise.all([
     db.query(
-      `select id, slug, name, monogram, source_label as "sourceLabel" from accounts where workspace_id = $1 order by position, name`,
+      `select id, slug, name, monogram, confirmed_through as "confirmedThrough", source_label as "sourceLabel" from accounts where workspace_id = $1 order by position, name`,
       [workspace.id],
     ),
     db.query(
       `select day, close_ready_at as "closeReadyAt" from market_sessions where market_data_revision_id = $1 order by day`,
       [workspace.marketDataRevisionId],
     ),
-    db.query(`select illustrative from market_data_revisions where id = $1`, [workspace.marketDataRevisionId]),
+    db.query(`select illustrative from market_data_revisions where id = $1`, [
+      workspace.marketDataRevisionId,
+    ]),
   ]);
 
   const latest = latestCompletedDay(now, sessions);
   if (!latest) throw new ReviewSelectionError(404, 'No reporting day has closed yet.');
-  const completedDays: string[] = sessions.map((s: { day: string }) => s.day).filter((d: string) => d <= latest);
+  const completedDays: string[] = sessions
+    .filter((session) => session.day <= latest && session.closeReadyAt <= now)
+    .map((session) => session.day);
 
   let day = latest;
   if (selection.day !== null) {
-    if (!isIsoDay(selection.day)) throw new ReviewSelectionError(400, 'The day must be a date written as YYYY-MM-DD.');
+    if (!isIsoDay(selection.day))
+      throw new ReviewSelectionError(400, 'The day must be a date written as YYYY-MM-DD.');
     if (!completedDays.includes(selection.day)) {
       throw new ReviewSelectionError(404, `There is no completed close for ${selection.day}.`);
     }
@@ -74,7 +94,10 @@ export async function loadDailyReview(
   }
 
   const scope = resolveScope(accounts, selection.accounts);
-  const input = await loadInput(db, workspace, accounts, scope, day, previousReportingDay(day, completedDays));
+  const input = await loadInput(db, workspace, accounts, scope, latest, completedDays);
+  const history = completedDays.map((date, index) =>
+    scopedDailyResult({ ...input, day: date, previousDay: completedDays[index - 1] ?? null }),
+  );
   return {
     workspace,
     accounts,
@@ -82,7 +105,10 @@ export async function loadDailyReview(
     day,
     latestCompletedDay: latest,
     illustrative: revisionRows[0]?.illustrative === true,
-    result: scopedDailyResult(input),
+    result: history[completedDays.indexOf(day)],
+    history,
+    inputs: input,
+    pendingDays: sessions.filter((s) => !completedDays.includes(s.day)).map((s) => s.day),
   };
 }
 
@@ -90,7 +116,7 @@ export async function loadDailyReview(
 function resolveScope(accounts: ReviewAccount[], requested: string | null): ReviewAccount[] {
   if (requested === null || requested === 'all') return accounts;
   const slugs = requested.split(',');
-  const scope = accounts.filter(a => slugs.includes(a.slug));
+  const scope = accounts.filter((a) => slugs.includes(a.slug));
   if (!slugs.length || scope.length !== new Set(slugs).size) {
     throw new ReviewSelectionError(404, 'One or more of the selected accounts are not in this workspace.');
   }
@@ -103,33 +129,36 @@ async function loadInput(
   accounts: ReviewAccount[],
   scope: ReviewAccount[],
   day: string,
-  previousDay: string | null,
+  days: string[],
 ): Promise<DailyResultInput> {
-  const days = previousDay ? [previousDay, day] : [day];
   const [boundaries, holdings, cash, ledger, instruments, closes, fxRates] = await Promise.all([
-    db.query(`select account_id as "accountId", day from opening_boundaries where workspace_id = $1`, [workspace.id]),
+    db.query(`select account_id as "accountId", day from opening_boundaries where workspace_id = $1`, [
+      workspace.id,
+    ]),
     db.query(
       `select account_id as "accountId", instrument_id as "instrumentId", quantity from opening_holdings where workspace_id = $1`,
       [workspace.id],
     ),
-    db.query(`select account_id as "accountId", currency, amount from opening_cash where workspace_id = $1`, [workspace.id]),
+    db.query(`select account_id as "accountId", currency, amount from opening_cash where workspace_id = $1`, [
+      workspace.id,
+    ]),
     db.query(
-      `select ledger_event_id as "eventId", id as "revisionId", account_id as "accountId", kind, day,
+      `select ledger_event_id as "eventId", id as "revisionId", account_id as "accountId", kind, day, source, source_event_id as reference, instrument_id as "instrumentId", quantity,
               cash_amount as "cashAmount", currency, counterpart_event_id as "counterpartEventId"
          from current_ledger_revisions where workspace_id = $1 and day <= $2 order by day, recorded_at, ledger_event_id`,
       [workspace.id, day],
     ),
     db.query(
-      `select distinct i.id, i.currency from instruments i join opening_holdings h on h.instrument_id = i.id where h.workspace_id = $1`,
+      `select distinct i.id, i.currency, i.symbol, i.name, i.kind, i.listing from instruments i where i.id in (select instrument_id from opening_holdings where workspace_id=$1 union select instrument_id from current_ledger_revisions where workspace_id=$1 and instrument_id is not null)`,
       [workspace.id],
     ),
     db.query(
-      `select id, instrument_id as "instrumentId", day, price, currency from security_closes
+      `select id, instrument_id as "instrumentId", day, price, currency, source from security_closes
         where market_data_revision_id = $1 and day = any($2::date[])`,
       [workspace.marketDataRevisionId, days],
     ),
     db.query(
-      `select id, base_currency as base, quote_currency as quote, day, rate from fx_rates
+      `select id, base_currency as base, quote_currency as quote, day, rate, source from fx_rates
         where market_data_revision_id = $1 and day = any($2::date[])`,
       [workspace.marketDataRevisionId, days],
     ),
@@ -137,18 +166,19 @@ async function loadInput(
 
   return {
     day,
-    previousDay,
+    previousDay: previousReportingDay(day, days),
     reportingCurrency: 'EUR',
-    scope: scope.map(a => a.id),
-    accounts: accounts.map(account => {
-      const boundary = boundaries.rows.find(b => b.accountId === account.id);
+    scope: scope.map((a) => a.id),
+    accounts: accounts.map((account) => {
+      const boundary = boundaries.rows.find((b) => b.accountId === account.id);
       return {
         id: account.id,
+        confirmedThrough: account.confirmedThrough,
         openingBoundary: boundary
           ? {
               day: boundary.day,
-              holdings: holdings.rows.filter(h => h.accountId === account.id),
-              cash: cash.rows.filter(c => c.accountId === account.id),
+              holdings: holdings.rows.filter((h) => h.accountId === account.id),
+              cash: cash.rows.filter((c) => c.accountId === account.id),
             }
           : null,
       };

@@ -14,7 +14,7 @@ pg.types.setTypeParser(pg.types.builtins.DATE, value => value);
 
 let pool: pg.Pool | undefined;
 
-function getPool(): pg.Pool {
+export function getPool(): pg.Pool {
   pool ??= new pg.Pool({ connectionString: requireEnv('DATABASE_URL'), max: 10 });
   return pool;
 }
@@ -26,7 +26,7 @@ export type Db = Pick<pg.PoolClient, 'query'>;
 export async function withReader<T>(reader: Reader, work: (db: Db) => Promise<T>): Promise<T> {
   const client = await getPool().connect();
   try {
-    await client.query('begin read only');
+    await client.query('begin isolation level repeatable read read only');
     if (reader.kind === 'anon') {
       await client.query('set local role anon');
     } else {

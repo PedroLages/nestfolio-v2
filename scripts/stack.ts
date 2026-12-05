@@ -108,6 +108,8 @@ function prepare(slot: number) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(SLOT_FILE, `${slot}\n`);
   writeFileSync(path.join(dir, 'config.toml'), configFor(readFileSync(path.join(ROOT, 'supabase/config.toml'), 'utf8'), slot));
+  const templates = path.join(dir, 'templates');
+  if (!existsSync(templates)) symlinkSync(path.join(ROOT, 'supabase/templates'), templates, 'dir');
   const migrations = path.join(dir, 'migrations');
   rmSync(migrations, { recursive: true, force: true });
   symlinkSync(path.join(ROOT, 'supabase/migrations'), migrations, 'dir');
@@ -161,7 +163,7 @@ async function main() {
       }
       supabase(['start', '-x', EXCLUDE]);
       const env = writeEnv(slot);
-      console.log(`\nStack slot ${slot} (${projectIdFor(slot)}): API ${env.SUPABASE_URL}, DB ${env.DATABASE_URL}, mail ${env.MAILPIT_URL}, app port ${env.PORT}. Wrote .env.local.`);
+      console.log(`\nStack slot ${slot} (${projectIdFor(slot)}): API ${env.SUPABASE_URL}, DB port ${portsFor(slot).db}, mail ${env.MAILPIT_URL}, app port ${env.PORT}. Wrote .env.local.`);
       break;
     }
     case 'stop':

@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import path from 'node:path';
 import { existsSync } from 'node:fs';
 
 // The app runs on this worktree's stack port (scripts/stack.ts writes PORT into .env.local).
@@ -19,7 +20,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && npm start',
     url: `${baseURL}/healthz`,
-    env: { PORT: String(port) },
+    env: { PORT: String(port), NESTFOLIO_IBKR_CONFIG: path.resolve('.stack/e2e-ibkr.json') },
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
     stdout: 'pipe',

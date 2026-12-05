@@ -3,6 +3,7 @@ import portfolioInputs from './portfolio-inputs.json' with { type: 'json' };
 
 export type SampleAccount = {
   slug: string;
+  confirmedThrough?: string;
   name: string;
   monogram: string;
   sourceKind: 'connection' | 'csv_import';
@@ -25,7 +26,7 @@ export type SampleLedgerEvent = {
   account: string;
   source: string;
   sourceEventId: string;
-  kind: 'deposit' | 'withdrawal' | 'transfer';
+  kind: 'deposit' | 'withdrawal' | 'transfer' | 'unclassified';
   day: string;
   cashAmount: string;
   currency: string;

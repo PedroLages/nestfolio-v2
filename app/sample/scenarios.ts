@@ -9,6 +9,26 @@ import { portfolioSample, type Sample } from './portfolio.ts';
 
 const scenarios: Record<string, () => Sample> = {
   portfolio: portfolioSample,
+  flows: () => {
+    const sample = portfolioSample();
+    sample.ledger.find(e=>e.kind==='deposit')!.kind = 'unclassified';
+    return sample;
+  },
+  stale: () => {
+    const sample = portfolioSample();
+    sample.accounts.find(a => a.slug === 'retirement')!.confirmedThrough = '2026-12-01';
+    return sample;
+  },
+  quote: () => {
+    const sample = portfolioSample();
+    sample.marketData.closes = sample.marketData.closes.filter(c => c.symbol !== 'AAPL' || c.day !== '2026-12-02');
+    return sample;
+  },
+  fx: () => {
+    const sample = portfolioSample();
+    sample.marketData.fxRates = sample.marketData.fxRates.filter(r => r.day !== '2026-12-02');
+    return sample;
+  },
 };
 
 export const scenarioNames = Object.keys(scenarios);

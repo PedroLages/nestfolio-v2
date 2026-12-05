@@ -8,7 +8,7 @@ import { dailyResultInput } from '../sample/input.ts';
 // Expected figures are the v4 board's and the spec's (#15 Testing Decisions), not recomputed here.
 const sample = portfolioSample();
 /** Display precision: the board's figures are rounded once to cents; the core keeps exact values. */
-const cents = (amount: string | null) => amount === null ? null : new D(amount).toFixed(2);
+const cents = (amount: string | null) => (amount === null ? null : new D(amount).toFixed(2));
 const result = (day: string, scope = ['brokerage', 'retirement']) =>
   scopedDailyResult(dailyResultInput(sample, day, scope));
 
@@ -35,8 +35,11 @@ test('1 Dec: the €300.00 Retirement → Brokerage transfer is internal across 
   assert.equal(r.netInvestmentGain.amount, '291.4');
   assert.equal(r.netExternalCashFlow.amount, '0');
   assert.deepEqual(
-    r.activity.map(row => [row.accountId, row.amount, row.treatment]),
-    [['retirement', '-300', 'internal_transfer'], ['brokerage', '300', 'internal_transfer']],
+    r.activity.map((row) => [row.accountId, row.amount, row.treatment]),
+    [
+      ['retirement', '-300', 'internal_transfer'],
+      ['brokerage', '300', 'internal_transfer'],
+    ],
   );
 });
 
@@ -49,25 +52,31 @@ test('the transfer is money in or out in either single-account view', () => {
 test('2 Dec per account: Brokerage €42,034.00 +€467.60, Retirement €35,894.40 −€44.80', () => {
   const r = result('2026-12-02');
   assert.deepEqual(
-    r.accounts.map(a => [a.accountId, cents(a.closingValue.amount), cents(a.netInvestmentGain.amount)]),
-    [['brokerage', '42034.00', '467.60'], ['retirement', '35894.40', '-44.80']],
+    r.accounts.map((a) => [a.accountId, cents(a.closingValue.amount), cents(a.netInvestmentGain.amount)]),
+    [
+      ['brokerage', '42034.00', '467.60'],
+      ['retirement', '35894.40', '-44.80'],
+    ],
   );
 });
 
 test('contributions are grouped by instrument and add up to the gain', () => {
   const r = result('2026-12-02');
-  const nvidia = r.contributions.find(c => c.instrumentId === 'NVDA')!;
-  const tesla = r.contributions.find(c => c.instrumentId === 'TSLA')!;
+  const nvidia = r.contributions.find((c) => c.instrumentId === 'NVDA')!;
+  const tesla = r.contributions.find((c) => c.instrumentId === 'TSLA')!;
   assert.equal(nvidia.gain, '240');
   assert.equal(tesla.gain, '-184.8');
-  const voo = r.contributions.find(c => c.instrumentId === 'VOO')!;
-  assert.deepEqual(voo.accounts.map(a => a.accountId), ['brokerage', 'retirement']);
+  const voo = r.contributions.find((c) => c.instrumentId === 'VOO')!;
+  assert.deepEqual(
+    voo.accounts.map((a) => a.accountId),
+    ['brokerage', 'retirement'],
+  );
 });
 
 test('a missing close withholds the account and labels the supported subtotal with its coverage', () => {
   const input = dailyResultInput(sample, '2026-12-02', ['brokerage', 'retirement']);
   input.marketData.closes = input.marketData.closes.filter(
-    close => !(close.instrumentId === 'AAPL' && close.day === '2026-12-02'),
+    (close) => !(close.instrumentId === 'AAPL' && close.day === '2026-12-02'),
   );
   const r = scopedDailyResult(input);
   assert.equal(r.closingValue.status, 'partial');
@@ -82,14 +91,17 @@ test('a missing close withholds the account and labels the supported subtotal wi
 
 test('a missing exchange rate names the currency and withholds every account holding it', () => {
   const input = dailyResultInput(sample, '2026-12-02', ['brokerage', 'retirement']);
-  input.marketData.fxRates = input.marketData.fxRates.filter(rate => rate.day !== '2026-12-02');
+  input.marketData.fxRates = input.marketData.fxRates.filter((rate) => rate.day !== '2026-12-02');
   const r = scopedDailyResult(input);
   assert.equal(r.closingValue.status, 'unavailable');
   assert.equal(r.closingValue.amount, null);
-  assert.deepEqual(r.closingValue.missing.map(m => [m.accountId, m.input, m.currency]), [
-    ['brokerage', 'fx_rate', 'USD'],
-    ['retirement', 'fx_rate', 'USD'],
-  ]);
+  assert.deepEqual(
+    r.closingValue.missing.map((m) => [m.accountId, m.input, m.currency]),
+    [
+      ['brokerage', 'fx_rate', 'USD'],
+      ['retirement', 'fx_rate', 'USD'],
+    ],
+  );
   assert.equal(r.timeWeightedReturn.value, null);
 });
 
@@ -98,7 +110,10 @@ test('the opening boundary day is a starting value with no gain', () => {
   assert.equal(r.previousDay, null);
   assert.equal(r.closingValue.amount, '76214.2');
   assert.equal(r.netInvestmentGain.status, 'unavailable');
-  assert.deepEqual(r.netInvestmentGain.missing.map(m => m.input), ['previous_close', 'previous_close']);
+  assert.deepEqual(
+    r.netInvestmentGain.missing.map((m) => m.input),
+    ['previous_close', 'previous_close'],
+  );
 });
 
 test('evidence lists the ledger revisions and market observations behind the result', () => {
@@ -110,7 +125,7 @@ test('evidence lists the ledger revisions and market observations behind the res
 
 test('foreign deposits use their EUR value for external flows and investment gain', () => {
   const input = dailyResultInput(sample, '2026-12-02', ['brokerage', 'retirement']);
-  const deposit = input.ledger.find(event => event.kind === 'deposit' && event.day === input.day)!;
+  const deposit = input.ledger.find((event) => event.kind === 'deposit' && event.day === input.day)!;
   deposit.cashAmount = '1250';
   deposit.currency = 'USD';
   const review = scopedDailyResult(input);
@@ -127,9 +142,30 @@ test('confirmed zero cash needs no exchange rate', () => {
 
 test('a transfer without its other leg leaves the affected gain pending', () => {
   const input = dailyResultInput(sample, '2026-12-01', ['retirement']);
-  input.ledger = input.ledger.filter(event => event.accountId === 'retirement');
+  input.ledger = input.ledger.filter((event) => event.accountId === 'retirement');
   const review = scopedDailyResult(input);
   assert.equal(cents(review.closingValue.amount), '35939.20');
   assert.equal(review.netInvestmentGain.amount, null);
   assert.equal(review.activity[0].treatment, 'pending');
+});
+
+test('buying and selling changes quantity and cash without counting trade proceeds as external flow', () => {
+  const input = dailyResultInput(sample, '2026-12-02', ['brokerage']);
+  input.ledger.push({
+    eventId: 'purchase',
+    revisionId: 'purchase-r1',
+    kind: 'trade',
+    day: input.day,
+    accountId: 'brokerage',
+    currency: 'USD',
+    cashAmount: '-181',
+    instrumentId: 'NVDA',
+    quantity: '1',
+    counterpartEventId: null,
+  });
+  const result = scopedDailyResult(input);
+  assert.equal(result.netExternalCashFlow.amount, '1000');
+  // One extra share marked at USD 190.50, less USD 181 including commission, at 0.80 EUR/USD.
+  assert.equal(cents(result.netInvestmentGain.amount), '475.20');
+  assert.equal(cents(result.contributions.find((c) => c.instrumentId === 'NVDA')!.gain), '247.60');
 });
