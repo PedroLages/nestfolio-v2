@@ -6,7 +6,7 @@ Start with [AGENTS.md](AGENTS.md): its rules apply here too (glossary terms, rea
 
 ## Where the project is
 
-Nestfolio v2 is pre-implementation. There is no app, `package.json`, build, or lint yet. The repository holds:
+Nestfolio v2 has static previews and the exact decimal arithmetic module in `app/domain/`. The deployable pilot app is still planned. The repository also holds:
 
 - `GLOSSARY.md` — the domain language. Use these terms in code, tests, docs and issues (e.g. **ledger event**, **portfolio scope**, **external cash flow**, **net investment gain**, **partial subtotal**), and respect the _Avoid_ notes.
 - `docs/design/spec.md` — the product spec. The **Daily portfolio pilot** and its **Daily pilot acceptance** criteria define the first release; month-end review is secondary. Read it before planning or verifying any user-facing or financial behaviour, and follow its "required research before implementation" section.
@@ -26,7 +26,7 @@ Financial rules that are easy to get wrong:
 
 ## Previews and their checks
 
-Fixture numbers are in integer cents. Run the fixture tests with Node's built-in runner:
+Fixture numbers are in integer cents. Run `npm test` for the decimal and preview fixture tests. To run individual fixture suites:
 
 ```sh
 node --test previews/daily-review/fixtures.test.cjs
