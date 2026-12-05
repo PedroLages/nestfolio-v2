@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import type { reviewPage } from './review-page.server.ts';
 import { useBalanceText } from './display.tsx';
 import { TodayPage } from '../today/TodayPage.tsx';
+import { HoldingsPage } from '../holdings/HoldingsPage.tsx';
 
 type View = Awaited<ReturnType<typeof reviewPage>>;
 type Position = View['portfolio']['positions'][number];
@@ -101,137 +102,7 @@ export function PortfolioPage({ view }: { view: View }) {
   return (
     <>
       {page === 'today' && <TodayPage view={view.today} />}
-      {page === 'holdings' && (
-        <>
-          <section className="page-intro">
-            <h1>Holdings</h1>
-            <strong className="page-total">{balance(p.closing)}</strong>
-            <p>
-              {p.positions.length} positions and cash · Closing prices {selection.day}
-            </p>
-            <div className="metric-grid">
-              {metric('Invested', p.invested)}
-              {metric('Cash', p.cash)}
-              {metric('Day result', p.gain + ' · ' + p.dayReturn)}
-              {metric('Since ' + p.first, p.market + ' · ' + p.periodReturn)}
-            </div>
-          </section>
-          <section className="review-card">
-            <h2>Where your money sits</h2>
-            {p.allocation ? (
-              <>
-                <div className="allocation-segments" aria-label="Portfolio allocation">
-                  {p.allocation.groups.map((g, index) => (
-                    <button
-                      key={g.label}
-                      data-rank={index}
-                      data-cash={g.label === 'Cash'}
-                      style={{ flexGrow: parseFloat(g.weight) }}
-                      aria-label={g.label + ', ' + g.weight + ', ' + balance(g.value)}
-                      onClick={() => selectGroup(g.ids)}
-                    >
-                      {parseFloat(g.weight) >= 12 ? g.label + ' ' + g.weight : ''}
-                    </button>
-                  ))}
-                </div>
-                {p.allocation.concentration && (
-                  <p>
-                    Top {p.allocation.count} · {p.allocation.concentration}
-                  </p>
-                )}
-                <div className="allocation-legend">
-                  {p.allocation.groups.map((g, index) => (
-                    <button key={g.label} onClick={() => selectGroup(g.ids)}>
-                      <i data-rank={index} data-cash={g.label === 'Cash'} /> {g.label} {g.weight}
-                    </button>
-                  ))}
-                </div>
-                {showOther && (
-                  <ul>
-                    {p.allocation.groups
-                      .find((g) => g.ids.length > 1)
-                      ?.ids.map((id) => (
-                        <li key={id}>{holding(p.positions.find((row) => row.id === id)!)}</li>
-                      ))}
-                  </ul>
-                )}
-                {p.allocation.negativeCash && (
-                  <p>Cash is negative. Holdings add up to {p.allocation.negativeCash} of closing value.</p>
-                )}
-                <p>
-                  {p.allocation.usd} priced in US dollars. A 1% move in USD/EUR is approximately{' '}
-                  {balance(p.allocation.sensitivity)}.
-                </p>
-              </>
-            ) : (
-              <p>Allocation needs complete closing values.</p>
-            )}
-          </section>
-          <section className="review-card">
-            <h2>Positions</h2>
-            <div className="review-filters">
-              <label>
-                Search holdings <input value={search} onChange={(e) => setSearch(e.target.value)} />
-              </label>
-              <label>
-                Type{' '}
-                <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-                  <option>All</option>
-                  <option value="stock">Stocks</option>
-                  <option value="etf">ETFs</option>
-                </select>
-              </label>
-            </div>
-            <table>
-              <thead>
-                <tr>
-                  {(
-                    [
-                      ['name', 'Holding'],
-                      ['quantity', 'Quantity'],
-                      ['price', 'Price'],
-                      ['dayMove', 'Day move'],
-                      ['value', 'Value'],
-                      ['weight', 'Weight'],
-                      ['gain', 'Day result'],
-                      ['since', 'Since tracking'],
-                    ] as const
-                  ).map(([field, label]) => (
-                    <th
-                      key={field}
-                      className={['name', 'value', 'gain'].includes(field) ? '' : 'wide'}
-                      aria-sort={order.field === field ? (order.desc ? 'descending' : 'ascending') : 'none'}
-                    >
-                      <button
-                        onClick={() =>
-                          setOrder({ field, desc: order.field === field ? !order.desc : field !== 'name' })
-                        }
-                      >
-                        {label}
-                      </button>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {sorted.map((row) => (
-                  <tr key={row.id}>
-                    <td>{holding(row)}</td>
-                    {(['quantity', 'price', 'dayMove', 'value', 'weight', 'gain', 'since'] as const).map(
-                      (k) => (
-                        <td className={k === 'value' || k === 'gain' ? '' : 'wide'} key={k}>
-                          {balance(row[k])}
-                        </td>
-                      ),
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {!sorted.length && <p>No matching holdings.</p>}
-          </section>
-        </>
-      )}
+      {page === 'holdings' && view.holdings && <HoldingsPage view={view.holdings} />}
       {page === 'activity' && (
         <>
           <section className="page-intro">

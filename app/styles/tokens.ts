@@ -77,6 +77,21 @@ export const colorTokens = {
   'on-ink-moved': { light: '#B3A6FF', dark: '#B3A6FF', role: 'Money moved as text on ink.' },
   'on-ink-moved-mark': { light: '#8B78FF', dark: '#8B78FF', role: 'Money moved marks on ink.' },
   'needs-you': { light: '#F5C26B', dark: '#F5C26B', role: '"Needs you" on ink only. Never on light surfaces, never for waiting.' },
+
+  // "Where your money sits" (v4 Holdings board): one ink ramp by rank, darkest = largest holding.
+  // Neighbouring steps are under 3:1, so segments keep 2 px gaps; step 5 and cash carry a 1 px edge.
+  'mix-1': { light: '#0E1013', dark: '#F4F5F1', role: 'Allocation bar: largest holding.' },
+  'mix-2': { light: '#3D424A', dark: '#D5D8DD', role: 'Allocation bar: second holding.' },
+  'mix-3': { light: '#5B616B', dark: '#A9AEB6', role: 'Allocation bar: third holding.' },
+  'mix-4': { light: '#858B94', dark: '#6B717B', role: 'Allocation bar: fourth holding.' },
+  'mix-5': { light: '#C9CCC4', dark: '#4A515C', role: 'Allocation bar: the remaining holdings together.' },
+  'mix-edge': { light: '#858B94', dark: '#6B717B', role: 'Allocation bar: 1 px edge on step 5 and cash.' },
+  'mix-hatch': { light: '#5B616B', dark: '#A9AEB6', role: 'Allocation bar: cash hatching, and the Top 3 bracket.' },
+  'mix-ink-1': { light: '#FFFFFF', dark: '#0E1013', role: 'Label on mix-1.' },
+  'mix-ink-2': { light: '#FFFFFF', dark: '#0E1013', role: 'Label on mix-2.' },
+  'mix-ink-3': { light: '#FFFFFF', dark: '#0E1013', role: 'Label on mix-3.' },
+  'mix-ink-4': { light: '#0E1013', dark: '#FFFFFF', role: 'Label on mix-4.' },
+  'mix-ink-5': { light: '#0E1013', dark: '#F4F5F1', role: 'Label on mix-5.' },
 } as const satisfies Record<string, ColorToken>;
 
 export type ColorTokenName = keyof typeof colorTokens;
@@ -201,4 +216,11 @@ export const contrastPairs: ContrastPair[] = [
   ...every(['on-ink'], [...panelSurfaces, ...panelPopoverSurfaces], 'non-text'), // focus ring and check mark on the panel
   ...every(['gain', 'loss', 'moved', 'waiting'], pageSurfaces, 'non-text'), // chart marks, dashed waiting edge
   ...every(['on-ink-moved-mark'], panelSurfaces, 'non-text'),
+  // Allocation bar labels sit on their own step.
+  { fg: 'mix-ink-1', bg: 'mix-1', kind: 'text' },
+  { fg: 'mix-ink-2', bg: 'mix-2', kind: 'text' },
+  { fg: 'mix-ink-3', bg: 'mix-3', kind: 'text' },
+  { fg: 'mix-ink-4', bg: 'mix-4', kind: 'text' },
+  { fg: 'mix-ink-5', bg: 'mix-5', kind: 'text' },
+  ...every(['mix-1', 'mix-2', 'mix-3', 'mix-edge', 'mix-hatch'], ['surface'], 'non-text'),
 ];

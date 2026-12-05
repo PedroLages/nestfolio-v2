@@ -284,15 +284,29 @@ export function holdingsView(review: DailyReview) {
     const etfs = ranked.filter(({ p }) => p.kind === 'etf');
     const etfValue = etfs.reduce((n, x) => n.plus(x.v), new D(0));
     const stocks = ranked.length - etfs.length;
+    const groups = [...segs, ...(cashSeg ? [cashSeg] : [])];
+    const segSum = groups.reduce((n, g) => n + g.flex, 0);
+    // The bar width (px) at which a segment's label fits inside it; the CSS hides it below that.
+    const SIZES = [260, 300, 340, 420, 520, 640, 760, 900, 1100, 1160];
+    const valueOf = (g: (typeof groups)[number]) =>
+      g.kind === 'cash' ? cash! : g.key === 'MORE' ? rest.reduce((n, x) => n.plus(x.v), new D(0)) : ranked.find((x) => x.p.symbol === g.key)!.v;
     return {
       aria: `Share of ${money(total)} by holding`,
-      segments: [...segs, ...(cashSeg ? [cashSeg] : [])].map((s, i) => ({
-        ...s,
-        rank: s.kind === 'cash' ? 'cash' : String(Math.min(i + 1, 5)),
-        aria: `${s.key === 'MORE' ? s.label + ' holdings' : s.label}, ${s.pct}`,
-      })),
+      segments: groups.map((s, i) => {
+        const fraction = s.flex / segSum;
+        const need = ((s.label + ' ' + s.pct).length * 7.4 + 26) / Math.max(fraction, 1e-6);
+        const size = s.flex >= 12 ? SIZES.find((x) => x >= need) ?? null : null;
+        return {
+          ...s,
+          flex: Number((fraction * 1000).toFixed(2)),
+          rank: s.kind === 'cash' ? 'cash' : String(Math.min(i + 1, 5)),
+          labelSize: size,
+          aria: `${s.key === 'MORE' ? s.label + ' holdings' : s.label}, ${s.pct}, ${money(valueOf(s))}`,
+        };
+      }),
+      gaps: 2 * (groups.length - 1),
       more: rest.map(({ p, v }) => ({ symbol: p.symbol, pct: share(v, total), id: p.id })),
-      topFraction: Number(topValue.div(total).toFixed(4)),
+      topFraction: Number((Number(topValue.div(total).times(100).toFixed(3)) / segSum).toFixed(5)),
       topCount: top.length,
       topPct: share(topValue, total),
       facts: [

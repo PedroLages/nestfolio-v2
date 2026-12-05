@@ -64,6 +64,18 @@ Use the v4 tokens below for component states, surfaces, type and spacing. The hi
 | `--color-on-ink-moved` | `#B3A6FF` | `#B3A6FF` | Money moved as text on ink. |
 | `--color-on-ink-moved-mark` | `#8B78FF` | `#8B78FF` | Money moved marks on ink. |
 | `--color-needs-you` | `#F5C26B` | `#F5C26B` | "Needs you" on ink only. Never on light surfaces, never for waiting. |
+| `--color-mix-1` | `#0E1013` | `#F4F5F1` | Allocation bar: largest holding. |
+| `--color-mix-2` | `#3D424A` | `#D5D8DD` | Allocation bar: second holding. |
+| `--color-mix-3` | `#5B616B` | `#A9AEB6` | Allocation bar: third holding. |
+| `--color-mix-4` | `#858B94` | `#6B717B` | Allocation bar: fourth holding. |
+| `--color-mix-5` | `#C9CCC4` | `#4A515C` | Allocation bar: the remaining holdings together. |
+| `--color-mix-edge` | `#858B94` | `#6B717B` | Allocation bar: 1 px edge on step 5 and cash. |
+| `--color-mix-hatch` | `#5B616B` | `#A9AEB6` | Allocation bar: cash hatching, and the Top 3 bracket. |
+| `--color-mix-ink-1` | `#FFFFFF` | `#0E1013` | Label on mix-1. |
+| `--color-mix-ink-2` | `#FFFFFF` | `#0E1013` | Label on mix-2. |
+| `--color-mix-ink-3` | `#FFFFFF` | `#0E1013` | Label on mix-3. |
+| `--color-mix-ink-4` | `#0E1013` | `#FFFFFF` | Label on mix-4. |
+| `--color-mix-ink-5` | `#0E1013` | `#F4F5F1` | Label on mix-5. |
 
 ### Type
 

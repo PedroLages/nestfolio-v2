@@ -115,7 +115,7 @@ export function HoldingsPage({ view }: { view: HoldingsView }) {
                 <button
                   key={s.key}
                   type="button"
-                  className="mix__seg"
+                  className={'mix__seg' + (s.labelSize ? ' lab-b' + s.labelSize : '')}
                   data-rank={s.rank}
                   data-on={highlight === s.key || (s.key === 'MORE' && more)}
                   style={{ flexGrow: s.flex }}
@@ -126,7 +126,7 @@ export function HoldingsPage({ view }: { view: HoldingsView }) {
                   onMouseEnter={() => setHighlight(s.key)}
                   onMouseLeave={() => setHighlight(null)}
                 >
-                  {s.kind !== 'cash' && s.flex >= 9 && (
+                  {s.labelSize && (
                     <span aria-hidden="true" className="mix__lab num">
                       {s.label} <span>{s.pct}</span>
                     </span>
@@ -135,7 +135,7 @@ export function HoldingsPage({ view }: { view: HoldingsView }) {
               ))}
             </div>
             <div aria-hidden="true" className="num mix__bracket">
-              <span style={{ width: `calc(${view.allocation.topFraction * 100}% + 4px)` }} />
+              <span style={{ width: `calc((100% - ${view.allocation.gaps}px) * ${view.allocation.topFraction} + 4px)` }} />
               <p>
                 <b>Top {view.allocation.topCount}</b> · {view.allocation.topPct}
               </p>
