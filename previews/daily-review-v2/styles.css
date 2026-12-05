@@ -559,12 +559,12 @@ body.collapsed .dev-pill > :not(.dev-dot) { display: none; }
 
 #compact-identity { display: none; }
 @media (max-width: 860px) {
-  .gain-first .topbar { flex-direction: column; align-items: stretch; }
-  .gain-first .topbar-left { display: flex; align-items: baseline; gap: 10px; }
-  .gain-first .topbar h1 { display: block; }
-  .gain-first #compact-identity { display: inline; color: var(--muted); font-size: 13px; }
+  .topbar { flex-direction: column; align-items: stretch; }
+  .topbar-left { display: flex; align-items: baseline; gap: 10px; }
+  .topbar h1 { display: block; }
+  #compact-identity { display: inline; color: var(--muted); font-size: 13px; }
 }
-.gain-first.collapsed #compact-identity { display: inline; color: var(--muted); font-size: 13px; }
+.collapsed #compact-identity { display: inline; color: var(--muted); font-size: 13px; }
 
 .money-inline, .calculation-terms dd { white-space: nowrap; }
 .gain-calculation { margin-block-start: 14px; }
