@@ -13,8 +13,8 @@
 <style>
 body{margin:0;background:#F2F3EF}
 body:has(.nf[data-theme="dark"]){background:#0E1013;color-scheme:dark}
-.nf{--p-0e1013:#0E1013;--p-3d424a:#3D424A;--p-5b616b:#5B616B;--p-e3e5df:#E3E5DF;--p-eef0ea:#EEF0EA;--p-f2f3ef:#F2F3EF;--p-f7f8f5:#F7F8F5;--p-ffffff:#FFFFFF;--p-glass86:rgba(242,243,239,.86);--h-0e1013:#0E1013;--h-1c1f25:#1C1F25;--h-2e333b:#2E333B;--h-panel:none;--p-dash:#9AA0A8}
-.nf[data-theme="dark"]{--p-0e1013:#F4F5F1;--p-3d424a:#D5D8DD;--p-5b616b:#A9AEB6;--p-e3e5df:#2A2E35;--p-eef0ea:#23272E;--p-f2f3ef:#0E1013;--p-f7f8f5:#1C1F25;--p-ffffff:#16191E;--p-glass86:rgba(14,16,19,.86);--h-0e1013:#20242A;--h-1c1f25:#14171B;--h-2e333b:#3E4550;--h-panel:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px #343A43;--p-dash:#5E646D}
+.nf{--p-0e1013:#0E1013;--p-3d424a:#3D424A;--p-5b616b:#5B616B;--p-e3e5df:#E3E5DF;--p-eef0ea:#EEF0EA;--p-f2f3ef:#F2F3EF;--p-f7f8f5:#F7F8F5;--p-ffffff:#FFFFFF;--p-glass86:rgba(242,243,239,.86);--h-0e1013:#0E1013;--h-1c1f25:#1C1F25;--h-2e333b:#2E333B;--h-panel:none;--p-dash:#5B616B}
+.nf[data-theme="dark"]{--p-0e1013:#F4F5F1;--p-3d424a:#D5D8DD;--p-5b616b:#A9AEB6;--p-e3e5df:#2A2E35;--p-eef0ea:#23272E;--p-f2f3ef:#0E1013;--p-f7f8f5:#1C1F25;--p-ffffff:#16191E;--p-glass86:rgba(14,16,19,.86);--h-0e1013:#20242A;--h-1c1f25:#14171B;--h-2e333b:#3E4550;--h-panel:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px #343A43;--p-dash:#A9AEB6}
 a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
 .nf button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 .nf button:focus-visible,.nf a:focus-visible{outline:2px solid var(--p-0e1013);outline-offset:2px;border-radius:10px}
@@ -35,12 +35,14 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
 .nf .tap{min-height:44px}
 }
 @media (max-width: 420px){.nf .hide-xs{display:none !important}.nf .fact{grid-template-columns:minmax(0,1fr) !important}}
+.nf .skip{position:absolute;left:-9999px;top:8px;z-index:60}.nf .skip:focus{left:16px;height:44px;padding:0 16px;display:inline-flex;align-items:center;border-radius:12px;background:var(--p-0e1013);color:var(--p-f2f3ef);font-weight:600;text-decoration:none}
 @media (prefers-reduced-motion: reduce){.nf *{animation-duration:1ms !important;transition-duration:1ms !important}}
 </style>
 </helmet>
 <div class="nf" data-theme="{{themeName}}" style="min-height: 100vh; background: var(--p-f2f3ef); color: var(--p-0e1013); font-family: Geist, Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
 
   <header style="position: sticky; top: 0; z-index: 20; background: var(--p-glass86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--p-e3e5df)">
+    <a href="#main" class="skip">Skip to content</a>
     <div class="wrap" style="max-width: 1180px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap">
       <a href="SignIn.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--p-0e1013)">
         <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" style="fill: var(--p-0e1013)"></rect><path d="M8 19V10.5c1.6-2.3 3.4-1.6 5.6.8l4.8 6.6c1.8 2.2 3 1.5 3-1.1V9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--p-f2f3ef)"></path></svg>
@@ -66,7 +68,10 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
     </div>
   </header>
 
-  <main class="wrap" style="max-width: 1180px; margin: 0 auto; padding: 40px 32px 64px; display: grid; gap: 28px">
+  <main id="main" tabIndex="-1" class="wrap" style="outline: none; max-width: 1180px; margin: 0 auto; padding: 40px 32px 64px; display: grid; gap: 28px">
+    <sc-if value="{{isDeleted}}" hint-placeholder-val="{{ false }}">
+      <p role="status" style="margin: 0; padding: 14px 16px; border-radius: 16px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: flex; gap: 12px; align-items: center; font-size: 14px; color: var(--p-3d424a)"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; color: var(--p-0e1013)"><path d="m3 8.4 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><b style="color: var(--p-0e1013); font-weight: 600">Workspace deleted.</b> Its accounts, closes and imports are gone, and you’ve been signed out on this device. Create a new workspace or explore the sample.</span></p>
+    </sc-if>
     <div class="stage">
       <section aria-labelledby="why-h" class="ink" style="background: var(--h-0e1013); color: #F4F5F1; box-shadow: var(--h-panel); border-radius: 24px; padding: 36px 36px 32px; display: grid; gap: 28px; align-content: start">
         <div style="display: grid; gap: 12px">
@@ -110,13 +115,20 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
   </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light"},"start":{"editor":"enum","options":["start","revoked","wrong","expired","locked","nopasskey","phoneqr","offline","create","first"],"default":"start"},"$preview":{"width":1440,"height":1180}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light"},"start":{"editor":"enum","options":["start","deleted","revoked","wrong","expired","locked","nopasskey","phoneqr","offline","create","first"],"default":"start"},"$preview":{"width":1440,"height":1180}}'>
 class Component extends DCLogic {
   constructor(p) {
     super(p);
     this.state = { scen: null, nonce: 0, phase: null, themePref: null, sysDark: false };
   }
   componentDidMount() {
+    this.readShared = () => {
+      if (this.props && this.props.theme === 'dark') return;
+      try { const t = sessionStorage.getItem('nestfolio.theme'); if (['light', 'dark', 'auto'].includes(t) && t !== this.state.themePref) this.setState({ themePref: t }); } catch (e) {}
+    };
+    this.readShared();
+    this.onSync = () => this.readShared();
+    if (typeof window !== 'undefined' && window.addEventListener) { window.addEventListener('storage', this.onSync); window.addEventListener('nestfolio-sync', this.onSync); }
     if (typeof matchMedia === 'function') {
       this.mq = matchMedia('(prefers-color-scheme: dark)');
       this.onScheme = e => this.setState({ sysDark: e.matches });
@@ -124,7 +136,14 @@ class Component extends DCLogic {
       this.setState({ sysDark: this.mq.matches });
     }
   }
-  componentWillUnmount() { if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onScheme); }
+  componentWillUnmount() {
+    if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onScheme);
+    if (typeof window !== 'undefined' && window.removeEventListener) { window.removeEventListener('storage', this.onSync); window.removeEventListener('nestfolio-sync', this.onSync); }
+  }
+  nfPut(store, key, value) {
+    try { store.setItem(key, value); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('nestfolio-sync', { detail: { key } })); } catch (e) {}
+  }
   focus(id) { const el = document.getElementById(id); if (el) el.focus(); }
   radioKey(list, cur, pick, prefix) {
     return e => {
@@ -140,18 +159,20 @@ class Component extends DCLogic {
     const p = this.props || {};
     // ---- theme (same control as Today, Holdings, Activity, Accounts)
     const TH = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Match system']];
-    const pref = st.themePref || (['light', 'dark', 'auto'].includes(p.theme) ? p.theme : 'light');
+    const pref = p.theme === 'dark' ? 'dark' : (st.themePref || (['light', 'dark', 'auto'].includes(p.theme) ? p.theme : 'light'));
+    const pickTheme = id => { this.setState({ themePref: id }); try { this.nfPut(sessionStorage, 'nestfolio.theme', id); } catch (e) {} };
     const themeName = pref === 'auto' ? (st.sysDark ? 'dark' : 'light') : pref;
     const themes = TH.map(([id, label]) => ({
       id: 'thm-' + id, label: id === 'auto' ? label + (pref === 'auto' ? ' (now ' + themeName + ')' : '') : label,
       on: String(pref === id), tab: pref === id ? 0 : -1, isLight: id === 'light', isDark: id === 'dark', isAuto: id === 'auto',
       bg: pref === id ? 'var(--p-0e1013)' : 'transparent', fg: pref === id ? 'var(--p-f2f3ef)' : 'var(--p-5b616b)',
-      pick: () => this.setState({ themePref: id }),
+      pick: () => pickTheme(id),
     }));
 
     // ---- where the card starts (the prototype strip); each one restarts the card, keeping the theme
     const S = {
       start: { step: 'entry', label: 'Signed out', detail: 'The entry screen' },
+      deleted: { step: 'entry', label: 'Workspace deleted', detail: 'After Delete workspace' },
       revoked: { step: 'revoked', email: 'you@example.com', label: 'Session ended', detail: 'Was on Holdings · 2 Dec' },
       wrong: { step: 'code', error: 'wrong', email: 'you@example.com', label: 'Wrong code', detail: 'Attempts left' },
       expired: { step: 'code', error: 'expired', email: 'you@example.com', label: 'Code expired', detail: 'Send a new one' },
@@ -176,9 +197,9 @@ class Component extends DCLogic {
     const returnTo = scen === 'revoked' ? { label: 'Holdings · Wed 2 Dec', href: 'Holdings.dc.html' } : { label: 'Today · Wed 2 Dec', href: 'Main.dc.html' };
 
     return {
-      themeName, themes, onThemeKey: this.radioKey(TH.map(t => t[0]), pref, id => this.setState({ themePref: id }), 'thm-'),
+      themeName, themes, onThemeKey: this.radioKey(TH.map(t => t[0]), pref, pickTheme, 'thm-'),
       identity: signedIn ? 'Private workspace' : phase === 'revoked' ? 'Session ended' : 'Signed out',
-      signedIn, signedOut: !signedIn,
+      signedIn, signedOut: !signedIn, isDeleted: scen === 'deleted' && !signedIn,
       facts: [
         { k: 'Reads', v: 'Holdings, cash and activity, from a read-only connection or your CSV files' },
         { k: 'Never', v: 'Trades, transfers, withdrawals, or any change at your broker' },

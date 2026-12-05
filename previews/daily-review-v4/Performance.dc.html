@@ -18,6 +18,9 @@ body:has(.nf[data-theme="dark"]){background:#0E1013;color-scheme:dark}
 .nf{--mv-t:#5436E8;--mv-soft:#EEEBFF;--mv-edge:#D9D2FF;--loss-soft:#FBE8E2;--stripe:rgba(255,255,255,.28);--grid:#EEF0EA;--c-you:#1F6FD6;--c-bm:#E0621A;--c-ctx:#878D95;--c-bm-soft:#FCEBDF;--c-s0:#9B4805;--c-s1:#B18E15;--c-s2:#139C96;--c-s3:#9A3289;--mv-band:rgba(84,54,232,.10)}
 .nf[data-theme="dark"]{--mv-t:#B3A6FF;--mv-soft:#221D3A;--mv-edge:#3A3266;--loss-soft:#3A1D17;--stripe:rgba(14,16,19,.30);--grid:#23272E;--c-you:#338CED;--c-bm:#E76624;--c-ctx:#6E747D;--c-bm-soft:#3A2418;--c-s0:#B95115;--c-s1:#B79420;--c-s2:#25AEA7;--c-s3:#A84D97;--mv-band:rgba(139,120,255,.14)}
 a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
+.nf .skip{position:absolute;left:-9999px;top:8px;z-index:60;display:flex;align-items:center;height:44px;padding:0 16px;border-radius:12px;background:var(--p-0e1013);color:var(--p-f2f3ef);font-weight:600;text-decoration:none}
+.nf .skip:focus{left:16px}.nf .skip:hover{color:var(--p-f2f3ef)}
+.nf .pnav::-webkit-scrollbar{display:none}
 .nf button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 .nf button:focus-visible,.nf a:focus-visible,.nf .plot:focus-visible{outline:2px solid var(--p-0e1013);outline-offset:2px;border-radius:10px}
 .nf .ink a:focus-visible,.nf .ink button:focus-visible{outline-color:#F4F5F1}
@@ -44,6 +47,11 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
 @media (max-width: 1100px){.nf .layout{grid-template-columns:minmax(0,1fr)}}
 @media (max-width: 860px){
 .nf header{position:static !important}
+.nf .hdr{gap:10px 12px !important}
+.nf .pnav{order:10;flex-wrap:nowrap !important;overflow-x:auto;width:100%;box-sizing:border-box;padding:4px;margin:-4px;width:calc(100% + 8px);scrollbar-width:none}
+.nf .pnav a{flex:none}
+.nf .thmgrp{display:none !important}
+.nf .hctl{gap:8px !important}
 .nf .wrap{padding-left:16px !important;padding-right:16px !important}
 .nf .card{padding-left:16px !important;padding-right:16px !important}
 .nf .big{font-size:36px !important}
@@ -58,56 +66,64 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
 }
 @media (max-width: 420px){.nf .hide-xs{display:none !important}.nf .show-xs{display:inline}.nf .pergrp{display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;box-sizing:border-box}.nf .per{padding:0 2px !important;text-align:center !important;font-size:12px !important}.nf .crow,.nf .hrow{font-size:13px;gap:0 10px}.nf .big{font-size:32px !important}.nf .h-bar{display:none !important}.nf .hrow{grid-template-columns:minmax(0,1fr) auto auto}}
 @keyframes nfIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (max-width: 420px){.nf .logo-word{display:none}}
+@media (min-width: 861px){.nf header > .wrap{justify-content:flex-end}} /* a wrapped header row keeps Hide, theme, bell and avatar on the right, as on Today */
 @media (prefers-reduced-motion: reduce){.nf *{animation-duration:1ms !important;transition-duration:1ms !important}}
 </style>
 </helmet>
 <div class="nf" data-theme="{{themeName}}" style="min-height: 100vh; background: var(--p-f2f3ef); color: var(--p-0e1013); font-family: Geist, Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
 
   <header style="position: sticky; top: 0; z-index: 20; background: var(--p-glass86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--p-e3e5df)">
-    <div class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
-      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--p-0e1013)">
+    <a href="#main" class="skip">Skip to content</a>
+    <div class="wrap hdr" style="max-width: 1280px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+      <a href="{{hrefToday}}" aria-label="Nestfolio, Today" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--p-0e1013)">
         <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" style="fill: var(--p-0e1013)"></rect><path d="M8 19V10.5c1.6-2.3 3.4-1.6 5.6.8l4.8 6.6c1.8 2.2 3 1.5 3-1.1V9" fill="none" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--p-f2f3ef)"></path></svg>
-        <span style="font-weight: 650; font-size: 16px; letter-spacing: -0.02em">Nestfolio</span>
+        <span class="logo-word" style="font-weight: 650; font-size: 16px; letter-spacing: -0.02em">Nestfolio</span>
       </a>
-      <nav aria-label="Primary" style="display: flex; gap: 2px; flex-wrap: wrap">
-        <a href="Main.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Today</a>
-        <a href="Holdings.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Holdings</a>
-        <a href="Activity.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Activity</a>
-        <a href="Accounts.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Accounts</a>
-        <a href="Performance.dc.html" aria-current="page" style="padding: 8px 12px; border-radius: 10px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); font-weight: 560; text-decoration: none">Performance</a>
+      <nav aria-label="Primary" class="pnav" ref="{{navRef}}" style="display: flex; gap: 2px; flex-wrap: wrap">
+        <a href="{{hrefToday}}" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Today</a>
+        <a href="{{hrefHoldings}}" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Holdings</a>
+        <a href="{{hrefActivity}}" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Activity</a>
+        <a href="{{hrefAccounts}}" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Accounts</a>
+        <a href="{{hrefPerformance}}" aria-current="page" style="padding: 8px 12px; border-radius: 10px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); font-weight: 560; text-decoration: none">Performance</a>
       </nav>
       <div style="flex: 1 1 20px"></div>
-      <button onClick="{{togglePrivacy}}" aria-pressed="{{hiddenStr}}" aria-label="Hide balances" style="height: 40px; padding: 0 12px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: flex; align-items: center; gap: 8px; font-weight: 540">
-        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"></path><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle></svg>{{privacyLabel}}
-      </button>
-      <div role="radiogroup" aria-label="Colour theme" onKeyDown="{{onThemeKey}}" style="display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df)">
-        <sc-for list="{{themes}}" as="m" hint-placeholder-count="3">
-          <button id="{{m.id}}" class="thm" role="radio" aria-checked="{{m.on}}" aria-label="{{m.label}}" title="{{m.label}}" tabIndex="{{m.tab}}" onClick="{{m.pick}}" style="width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: {{m.bg}}; color: {{m.fg}}">
-            <sc-if value="{{m.isLight}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round"></path></svg></sc-if>
-            <sc-if value="{{m.isDark}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path></svg></sc-if>
-            <sc-if value="{{m.isAuto}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 2.2a5.8 5.8 0 0 1 0 11.6Z" fill="currentColor"></path></svg></sc-if>
-          </button>
-        </sc-for>
+      <div class="hctl" style="display: flex; align-items: center; gap: 12px; flex: none">
+        <button onClick="{{togglePrivacy}}" aria-label="{{privacyAria}}" style="height: 40px; padding: 0 12px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: flex; align-items: center; gap: 8px; font-weight: 540">
+          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"></path><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle></svg>{{privacyLabel}}
+        </button>
+        <div role="radiogroup" aria-label="Colour theme" class="thmgrp" onKeyDown="{{onThemeKey}}" style="display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df)">
+          <sc-for list="{{themes}}" as="m" hint-placeholder-count="3">
+            <button id="{{m.id}}" class="thm" role="radio" aria-checked="{{m.on}}" aria-label="{{m.label}}" title="{{m.label}}" tabIndex="{{m.tab}}" onClick="{{m.pick}}" style="width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: {{m.bg}}; color: {{m.fg}}">
+              <sc-if value="{{m.isLight}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round"></path></svg></sc-if>
+              <sc-if value="{{m.isDark}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path></svg></sc-if>
+              <sc-if value="{{m.isAuto}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 2.2a5.8 5.8 0 0 1 0 11.6Z" fill="currentColor"></path></svg></sc-if>
+            </button>
+          </sc-for>
+        </div>
+        <dc-import name="AccountMenu" session="{{session}}" theme="{{themeName}}" hide="{{hiddenStr}}" hint-size="110px,40px"></dc-import>
       </div>
-      <dc-import name="AccountMenu" session="{{session}}" theme="{{themeName}}" hide="{{hiddenStr}}" hint-size="140px,40px"></dc-import>
     </div>
   </header>
   <sc-if value="{{isSample}}" hint-placeholder-val="{{ false }}"><dc-import name="SampleBanner" hint-size="100%,56px"></dc-import></sc-if>
 
-  <main class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 28px 32px 64px; display: grid; gap: 20px">
+  <main id="main" tabIndex="-1" class="wrap" style="outline: none; max-width: 1280px; margin: 0 auto; padding: 28px 32px 64px; display: grid; gap: 20px">
 
     <section aria-labelledby="hero-h" class="card ink" style="background: var(--h-0e1013); color: #F4F5F1; box-shadow: var(--h-panel); border-radius: 24px; padding: 28px 32px; display: grid; gap: 22px">
       <div style="display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between">
         <div style="display: grid; gap: 4px; min-width: 0; flex: 1 1 280px">
-          <p class="mono" style="margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #A9AEB6">Performance · all accounts</p>
+          <p class="mono" style="margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #A9AEB6">{{eyebrow}}</p>
           <h1 id="hero-h" class="num" style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em">{{perTitle}} <span style="font-weight: 500; color: #A9AEB6">· {{perRange}}</span></h1>
         </div>
-        <div role="radiogroup" aria-label="Period" class="pergrp" onKeyDown="{{onPerKey}}" style="display: flex; flex-wrap: wrap; gap: 2px; padding: 4px; border-radius: 12px; background: var(--h-1c1f25); box-shadow: inset 0 0 0 1px var(--h-2e333b)">
+        <div role="radiogroup" aria-label="Period" aria-describedby="{{perDesc}}" class="pergrp" onKeyDown="{{onPerKey}}" style="display: flex; flex-wrap: wrap; gap: 2px; padding: 4px; border-radius: 12px; background: var(--h-1c1f25); box-shadow: inset 0 0 0 1px var(--h-2e333b)">
           <sc-for list="{{periods}}" as="p" hint-placeholder-count="5">
             <button id="{{p.id}}" class="per" role="radio" aria-checked="{{p.on}}" aria-label="{{p.aria}}" tabIndex="{{p.tab}}" onClick="{{p.pick}}" style="min-height: 36px; padding: 0 12px; border-radius: 8px; font-size: 13px; font-weight: 560; white-space: nowrap; background: {{p.bg}}; color: {{p.fg}}"><span class="hide-xs">{{p.label}}</span><span class="show-xs">{{p.short}}</span></button>
           </sc-for>
         </div>
       </div>
+      <sc-if value="{{isExample}}" hint-placeholder-val="{{ false }}">
+        <p id="ex-note" class="num" style="margin: -8px 0 0; display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.45; color: #D5D8DD"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="flex: none; margin-top: 2px; color: #A9AEB6"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M7 6.2v3.6M7 4.2v.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><span>Before Mon 30 Nov these figures come from generated example history, not your accounts.</span></p>
+      </sc-if>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 18px 36px">
         <div style="display: grid; gap: 4px; align-content: start">
@@ -152,13 +168,13 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
           <div class="plot" ref="{{vRef}}" tabIndex="0" role="img" aria-label="{{vAria}}" onPointerMove="{{vMove}}" onPointerLeave="{{vLeave}}" onKeyDown="{{vKey}}" onFocus="{{vFocus}}" onBlur="{{vLeave}}">
             <svg viewBox="{{vc.vb}}" preserveAspectRatio="none" aria-hidden="true">
               <defs><pattern id="pf-mv" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="6" style="fill: var(--p-5436e8)"></rect></pattern></defs>
-              <sc-for list="{{vc.grid}}" as="g" hint-placeholder-count="4"><line x1="0" x2="{{vc.w}}" y1="{{g.y}}" y2="{{g.y}}" stroke-width="1" vector-effect="non-scaling-stroke" style="stroke: var(--grid)"></line></sc-for>
+              <sc-for list="{{vc.grid}}" as="g" hint-placeholder-count="4"><rect style="x: 0; y: {{g.ry}}px; width: {{vc.w}}px; height: 1px; fill: var(--grid)"></rect></sc-for>
               <path d="{{vc.band}}" style="fill: var(--mv-band)"></path>
               <path d="{{vc.band}}" style="fill: url(#pf-mv); opacity: .55"></path>
               <path d="{{vc.mk}}" fill="none" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" style="stroke: var(--p-5b616b)"></path>
               <path d="{{vc.val}}" fill="none" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" style="stroke: var(--p-0e1013)"></path>
-              <sc-for list="{{vc.dots}}" as="dt" hint-placeholder-count="2"><circle cx="{{dt.x}}" cy="{{dt.y}}" r="4.5" stroke-width="2" style="fill: {{dt.c}}; stroke: var(--p-ffffff)"></circle></sc-for>
-              <line x1="{{vc.hx}}" x2="{{vc.hx}}" y1="0" y2="{{vc.h}}" stroke-width="1" vector-effect="non-scaling-stroke" style="stroke: var(--p-9aa0a8); opacity: {{vc.hOp}}"></line>
+              <sc-for list="{{vc.dots}}" as="dt" hint-placeholder-count="2"><circle stroke-width="2" style="cx: {{dt.x}}px; cy: {{dt.y}}px; r: 4.5px; fill: {{dt.c}}; stroke: var(--p-ffffff)"></circle></sc-for>
+              <rect style="x: {{vc.hrx}}px; y: 0; width: 1px; height: {{vc.h}}px; fill: var(--p-9aa0a8); opacity: {{vc.hOp}}"></rect>
             </svg>
             <sc-for list="{{vc.yl}}" as="y" hint-placeholder-count="4"><span class="num" aria-hidden="true" style="position: absolute; left: 0; top: {{y.top}}; transform: translateY(-120%); font-size: 11px; color: var(--p-5b616b); pointer-events: none">{{y.t}}</span></sc-for>
             <sc-if value="{{vc.tip}}" hint-placeholder-val="{{ false }}">
@@ -181,7 +197,7 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
       <sc-if value="{{tableOpen}}" hint-placeholder-val="{{ false }}">
         <div role="table" aria-label="Value over time as a table" class="num" style="max-height: 420px; overflow: auto">
           <div role="row" class="trow" style="position: sticky; top: 0; background: var(--p-ffffff); padding: 0 0 8px; border-bottom: 1px solid var(--p-e3e5df); font-size: 12px; color: var(--p-5b616b)">
-            <span role="columnheader">Close</span><span role="columnheader" style="text-align: right">Value</span><span role="columnheader" style="text-align: right">Moved so far</span><span role="columnheader" style="text-align: right">Market so far</span>
+            <span role="columnheader">Close</span><span role="columnheader" style="text-align: right">Value</span><span role="columnheader" style="text-align: right">Money you moved so far</span><span role="columnheader" style="text-align: right">Market result so far</span>
           </div>
           <sc-for list="{{tbl}}" as="t" hint-placeholder-count="6">
             <div role="row" class="trow" style="padding: 8px 0; border-bottom: 1px solid var(--p-eef0ea); font-size: 13px">
@@ -242,11 +258,11 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
               <div class="num" style="display: flex; gap: 4px 14px; flex-wrap: wrap; font-size: 12px; color: var(--p-3d424a)"><span>You <b style="font-weight: 600; color: var(--p-0e1013)">{{b.you}}</b></span><span>{{b.name}} <b style="font-weight: 600; color: var(--p-0e1013)">{{b.ret}}</b></span></div>
               <div class="plot bplot {{b.cls}}" ref="{{b.ref}}" tabIndex="0" role="img" aria-label="{{b.aria}}" onPointerMove="{{b.move}}" onPointerLeave="{{b.leave}}" onKeyDown="{{b.key}}" onFocus="{{b.focus}}" onBlur="{{b.leave}}">
                 <svg viewBox="{{b.c.vb}}" preserveAspectRatio="none" aria-hidden="true">
-                  <sc-for list="{{b.c.grid}}" as="g" hint-placeholder-count="4"><line x1="0" x2="{{b.c.w}}" y1="{{g.y}}" y2="{{g.y}}" stroke-width="1" vector-effect="non-scaling-stroke" style="stroke: {{g.c}}"></line></sc-for>
+                  <sc-for list="{{b.c.grid}}" as="g" hint-placeholder-count="4"><rect style="x: 0; y: {{g.ry}}px; width: {{b.c.w}}px; height: 1px; fill: {{g.c}}"></rect></sc-for>
                   <path d="{{b.c.bm}}" fill="none" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" style="stroke: {{b.col}}"></path>
                   <path d="{{b.c.you}}" fill="none" stroke-width="2.25" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" style="stroke: var(--c-you)"></path>
-                  <sc-for list="{{b.c.dots}}" as="dt" hint-placeholder-count="2"><circle cx="{{dt.x}}" cy="{{dt.y}}" r="4" stroke-width="2" style="fill: {{dt.c}}; stroke: var(--p-ffffff)"></circle></sc-for>
-                  <line x1="{{b.c.hx}}" x2="{{b.c.hx}}" y1="0" y2="{{b.c.h}}" stroke-width="1" vector-effect="non-scaling-stroke" style="stroke: var(--p-9aa0a8); opacity: {{b.c.hOp}}"></line>
+                  <sc-for list="{{b.c.dots}}" as="dt" hint-placeholder-count="2"><circle stroke-width="2" style="cx: {{dt.x}}px; cy: {{dt.y}}px; r: 4px; fill: {{dt.c}}; stroke: var(--p-ffffff)"></circle></sc-for>
+                  <rect style="x: {{b.c.hrx}}px; y: 0; width: 1px; height: {{b.c.h}}px; fill: var(--p-9aa0a8); opacity: {{b.c.hOp}}"></rect>
                 </svg>
                 <sc-for list="{{b.c.yl}}" as="y" hint-placeholder-count="4"><span class="num" aria-hidden="true" style="position: absolute; left: 0; top: {{y.top}}; transform: translateY(-120%); font-size: 10.5px; color: var(--p-5b616b); pointer-events: none">{{y.t}}</span></sc-for>
                 <sc-if value="{{b.c.tip}}" hint-placeholder-val="{{ false }}">
@@ -267,16 +283,16 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
           <div style="display: grid; gap: 6px; min-width: 0">
             <div class="plot tplot" ref="{{tRef}}" tabIndex="0" role="img" aria-label="{{tgAria}}" onPointerMove="{{tMove}}" onPointerLeave="{{tLeave}}" onKeyDown="{{tKey}}" onFocus="{{tFocus}}" onBlur="{{tLeave}}">
               <svg viewBox="{{tg.vb}}" preserveAspectRatio="none" aria-hidden="true">
-                <sc-for list="{{tg.grid}}" as="g" hint-placeholder-count="4"><line x1="0" x2="{{tg.gx2}}" y1="{{g.y}}" y2="{{g.y}}" stroke-width="1" vector-effect="non-scaling-stroke" style="stroke: {{g.c}}"></line></sc-for>
-                <sc-for list="{{tg.lines}}" as="tl" hint-placeholder-count="2"><path d="{{tl.d}}" fill="none" stroke-width="{{tl.sw}}" stroke-linejoin="round" stroke-linecap="round" style="stroke: {{tl.c}}; opacity: {{tl.op}}"></path></sc-for>
+                <sc-for list="{{tg.grid}}" as="g" hint-placeholder-count="4"><rect style="x: 0; y: {{g.ry}}px; width: {{tg.gx2}}px; height: 1px; fill: {{g.c}}"></rect></sc-for>
+                <sc-for list="{{tg.lines}}" as="tl" hint-placeholder-count="2"><path d="{{tl.d}}" fill="none" stroke-linejoin="round" stroke-linecap="round" style="stroke: {{tl.c}}; stroke-width: {{tl.sw}}px; opacity: {{tl.op}}"></path></sc-for>
                 <path d="{{tg.you}}" fill="none" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" style="stroke: var(--c-you); opacity: {{youOp}}"></path>
                 <sc-for list="{{tg.leaders}}" as="ld" hint-placeholder-count="3"><line x1="{{ld.x1}}" y1="{{ld.y1}}" x2="{{ld.x2}}" y2="{{ld.y2}}" stroke-width="1" vector-effect="non-scaling-stroke" style="stroke: {{ld.c}}; opacity: {{ld.op}}"></line></sc-for>
-                <sc-for list="{{tg.dots}}" as="dt" hint-placeholder-count="3"><circle cx="{{dt.x}}" cy="{{dt.y}}" r="4" stroke-width="2" style="fill: {{dt.c}}; stroke: var(--p-ffffff)"></circle></sc-for>
-                <line x1="{{tg.hx}}" x2="{{tg.hx}}" y1="0" y2="{{tg.h}}" stroke-width="1" vector-effect="non-scaling-stroke" style="stroke: var(--p-9aa0a8); opacity: {{tg.hOp}}"></line>
+                <sc-for list="{{tg.dots}}" as="dt" hint-placeholder-count="3"><circle stroke-width="2" style="cx: {{dt.x}}px; cy: {{dt.y}}px; r: 4px; fill: {{dt.c}}; stroke: var(--p-ffffff)"></circle></sc-for>
+                <rect style="x: {{tg.hrx}}px; y: 0; width: 1px; height: {{tg.h}}px; fill: var(--p-9aa0a8); opacity: {{tg.hOp}}"></rect>
               </svg>
               <sc-for list="{{tg.yl}}" as="y" hint-placeholder-count="4"><span class="num" aria-hidden="true" style="position: absolute; left: 0; top: {{y.top}}; transform: translateY(-120%); font-size: 11px; color: var(--p-5b616b); pointer-events: none">{{y.t}}</span></sc-for>
               <sc-for list="{{tg.labels}}" as="lb" hint-placeholder-count="3">
-                <sc-if value="{{lb.isBm}}" hint-placeholder-val="{{ true }}"><button class="num tlab" aria-pressed="{{lb.on}}" onClick="{{lb.pick}}" onPointerEnter="{{lb.enter}}" onPointerLeave="{{lb.leave}}" onFocus="{{lb.enter}}" onBlur="{{lb.leave}}" style="position: absolute; top: {{lb.top}}; left: {{lb.left}}; transform: translateY(-50%); max-width: 190px; min-height: 20px; padding: 0 4px; border-radius: 6px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: {{lb.fw}}; opacity: {{lb.op}}; white-space: nowrap; z-index: 2"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; flex: none; background: {{lb.k}}"></span><span style="overflow: hidden; text-overflow: ellipsis">{{lb.name}}</span><span style="color: var(--p-3d424a)">{{lb.val}}</span></button></sc-if>
+                <sc-if value="{{lb.isBm}}" hint-placeholder-val="{{ true }}"><button class="num tlab" aria-pressed="{{lb.on}}" onClick="{{lb.pick}}" onPointerEnter="{{lb.enter}}" onPointerLeave="{{lb.leave}}" onFocus="{{lb.enter}}" onBlur="{{lb.leave}}" style="position: absolute; top: {{lb.top}}; left: {{lb.left}}; transform: translateY(-50%); max-width: 190px; min-height: 20px; padding: 0 4px; border-radius: 6px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: {{lb.fw}}; color: var(--p-0e1013); opacity: {{lb.op}}; white-space: nowrap; z-index: 2"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; flex: none; background: {{lb.k}}"></span><span style="overflow: hidden; text-overflow: ellipsis">{{lb.name}}</span><span style="color: var(--p-3d424a)">{{lb.val}}</span></button></sc-if>
                 <sc-if value="{{lb.isYou}}" hint-placeholder-val="{{ false }}"><span class="num" aria-hidden="true" style="position: absolute; top: {{lb.top}}; left: {{lb.left}}; transform: translateY(-50%); padding: 0 4px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 650; white-space: nowrap; pointer-events: none"><span style="width: 8px; height: 8px; border-radius: 4px; background: var(--c-you)"></span>You<span>{{lb.val}}</span></span></sc-if>
               </sc-for>
               <sc-if value="{{tg.tip}}" hint-placeholder-val="{{ false }}">
@@ -293,8 +309,8 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
           <ol aria-label="Ranked at the latest close" class="num" style="list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-width: 760px">
             <sc-for list="{{ranked}}" as="rk" hint-placeholder-count="5">
               <li>
-                <sc-if value="{{rk.isBm}}" hint-placeholder-val="{{ true }}"><button class="lbtn" aria-pressed="{{rk.on}}" onClick="{{rk.pick}}" onPointerEnter="{{rk.enter}}" onPointerLeave="{{rk.leave}}" style="width: 100%; box-sizing: border-box; min-height: 40px; padding: 0 10px; border-radius: 10px; display: grid; grid-template-columns: 20px 16px minmax(0,1fr) auto auto; align-items: center; gap: 10px; font-size: 13px; background: {{rk.bg}}"><span style="color: var(--p-5b616b)">{{rk.rank}}</span><span aria-hidden="true" style="width: 14px; height: 3px; border-radius: 2px; background: {{rk.k}}"></span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 540">{{rk.name}} <span class="mono" style="font-size: 11px; color: var(--p-5b616b)">{{rk.tk}}</span></span><b style="font-weight: 600">{{rk.val}}</b><span class="hide-xs" style="font-size: 12px; color: var(--p-5b616b); min-width: 128px; text-align: right">{{rk.vs}}</span></button></sc-if>
-                <sc-if value="{{rk.isYou}}" hint-placeholder-val="{{ false }}"><div style="min-height: 40px; padding: 0 10px; border-radius: 10px; display: grid; grid-template-columns: 20px 16px minmax(0,1fr) auto auto; align-items: center; gap: 10px; font-size: 13px; background: {{rk.bg}}"><span style="color: var(--p-5b616b)">{{rk.rank}}</span><span aria-hidden="true" style="width: 14px; height: 2.5px; background: {{rk.k}}"></span><span style="font-weight: 650">You</span><b style="font-weight: 650">{{rk.val}}</b><span class="hide-xs" style="font-size: 12px; color: var(--p-5b616b); min-width: 128px; text-align: right">{{rk.vs}}</span></div></sc-if>
+                <sc-if value="{{rk.isBm}}" hint-placeholder-val="{{ true }}"><button class="lbtn" aria-pressed="{{rk.on}}" onClick="{{rk.pick}}" onPointerEnter="{{rk.enter}}" onPointerLeave="{{rk.leave}}" style="width: 100%; box-sizing: border-box; min-height: 40px; padding: 0 10px; border-radius: 10px; display: grid; grid-template-columns: 20px 16px minmax(0,1fr) auto auto; align-items: center; gap: 10px; font-size: 13px; background: {{rk.bg}}"><span style="color: var(--p-5b616b)">{{rk.rank}}</span><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 5px; background: {{rk.k}}"></span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 540; color: var(--p-0e1013)">{{rk.name}} <span class="mono" style="font-size: 11px; color: var(--p-5b616b)">{{rk.tk}}</span></span><b style="font-weight: 600">{{rk.val}}</b><span class="hide-xs" style="font-size: 12px; color: var(--p-5b616b); min-width: 128px; text-align: right">{{rk.vs}}</span></button></sc-if>
+                <sc-if value="{{rk.isYou}}" hint-placeholder-val="{{ false }}"><div style="min-height: 40px; padding: 0 10px; border-radius: 10px; display: grid; grid-template-columns: 20px 16px minmax(0,1fr) auto auto; align-items: center; gap: 10px; font-size: 13px; background: {{rk.bg}}"><span style="color: var(--p-5b616b)">{{rk.rank}}</span><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 5px; background: {{rk.k}}"></span><span style="font-weight: 650">You</span><b style="font-weight: 650">{{rk.val}}</b><span class="hide-xs" style="font-size: 12px; color: var(--p-5b616b); min-width: 128px; text-align: right">{{rk.vs}}</span></div></sc-if>
               </li>
             </sc-for>
           </ol>
@@ -388,7 +404,7 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px 28px; font-size: 13px; line-height: 1.5; color: var(--p-3d424a)">
         <p style="margin: 0"><b style="font-weight: 600; color: var(--p-0e1013)">Time-weighted</b> chains each day's market result over that day's starting value, with half of the day's money moved in the base, the same rule Today uses. Money you move can't raise or lower it.</p>
         <p style="margin: 0"><b style="font-weight: 600; color: var(--p-0e1013)">Money-weighted</b> divides the period's market result by the start value plus each deposit or withdrawal, weighted by how much of the period it was invested (Modified Dietz). Not annualised.</p>
-        <p style="margin: 0"><b style="font-weight: 600; color: var(--p-0e1013)">Sample history</b> before Mon 30 Nov is generated from a fixed seed, walked back from the real 30 Nov closes, quantities and cash. Benchmarks other than the S&amp;P 500 (VOO) are sample prices too. USD/EUR stays at 0.80 throughout. Today, Holdings, Activity and Accounts don't use it.</p>
+        <p style="margin: 0"><b style="font-weight: 600; color: var(--p-0e1013)">Example history</b> before Mon 30 Nov is generated from a fixed seed, walked back from the real 30 Nov closes, quantities and cash. Benchmarks other than the S&amp;P 500 (VOO) are sample prices too. USD/EUR stays at 0.80 throughout. Today, Holdings, Activity and Accounts don't use it.</p>
       </div>
     </section>
 
@@ -398,11 +414,11 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
   </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light"},"session":{"editor":"enum","options":["signed-in","sample"],"default":"signed-in"},"$preview":{"width":1440,"height":2960}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light"},"session":{"editor":"enum","options":["signed-in","sample"],"default":"signed-in"},"$preview":{"width":1440,"height":2800}}'>
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { hidden: false, period: '1y', themePref: null, sysDark: false, vh: null, table: false, sort: 'pts', dir: -1, size: {}, bmSel: ['VOO', 'URTH'] };
+    this.state = { hidden: false, period: 'track', themePref: null, sysDark: false, vh: null, table: false, sort: 'pts', dir: -1, size: {}, bmSel: ['VOO', 'URTH'] };
   }
   componentDidMount() {
     if (typeof matchMedia === 'function') {
@@ -411,10 +427,60 @@ class Component extends DCLogic {
       if (this.mq.addEventListener) this.mq.addEventListener('change', this.onScheme);
       this.setState({ sysDark: this.mq.matches });
     }
+    this.onSync = () => this.setState(this.readStore());
+    if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('storage', this.onSync);
+      window.addEventListener('nestfolio-sync', this.onSync);
+    }
+    this.setState(this.readStore());
+    this.showTab();
+    if (this.navEl && typeof ResizeObserver === 'function') { this.navRo = new ResizeObserver(() => this.showTab()); this.navRo.observe(this.navEl); }
   }
   componentWillUnmount() {
     if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onScheme);
     if (this.ro) this.ro.disconnect();
+    if (typeof window !== 'undefined' && window.removeEventListener) {
+      window.removeEventListener('storage', this.onSync);
+      window.removeEventListener('nestfolio-sync', this.onSync);
+    }
+    if (this.navRo) this.navRo.disconnect();
+  }
+  // ---- shared across pages (S1): session keys for theme and Hide, written only on a user action
+  store(kind) { try { return kind === 'local' ? window.localStorage : window.sessionStorage; } catch (e) { return null; } }
+  readStore() {
+    const out = {};
+    try {
+      const ss = this.store('session'), ls = this.store('local');
+      const t = ss ? ss.getItem('nestfolio.theme') : null;
+      if (this.props.theme !== 'dark' && ['light', 'dark', 'auto'].includes(t)) out.themePref = t;
+      const h = ss ? ss.getItem('nestfolio.hidden') : null;
+      out.hidden = h === '1' || h === '0' ? h === '1' : !!(ls && ls.getItem('nestfolio.hideOnOpen') === '1');
+    } catch (e) { /* storage blocked: keep defaults */ }
+    return out;
+  }
+  nfPut(store, key, value) {
+    try { if (store) store.setItem(key, value); } catch (e) { /* storage blocked */ }
+    try { window.dispatchEvent(new CustomEvent('nestfolio-sync', { detail: { key } })); } catch (e) { /* no window */ }
+  }
+  setTheme(id) { this.setState({ themePref: id }); this.nfPut(this.store('session'), 'nestfolio.theme', id); }
+  setHidden(v) { this.setState({ hidden: v }); this.nfPut(this.store('session'), 'nestfolio.hidden', v ? '1' : '0'); }
+  // keep the current tab in view when the nav scrolls sideways on a phone
+  navRef_(el) { this.navEl = el; }
+  showTab() {
+    const nav = this.navEl;
+    if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+    const cur = nav.querySelector('[aria-current="page"]');
+    if (!cur) return;
+    const n = nav.getBoundingClientRect(), c = cur.getBoundingClientRect();
+    nav.scrollLeft += c.left - n.left - (n.width - c.width) / 2;
+  }
+  hrefs() {
+    const smp = this.props.session === 'sample';
+    return {
+      hrefToday: smp ? 'MainSample.dc.html' : 'Main.dc.html', hrefHoldings: smp ? 'HoldingsSample.dc.html' : 'Holdings.dc.html',
+      hrefActivity: smp ? 'ActivitySample.dc.html' : 'Activity.dc.html', hrefAccounts: smp ? 'AccountsSample.dc.html' : 'Accounts.dc.html',
+      hrefPerformance: smp ? 'PerformanceSample.dc.html' : 'Performance.dc.html',
+    };
   }
   focus(id) { const el = document.getElementById(id); if (el) el.focus(); }
   radioKey(list, cur, pick, prefix) {
@@ -694,7 +760,7 @@ class Component extends DCLogic {
     lines.forEach(l => { out[l.key] = path(l.v); });
     out.grid = []; out.yl = [];
     for (let v = lo; v <= hi + step / 2; v += step) {
-      out.grid.push({ y: f(Y(v)), c: opts.zero && Math.abs(v) < step / 2 ? 'var(--p-9aa0a8)' : 'var(--grid)' });
+      out.grid.push({ y: f(Y(v)), ry: f(Y(v) - 0.5), c: opts.zero && Math.abs(v) < step / 2 ? 'var(--p-9aa0a8)' : 'var(--grid)' });
       out.yl.push({ top: (Y(v) / h * 100).toFixed(2) + '%', t: opts.tick(v) });
     }
     // x labels: one per month, or per week / day for short periods
@@ -755,7 +821,7 @@ class Component extends DCLogic {
       id: 'thm-' + id, label: id === 'auto' ? label + (pref === 'auto' ? ' (now ' + themeName + ')' : '') : label,
       on: String(pref === id), tab: pref === id ? 0 : -1, isLight: id === 'light', isDark: id === 'dark', isAuto: id === 'auto',
       bg: pref === id ? 'var(--p-0e1013)' : 'transparent', fg: pref === id ? 'var(--p-f2f3ef)' : 'var(--p-5b616b)',
-      pick: () => this.setState({ themePref: id }),
+      pick: () => this.setTheme(id),
     }));
 
     // ---- formatting: hide masks euros, keeps percentages
@@ -768,21 +834,24 @@ class Component extends DCLogic {
     const arrow = v => v > 0 ? '▲ ' : v < 0 ? '▼ ' : '';
     const tone = v => v > 0 ? 'var(--p-0a7a52)' : v < 0 ? 'var(--p-b8300a)' : 'var(--p-5b616b)';
     const inkTone = v => v > 0 ? '#3ECF8E' : v < 0 ? '#FF5E45' : '#A9AEB6';
+    const moneyMv = c => money(c, true) + (c > 0 ? ' in' : c < 0 ? ' out' : '');
     const compact = c => hide ? '•••' : '€' + (Math.abs(c) >= 1e7 ? (c / 1e5).toFixed(0) + 'K' : (c / 100).toLocaleString('en-IE', { maximumFractionDigits: 0 }));
 
     // ---- period control: a period shows only when the data covers it
-    const PER = [['1m', '1M', 'One month'], ['3m', '3M', 'Three months'], ['ytd', 'YTD', 'Year to date'], ['1y', '1Y', 'One year'], ['track', 'Since 30 Nov', 'Since tracking started']];
+    // Since 30 Nov is the user's own record and opens first; the longer periods reach into generated example history
+    const PER = [['track', 'Since 30 Nov', 'Since Mon 30 Nov'], ['1m', '1M', 'One month'], ['3m', '3M', 'Three months'], ['ytd', 'YTD', 'Year to date'], ['1y', '1Y', 'One year']];
     const avail = PER.filter(p => this.period(p[0]));
     const per = avail.some(p => p[0] === st.period) ? st.period : 'track';
     const pickPer = id => this.setState({ period: id, vh: null });
     const periods = avail.map(([id, label, aria]) => ({
-      id: 'per-' + id, label, short: id === 'track' ? '30 Nov' : label, aria: aria + (id === 'track' ? ', Mon 30 Nov' : ''), on: String(per === id), tab: per === id ? 0 : -1, pick: () => pickPer(id),
+      id: 'per-' + id, label, short: id === 'track' ? '30 Nov' : label, aria: aria + (id === 'track' ? ', your own record' : ', includes example history before Mon 30 Nov'), on: String(per === id), tab: per === id ? 0 : -1, pick: () => pickPer(id),
       bg: per === id ? '#F4F5F1' : 'transparent', fg: per === id ? '#0E1013' : '#D5D8DD',
     }));
     const P = this.period(per), A = P.all;
     const startDay = D[P.s], endDay = D[P.e];
     const title = PER.find(p => p[0] === per)[2];
     const sub1y = P.T < 365;
+    const isExample = P.s < M.K;
 
     // ---- hero
     const diff = (A.mwr - A.twr) * 100, R0 = M.S.all;
@@ -796,7 +865,7 @@ class Component extends DCLogic {
     const pp = v => Math.abs(v).toFixed(2) + ' points';
     let why;
     if (Math.abs(diff) < 0.1) why = 'The two agree within 0.1 points: the money you moved was small next to the portfolio, so its timing barely changed the result.';
-    else if (mid > 0 && (diff < 0) === (after < before)) why = 'Money-weighted is ' + pp(diff) + (diff < 0 ? ' lower' : ' higher') + ': by ' + this.dShort(D[P.s + mid], false) + ' half of your deposits and withdrawals had happened, and the portfolio returned ' + pct(before, true) + ' before that date but ' + pct(after, true) + ' after it, so the later money ' + (diff < 0 ? 'earned less.' : 'earned more.') + (inDip.length && diff > 0 ? ' The ' + money(dipSum) + ' added during the ' + this.mon(D[P.dd.peak]) + '–' + this.mon(D[P.dd.trough]) + ' fall bought in low.' : '');
+    else if (mid > 0 && (diff < 0) === (after < before)) why = 'Money-weighted is ' + pp(diff) + (diff < 0 ? ' lower' : ' higher') + ': by ' + this.dShort(D[P.s + mid], true) + ' half of your deposits and withdrawals had happened, and the portfolio returned ' + pct(before, true) + ' before that date but ' + pct(after, true) + ' after it, so the later money ' + (diff < 0 ? 'earned less.' : 'earned more.') + (inDip.length && diff > 0 ? ' The ' + money(dipSum) + ' added during the ' + this.mon(D[P.dd.peak]) + '–' + this.mon(D[P.dd.trough]) + ' fall bought in low.' : '');
     else why = 'Money-weighted is ' + pp(diff) + (diff < 0 ? ' lower: more of your money was invested in the weaker stretches.' : ' higher: more of your money was invested in the stronger stretches.');
     const yearly = Math.pow(1 + A.twr, 252 / Math.max(P.e - P.s, 1)) - 1;
     const annualNote = sub1y
@@ -819,9 +888,9 @@ class Component extends DCLogic {
     vc.lane = [];
     extIn.forEach((x, j) => { if (!x) return; const hh = Math.max(4, Math.abs(x) / maxF * 15); vc.lane.push({ left: (vc.X(j + 1) / vc.w * 100).toFixed(2) + '%', h: hh + 'px', top: x > 0 ? 'calc(50% - ' + hh + 'px)' : '50%' }); });
     const nIn = extIn.filter(x => x > 0).length, nOut = extIn.filter(x => x < 0).length;
-    const laneNote = (nIn ? nIn + ' in' : 'none in') + (nOut ? ', ' + nOut + ' out' : '') + ', ' + money(A.moved, true) + ' net. The €300 transfer between your accounts cancels, so it isn\'t marked.';
+    const laneNote = (nIn ? nIn + ' in' : 'none in') + (nOut ? ', ' + nOut + ' out' : '') + ', ' + money(A.moved, true) + ' net. The ' + money(30000) + ' transfer between your accounts cancels, so it isn\'t marked.';
     const vh = st.vh === null || st.vh === undefined || st.vh > n ? null : st.vh;
-    vc.hx = vh === null ? -10 : f1(vc.X(vh)); vc.hOp = vh === null ? 0 : 1;
+    vc.hx = vh === null ? -10 : f1(vc.X(vh)); vc.hrx = f1(vc.hx - 0.5); vc.hOp = vh === null ? 0 : 1;
     const dotsAt = j => [{ x: f1(vc.X(j)), y: f1(vc.Y(mk[j])), c: 'var(--p-5b616b)' }, { x: f1(vc.X(j)), y: f1(vc.Y(val[j])), c: 'var(--p-0e1013)' }];
     vc.dots = dotsAt(vh === null ? n : vh);
     vc.tip = vh !== null;
@@ -833,7 +902,7 @@ class Component extends DCLogic {
       vc.tipRows = [
         { l: 'Value', v: money(val[vh]), c: 'var(--p-0e1013)', k: 'var(--p-0e1013)', kh: '2px', cls: '' },
         { l: 'Market only', v: money(mk[vh]), c: 'var(--p-0e1013)', k: 'var(--p-5b616b)', kh: '2px', cls: '' },
-      ].concat(vh ? [{ l: 'Day result', v: arrow(R.gain[i]) + money(R.gain[i], true), c: tone(R.gain[i]), k: 'transparent', kh: '2px', cls: '' }] : [])
+      ].concat(vh ? [{ l: 'Market result', v: arrow(R.gain[i]) + money(R.gain[i], true), c: tone(R.gain[i]), k: 'transparent', kh: '2px', cls: '' }] : [])
         .concat(flowsDay.map(fl => ({ l: fl.kind + ' · ' + fl.ref, v: money(fl.cents, true), c: 'var(--mv-t)', k: 'var(--p-5436e8)', kh: '8px', cls: 'mv' })));
     } else { vc.tipL = '0'; vc.tipTx = 'none'; vc.tipDay = ''; vc.tipRows = []; }
     const vH = this.hover('vh', n);
@@ -887,7 +956,7 @@ class Component extends DCLogic {
       const c = this.chart(P, [{ v: you, key: 'you' }, { v: bo, key: 'bm' }, { v: [lo, hi], key: 'rng' }], sizeB, { zero: true, top: 24, bot: 10, tick: tickP });
       const hk = 'bh' + b.tk, hv = st[hk], hx = hv === null || hv === undefined || hv > n ? null : hv;
       const jj = hx === null ? n : hx;
-      c.hx = hx === null ? -10 : f1(c.X(hx)); c.hOp = hx === null ? 0 : 1;
+      c.hx = hx === null ? -10 : f1(c.X(hx)); c.hrx = f1(c.hx - 0.5); c.hOp = hx === null ? 0 : 1;
       c.dots = [{ x: f1(c.X(jj)), y: f1(c.Y(bo[jj])), c: colOf(b.tk) }, { x: f1(c.X(jj)), y: f1(c.Y(you[jj])), c: 'var(--c-you)' }];
       c.tip = hx !== null;
       if (c.tip) {
@@ -943,7 +1012,7 @@ class Component extends DCLogic {
       isYou: !!l.you, isBm: !l.you, on: String(l.tk === st.bmPin), pick: l.you ? null : pinT(l.tk), enter: l.you ? null : hovT(l.tk), leave: outT,
     }));
     const th = st.bth === null || st.bth === undefined || st.bth > n ? null : st.bth;
-    tg.hx = th === null ? -10 : f1(tg.X(th)); tg.hOp = th === null ? 0 : 1;
+    tg.hx = th === null ? -10 : f1(tg.X(th)); tg.hrx = f1(tg.hx - 0.5); tg.hOp = th === null ? 0 : 1;
     const tj = th === null ? n : th;
     tg.dots = chosen.map((b, k) => ({ x: f1(tg.X(tj)), y: f1(tg.Y(series[k][tj])), c: colOf(b.tk), hi: b.tk === hiTk }))
       .sort((a, b) => a.hi - b.hi).concat([{ x: f1(tg.X(tj)), y: f1(tg.Y(you[tj])), c: 'var(--c-you)' }]);
@@ -1008,27 +1077,29 @@ class Component extends DCLogic {
     const ariaSort = k => sort === k ? (dir > 0 ? 'ascending' : 'descending') : 'none';
     const icon = k => sort === k ? (ariaSort(k) === 'descending' ? '↓' : '↑') : '';
     const best = rows.slice().sort((a, b) => b.p - a.p)[0], worst = rows.slice().sort((a, b) => a.p - b.p)[0];
-    const ctSub = 'Market result of each holding, ' + this.dShort(startDay, false) + ' to ' + this.dShort(endDay, false) + '. Biggest lift: ' + best.sym + ' ' + pts(best.p) + (worst.p < 0 ? '; biggest drag: ' + worst.sym + ' ' + pts(worst.p) + '.' : '.');
+    const ctSub = 'Market result of each holding, ' + this.dShort(startDay, true) + ' to ' + this.dShort(endDay, true) + '. Biggest lift: ' + best.sym + ' ' + pts(best.p) + (worst.p < 0 ? '; biggest drag: ' + worst.sym + ' ' + pts(worst.p) + '.' : '.');
 
     // ---- by account (BR/RT monogram tiles, as on Accounts)
     const acc = (x, name, mono, strong) => ({
       name, mono, span: money(x.start) + ' → ' + money(x.end),
       twr: arrow(x.twr) + pct(x.twr, true), twrC: tone(x.twr), mwr: arrow(x.mwr) + pct(x.mwr, true), mwrC: tone(x.mwr),
-      moved: money(x.moved, true), mkt: arrow(x.market) + money(x.market, true), mktC: tone(x.market),
+      moved: moneyMv(x.moved), mkt: arrow(x.market) + money(x.market, true), mktC: tone(x.market),
       bg: strong ? 'var(--p-ffffff)' : 'var(--p-f7f8f5)', ring: strong ? 'inset 0 0 0 1px var(--p-e3e5df)' : 'none',
     });
     const accts = [acc(P.br, 'Brokerage', 'BR'), acc(P.rt, 'Retirement', 'RT'), acc(A, 'All accounts', 'ALL', true)];
-    const accNote = 'Within one account the €300 transfer on Tue 1 Dec counts as money in or out; across both it cancels. Brokerage gets the monthly deposits and the August withdrawal, Retirement the monthly contributions.';
+    const accNote = 'Within one account the ' + money(30000) + ' transfer on Tue 1 Dec counts as money you moved, in or out; across both it cancels.' + (isExample ? ' In the example history, Brokerage gets the monthly deposits and the August withdrawal, Retirement the monthly contributions.' : '');
 
     return {
       session: this.props.session === 'sample' ? 'sample' : 'signed-in', isSample: this.props.session === 'sample',
-      themeName, themes, onThemeKey: this.radioKey(TH.map(t => t[0]), pref, id => this.setState({ themePref: id }), 'thm-'),
-      hiddenStr: String(hide), privacyLabel: hide ? 'Show' : 'Hide', togglePrivacy: () => this.setState({ hidden: !hide }),
+      themeName, themes, onThemeKey: this.radioKey(TH.map(t => t[0]), pref, id => this.setTheme(id), 'thm-'),
+      hiddenStr: String(hide), privacyLabel: hide ? 'Show' : 'Hide', privacyAria: hide ? 'Show balances' : 'Hide balances', togglePrivacy: () => this.setHidden(!hide),
+      navRef: this.navRefB || (this.navRefB = el => this.navRef_(el)), ...this.hrefs(),
+      eyebrow: isExample ? 'Performance · example history before Mon 30 Nov' : 'Performance · all accounts', isExample, perDesc: isExample ? 'ex-note' : null,
       periods, onPerKey: this.radioKey(avail.map(p => p[0]), per, pickPer, 'per-'),
       perTitle: title, perRange: this.dShort(startDay, true) + ' → ' + this.dShort(endDay, true),
       twrBig: arrow(A.twr) + pct(A.twr, true), twrInk: inkTone(A.twr), mwrBig: arrow(A.mwr) + pct(A.mwr, true), mwrInk: inkTone(A.mwr), why,
       startShort: this.dShort(startDay, true), endShort: this.dShort(endDay, true), startVal: money(A.start), endVal: money(A.end),
-      movedVal: money(A.moved, true), mktVal: arrow(A.market) + money(A.market, true), mktInk: inkTone(A.market), annualNote,
+      movedVal: moneyMv(A.moved), mktVal: arrow(A.market) + money(A.market, true), mktInk: inkTone(A.market), annualNote,
       showChart: !st.table, tableOpen: !!st.table, tableStr: String(!!st.table), tableLabel: st.table ? 'Show chart' : 'Show as table', toggleTable: () => this.setState({ table: !st.table }),
       vc, vRef: this.measure('v'), vAria, vMove: vH.move, vLeave: vH.leave, vKey: vH.key, vFocus: vH.focus, laneNote, tbl,
       bmOpts, bms, bmRead, bmCount, views, onViewKey: this.radioKey(['sep', 'tog'], view, id => this.setState({ bmView: id }), 'bv-'),

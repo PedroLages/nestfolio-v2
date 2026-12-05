@@ -11,76 +11,214 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#0E1013}a:hover{color:#3D424A}
-.ds .num{font-variant-numeric:tabular-nums}
-.ds button{font:inherit;border:0;cursor:pointer}
+body:has(.nf[data-theme="dark"]){background:#0E1013;color-scheme:dark}
+.nf{--p-ffffff:#FFFFFF;--p-f2f3ef:#F2F3EF;--p-f7f8f5:#F7F8F5;--p-0e1013:#0E1013;--p-3d424a:#3D424A;--p-5b616b:#5B616B;--p-e3e5df:#E3E5DF;--p-eef0ea:#EEF0EA;--p-0a7a52:#0A7A52;--p-b8300a:#B8300A;--p-5436e8:#5436E8;--p-edge:#858B94;--p-track:#858B94;--p-errbg:#FBEDE8;--p-knob:#FFFFFF;--mv-t:#5436E8;--mv-soft:#EEEBFF;--mv-edge:#D9D2FF;--stripe:rgba(255,255,255,.28);--h-0e1013:#0E1013;--h-panel:none;--h-f4f5f1:#F4F5F1;--h-a9aeb6:#A9AEB6;--h-3ecf8e:#3ECF8E;--h-ff5e45:#FF5E45;--h-f5c26b:#F5C26B;--cf-g:#9ADBBB;--cf-gi:#064D34;--cf-ga:#4FBF8A;--cf-gai:#05301F;--cf-l:#EC9A7B;--cf-li:#4A1503;--cf-la:#E0683D;--cf-lai:#2A0A01;--cf-strip:#5B616B;--cf-tip:#0E1013;--c-you:#1F6FD6;--c-bm:#E0621A;--c-ctx:#878D95;--c-s0:#9B4805;--c-s1:#B18E15;--c-s2:#139C96;--c-s3:#9A3289;--grid:#EEF0EA}
+.nf[data-theme="dark"]{--p-ffffff:#16191E;--p-f2f3ef:#0E1013;--p-f7f8f5:#1C1F25;--p-0e1013:#F4F5F1;--p-3d424a:#D5D8DD;--p-5b616b:#A9AEB6;--p-e3e5df:#2A2E35;--p-eef0ea:#23272E;--p-0a7a52:#3ECF8E;--p-b8300a:#FF5E45;--p-5436e8:#8B78FF;--p-edge:#6B717B;--p-track:#6B717B;--p-errbg:#2A1714;--p-knob:#FFFFFF;--mv-t:#B3A6FF;--mv-soft:#221D3A;--mv-edge:#3A3266;--stripe:rgba(14,16,19,.30);--h-0e1013:#20242A;--h-panel:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px #343A43;--cf-g:#33A673;--cf-gi:#021009;--cf-ga:#3ECF8E;--cf-gai:#062A1B;--cf-l:#9E4A2C;--cf-li:#FFE3D8;--cf-la:#E8704A;--cf-lai:#1F0801;--cf-strip:#A9AEB6;--cf-tip:#1C1F25;--c-you:#338CED;--c-bm:#E76624;--c-ctx:#6E747D;--c-s0:#B95115;--c-s1:#B79420;--c-s2:#25AEA7;--c-s3:#A84D97;--grid:#23272E}
+.nf[data-theme="dark"] .lt{display:none !important}
+.nf:not([data-theme="dark"]) .dk{display:none !important}
+.nf a{color:var(--p-0e1013)}
+.nf .num{font-variant-numeric:tabular-nums}
+.nf .mono{font-family:'Geist Mono',monospace}
+.nf button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:default}
+.nf h2{margin:0;font-size:15px;font-weight:620;letter-spacing:-0.01em}
+.nf .card{padding:16px;border-radius:16px;background:var(--p-ffffff);box-shadow:0 0 0 1px var(--p-e3e5df);display:grid;gap:10px;align-content:start}
+.nf .cap{margin:0;font-size:12px;line-height:1.4;color:var(--p-5b616b)}
+.nf .sw-l{display:grid;gap:2px;font-size:12px;line-height:1.35;color:var(--p-5b616b)}
+.nf .sw-l b{font-size:13.5px;font-weight:600;color:var(--p-0e1013)}
+.nf .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:560}
+.nf .tile{height:30px;border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:600}
+.nf .vk{font-weight:600;color:var(--p-0e1013)}
 </style>
 </helmet>
-<div class="ds" style="width: 860px; height: 1280px; box-sizing: border-box; padding: 48px; background: #FFFFFF; color: #0E1013; font-family: Geist, Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45; display: flex; flex-direction: column; gap: 34px">
+<div class="nf" data-theme="{{themeName}}" style="width: 860px; height: 2320px; box-sizing: border-box; padding: 40px; background: var(--p-ffffff); color: var(--p-0e1013); font-family: Geist, Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45; display: flex; flex-direction: column; gap: 26px; overflow: hidden">
+
   <div>
-    <p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #5B616B">Nestfolio · design language</p>
-    <h1 style="margin: 8px 0 0; font-size: 40px; font-weight: 560; letter-spacing: -0.035em; line-height: 1.05">Porcelain ledger</h1>
-    <p style="margin: 10px 0 0; font-size: 15px; color: #3D424A; max-width: 64ch">Calm light surfaces, one dark statement per screen, and colour that only ever means something: green earned, vermilion lost, violet moved. Every colour passes WCAG AA on the surface it sits on.</p>
+    <p class="mono" style="margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--p-5b616b)">Nestfolio · design language · <span class="lt">light</span><span class="dk">dark</span></p>
+    <h1 style="margin: 6px 0 0; font-size: 36px; font-weight: 560; letter-spacing: -0.035em; line-height: 1.05">Porcelain ledger</h1>
+    <p style="margin: 8px 0 0; font-size: 14.5px; color: var(--p-3d424a)">Calm surfaces, one dark statement per screen, and colour that only ever means money: green earned, vermilion lost, violet moved. Everything else is ink and graphite. Values are light / dark; every pair here passes WCAG AA in both.</p>
   </div>
 
-  <section aria-labelledby="ds-c" style="display: grid; gap: 14px">
-    <h2 id="ds-c" style="margin: 0; font-size: 15px; font-weight: 620">Colour roles</h2>
-    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
-      <div style="display: grid; gap: 8px"><span style="height: 72px; border-radius: 14px; background: #0E1013"></span><span><b style="display: block; font-weight: 600">Ink</b><span class="num" style="font-size: 12px; color: #5B616B">#0E1013 · text, statement panel · 19:1</span></span></div>
-      <div style="display: grid; gap: 8px"><span style="height: 72px; border-radius: 14px; background: #F2F3EF; box-shadow: inset 0 0 0 1px #E3E5DF"></span><span><b style="display: block; font-weight: 600">Porcelain</b><span class="num" style="font-size: 12px; color: #5B616B">#F2F3EF · page ground</span></span></div>
-      <div style="display: grid; gap: 8px"><span style="height: 72px; border-radius: 14px; background: #5B616B"></span><span><b style="display: block; font-weight: 600">Graphite</b><span class="num" style="font-size: 12px; color: #5B616B">#5B616B · secondary text · 6.2:1</span></span></div>
-      <div style="display: grid; gap: 8px"><span style="height: 72px; border-radius: 14px; background: #E3E5DF"></span><span><b style="display: block; font-weight: 600">Hairline</b><span class="num" style="font-size: 12px; color: #5B616B">#E3E5DF · card edges, dividers</span></span></div>
-      <div style="display: grid; gap: 8px"><span style="height: 72px; border-radius: 14px; background: #0A7A52"></span><span><b style="display: block; font-weight: 600">Earned</b><span class="num" style="font-size: 12px; color: #5B616B">#0A7A52 · gain · 5.4:1 · on ink #3ECF8E</span></span></div>
-      <div style="display: grid; gap: 8px"><span style="height: 72px; border-radius: 14px; background: #B8300A"></span><span><b style="display: block; font-weight: 600">Lost</b><span class="num" style="font-size: 12px; color: #5B616B">#B8300A · loss · 6.1:1 · on ink #FF5E45</span></span></div>
-      <div style="display: grid; gap: 8px"><span style="height: 72px; border-radius: 14px; background: #5436E8"></span><span><b style="display: block; font-weight: 600">Moved</b><span class="num" style="font-size: 12px; color: #5B616B">#5436E8 · money in / out · 6.8:1</span></span></div>
-      <div style="display: grid; gap: 8px"><span style="height: 72px; border-radius: 14px; background: #F5C26B"></span><span><b style="display: block; font-weight: 600">Waiting</b><span class="num" style="font-size: 12px; color: #5B616B">#F5C26B · needs you, on ink only. Pending days: graphite, dashed edge</span></span></div>
+  <section aria-labelledby="ds-c" style="display: grid; gap: 12px">
+    <h2 id="ds-c">Colour roles <span style="font-weight: 450; color: var(--p-5b616b)">· light / dark · contrast on the card</span></h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 16px">
+      <div style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--p-0e1013)"></span><span class="sw-l"><b>Ink</b><span class="num">#0E1013 / #F4F5F1 · 19:1 / 16:1</span><span>Text, primary button, focus ring, statement panel.</span></span></div>
+      <div style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--p-f2f3ef); box-shadow: inset 0 0 0 1px var(--p-e3e5df)"></span><span class="sw-l"><b>Porcelain</b><span class="num">#F2F3EF / #0E1013 · card #FFFFFF / #16191E</span><span>Page ground; raised #F7F8F5 / #1C1F25.</span></span></div>
+      <div style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--p-5b616b)"></span><span class="sw-l"><b>Graphite</b><span class="num">#5B616B / #A9AEB6 · 6.2:1 / 7.9:1</span><span>Secondary text; body #3D424A / #D5D8DD.</span></span></div>
+      <div style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--p-e3e5df)"></span><span class="sw-l"><b>Hairline</b><span class="num">#E3E5DF / #2A2E35 · rows #EEF0EA / #23272E</span><span>Card edges, dividers. Decorative only.</span></span></div>
+      <div style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--p-0a7a52)"></span><span class="sw-l"><b>Earned</b><span class="num">#0A7A52 / #3ECF8E · 5.4:1 / 8.8:1</span><span>Money that went up. Nothing else.</span></span></div>
+      <div style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--p-b8300a)"></span><span class="sw-l"><b>Lost</b><span class="num">#B8300A / #FF5E45 · 6.1:1 / 5.8:1</span><span>Losses; also errors and destructive actions, always with words + icon.</span></span></div>
+      <div style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--p-5436e8) repeating-linear-gradient(135deg, var(--stripe) 0 3px, transparent 3px 7px)"></span><span class="sw-l"><b>Moved</b><span class="num">fill #5436E8 / #8B78FF · text #5436E8 / #B3A6FF</span><span>Money you moved in or out, only. Fills carry stripes.</span></span></div>
+      <div style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; box-sizing: border-box; border-radius: 10px; border: 1.5px dashed var(--p-5b616b)"></span><span class="sw-l"><b>Waiting</b><span class="num">#5B616B / #A9AEB6, dashed edge</span><span>Closing days, pending deposits, device prompts. Never amber.</span></span></div>
+      <div style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--h-0e1013); box-shadow: var(--h-panel); display: grid; place-items: center"><span style="width: 14px; height: 14px; border-radius: 50%; background: var(--h-f5c26b)"></span></span><span class="sw-l"><b>Needs you</b><span class="num">#F5C26B on ink only · 11.6:1 / 9.5:1</span><span>Something only you can confirm.</span></span></div>
     </div>
-    <p style="margin: 0; font-size: 12.5px; color: #5B616B">Gain and loss differ in lightness as well as hue (L* 45 / 42), and every amount carries + or −, so colour is never the only signal. Focus is an ink ring, so violet only ever means money moved.</p>
+    <p class="cap" style="font-size: 12.5px">Status is ink or graphite with a ✓ (Confirmed close, Confirmed through Wed 2 Dec, This device): green only ever means money went up. Gain and loss differ in lightness as well as hue, and every amount carries ▲/▼ or a sign, so colour is never the only signal.</p>
   </section>
 
-  <section aria-labelledby="ds-t" style="display: grid; gap: 12px">
-    <h2 id="ds-t" style="margin: 0; font-size: 15px; font-weight: 620">Type · Geist and Geist Mono, tabular figures everywhere</h2>
-    <div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px 20px; align-items: baseline">
-      <span style="font-size: 12px; color: #5B616B">Figure 76 / 500</span><span class="num" style="font-size: 76px; font-weight: 500; letter-spacing: -0.045em; line-height: 1; color: #0A7A52">+€422.80</span>
-      <span style="font-size: 12px; color: #5B616B">Title 18 / 620</span><span style="font-size: 18px; font-weight: 620; letter-spacing: -0.015em">What moved the +€422.80</span>
-      <span style="font-size: 12px; color: #5B616B">Story 18 / 400</span><span style="font-size: 18px; color: #3D424A">Nvidia led the day at +€240.00.</span>
-      <span style="font-size: 12px; color: #5B616B">Body 14 / 400</span><span>Nothing is estimated. If a price were missing, the gain would wait.</span>
-      <span style="font-size: 12px; color: #5B616B">Label 12 mono</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #5B616B">Wednesday 2 December · All accounts</span>
+  <section aria-labelledby="ds-d" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+    <div class="card">
+      <h2 id="ds-d">Contribution tile ramp</h2>
+      <div aria-hidden="true" style="display: grid; grid-template-columns: 1fr 1.3fr 22px 1.6fr 1fr; gap: 3px; align-items: center">
+        <span class="tile" style="background: var(--cf-la); color: var(--cf-lai)">active</span>
+        <span class="tile" style="background: var(--cf-l); color: var(--cf-li)">loss</span>
+        <span style="height: 30px; box-sizing: border-box; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--cf-strip); background: repeating-linear-gradient(135deg, var(--cf-strip) 0 1.5px, transparent 1.5px 4.5px)"></span>
+        <span class="tile" style="background: var(--cf-g); color: var(--cf-gi)">gain</span>
+        <span class="tile" style="background: var(--cf-ga); color: var(--cf-gai)">active</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span class="num" style="padding: 7px 10px; border-radius: 10px; background: var(--cf-tip); color: #F4F5F1; font-size: 12.5px; font-weight: 560">NVDA <span style="color: var(--h-3ecf8e)">▲ +€240.00</span></span>
+        <span class="cap">Tooltip card: ink / raised #1C1F25.</span>
+      </div>
+      <p class="cap num"><span class="lt">Fill #9ADBBB / #EC9A7B, active #4FBF8A / #E0683D; labels #064D34 / #4A1503 (6.2 / 6.8:1).</span><span class="dk">Fill #33A673 / #9E4A2C, active #3ECF8E / #E8704A; labels #021009 / #FFE3D8 (6.3 / 5.0:1).</span> The hatched graphite strip at zero is where gains and losses offset; it is neutral, not a third result.</p>
+    </div>
+
+    <div class="card">
+      <h2>Performance chart</h2>
+      <svg aria-hidden="true" viewBox="0 0 340 78" width="100%" height="78" style="display: block">
+        <path d="M0 64H340" fill="none" stroke-width="1" style="stroke: var(--grid)"></path>
+        <path d="M0 60 L40 56 L80 58 L120 48 L160 50 L200 40 L240 42 L280 30 L340 24" fill="none" stroke-width="1.5" style="stroke: var(--c-ctx)" stroke-dasharray="3 3"></path>
+        <path d="M0 62 L40 52 L80 54 L120 40 L160 44 L200 30 L240 26 L280 18 L340 10" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--c-you)"></path>
+        <path d="M0 63 L40 60 L80 56 L120 54 L160 46 L200 46 L240 38 L280 36 L340 30" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--c-bm)"></path>
+        <circle cx="340" cy="10" r="3.5" style="fill: var(--c-you)"></circle><circle cx="340" cy="30" r="3.5" style="fill: var(--c-bm)"></circle>
+      </svg>
+      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px">
+        <li style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 3px; border-radius: 2px; background: var(--c-you)"></span>Your portfolio</li>
+        <li style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 3px; border-radius: 2px; background: var(--c-bm)"></span>One benchmark</li>
+        <li style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="display: inline-flex; gap: 2px"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--c-s0)"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--c-s1)"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--c-s2)"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--c-s3)"></span></span>Slots 1–4</li>
+        <li style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 0; border-top: 2px dashed var(--c-ctx)"></span>Context</li>
+      </ul>
+      <p class="cap num"><span class="lt">You #1F6FD6 · one benchmark #E0621A · slots --c-s0…s3 rust #9B4805, gold #B18E15, teal #139C96, plum #9A3289 · context #878D95.</span><span class="dk">You #338CED · one benchmark #E76624 · slots --c-s0…s3 rust #B95115, gold #B79420, teal #25AEA7, plum #A84D97 · context #6E747D.</span> Lines and dots only, never text (gold is 3.1:1): names and end labels stay ink beside a colour dot. Green, red and violet never share a chart with these.</p>
     </div>
   </section>
 
-  <section aria-labelledby="ds-k" style="display: grid; gap: 14px">
-    <h2 id="ds-k" style="margin: 0; font-size: 15px; font-weight: 620">Signature components</h2>
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
-      <div style="padding: 18px; border-radius: 18px; background: #0E1013; color: #F4F5F1; display: grid; gap: 10px">
-        <b style="font-weight: 600">Reconciliation bar</b>
-        <span aria-hidden="true" style="display: flex; height: 8px; gap: 3px; border-radius: 4px; overflow: hidden; background: #1C1F25"><span style="width: 70.3%; background: #8B78FF"></span><span style="width: 29.7%; background: #3ECF8E"></span></span>
-        <span style="font-size: 12.5px; color: #A9AEB6">The day's change in value, split into money moved and market result. Opening + moved + market = closing, always.</span>
+  <section aria-labelledby="ds-x" class="card" style="grid-template-columns: auto auto minmax(0, 1fr); gap: 12px 24px; align-items: center">
+    <h2 id="ds-x" style="grid-column: 1 / -1">Controls</h2>
+    <div style="display: flex; align-items: center; gap: 14px">
+      <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px"><span aria-hidden="true" style="width: 40px; height: 24px; border-radius: 12px; background: var(--p-track); position: relative"><span style="position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 9px; background: var(--p-knob)"></span></span>Off</span>
+      <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px"><span aria-hidden="true" style="width: 40px; height: 24px; border-radius: 12px; background: var(--p-0e1013); position: relative"><span style="position: absolute; top: 3px; left: 19px; width: 18px; height: 18px; border-radius: 9px; background: var(--p-f2f3ef)"></span></span>On</span>
+    </div>
+    <span aria-hidden="true" style="width: 200px; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 12px; border: 1px solid var(--p-edge); background: var(--p-ffffff); display: flex; align-items: center; font-size: 13.5px; color: var(--p-5b616b)">Display name</span>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end">
+      <button style="height: 40px; padding: 0 14px; border-radius: 12px; background: var(--p-0e1013); color: var(--p-f2f3ef); font-weight: 600">Confirm and measure</button>
+      <button style="height: 40px; padding: 0 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-weight: 560">Review source</button>
+    </div>
+    <p class="cap num" style="grid-column: 1 / -1">Off track and input edge #858B94 / #6B717B (3.4 / 3.6:1), white knob; on = ink track. Focus is a 2 px ink ring, never violet. Targets are 44 px where they stand alone.</p>
+  </section>
+
+  <section aria-labelledby="ds-t" style="display: grid; gap: 10px">
+    <h2 id="ds-t">Type · Geist and Geist Mono, tabular figures everywhere</h2>
+    <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 20px; align-items: baseline">
+      <span class="cap">Figure 64 / 500 · market result</span><span class="num" style="font-size: 64px; font-weight: 500; letter-spacing: -0.045em; line-height: 1; color: var(--p-0a7a52)"><span aria-hidden="true" style="font-size: .42em; vertical-align: .55em; margin-right: .16em; letter-spacing: 0">▲</span>+€422.80</span>
+      <span class="cap">Hero eyebrow 12 mono</span><span class="mono" style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--p-5b616b)">Market result today · Wednesday 2 December</span>
+      <span class="cap">Title 18 / 620</span><span class="num" style="font-size: 18px; font-weight: 620; letter-spacing: -0.015em">What moved the ▲ +€422.80</span>
+      <span class="cap">Story 17 / 400</span><span style="font-size: 17px; color: var(--p-3d424a)">Nvidia led the day at ▲ +€240.00; Tesla gave back €184.80.</span>
+      <span class="cap">Body 14 / 400</span><span>Nothing is estimated. If a price were missing, the market result would wait.</span>
+      <span class="cap">Label 12 mono</span><span class="mono" style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--p-5b616b)">Wed 2 Dec · All accounts</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="ds-v" style="display: grid; gap: 10px">
+    <h2 id="ds-v">Vocabulary</h2>
+    <dl style="margin: 0; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 20px; font-size: 13px; color: var(--p-3d424a)">
+      <dt class="vk">Market result</dt><dd style="margin: 0">The euro change from prices: <span class="num" style="color: var(--p-0a7a52); font-weight: 600">▲ +€422.80 (+0.55%)</span>. Hero eyebrow: “Market result today”.</dd>
+      <dt class="vk">Return <span style="font-weight: 450">(time-weighted)</span></dt><dd style="margin: 0">Its percentage; say “time-weighted” where it is.</dd>
+      <dt class="vk">Money you moved</dt><dd style="margin: 0">Flows, with in / out: <span class="num" style="color: var(--mv-t); font-weight: 600">+€1,000.00 in</span>. No arrow, never counted as a result. Not “investment gain”, “day gain”, “day return”.</dd>
+      <dt class="vk" style="white-space: nowrap">Confirmed through Wed 2 Dec</dt><dd style="margin: 0">Trust line, with ✓ in ink. The Today badge says “Confirmed close”.</dd>
+      <dt class="vk">▲ / ▼</dt><dd style="margin: 0">Before every market result, euro or %. Never before money moved.</dd>
+      <dt class="vk">Dates</dt><dd style="margin: 0">“Wed 2 Dec” everywhere but the hero eyebrow; “Since Mon 30 Nov” in sentences (segmented controls may say “Since 30 Nov”).</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="ds-p" style="display: grid; gap: 12px">
+    <h2 id="ds-p">Patterns</h2>
+
+    <div class="card">
+      <b style="font-weight: 600">Header</b>
+      <div role="img" aria-label="Header: logo, five tabs with Today current, Hide, colour theme, bell with 6 unread, avatar" style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--p-f2f3ef); box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-size: 13px">
+        <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" style="fill: var(--p-0e1013)"></rect><path d="M8 19V10.5c1.6-2.3 3.4-1.6 5.6.8l4.8 6.6c1.8 2.2 3 1.5 3-1.1V9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--p-f2f3ef)"></path></svg>
+        <span style="display: flex; gap: 2px">
+          <span style="padding: 5px 9px; border-radius: 9px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); font-weight: 560">Today</span>
+          <span style="padding: 5px 9px; color: var(--p-5b616b)">Holdings</span><span style="padding: 5px 9px; color: var(--p-5b616b)">Activity</span><span style="padding: 5px 9px; color: var(--p-5b616b)">Accounts</span><span style="padding: 5px 9px; color: var(--p-5b616b)">Performance</span>
+        </span>
+        <span style="flex: 1"></span>
+        <span style="height: 32px; padding: 0 10px; border-radius: 10px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: flex; align-items: center; gap: 6px; font-weight: 540"><svg width="15" height="15" viewBox="0 0 20 20"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z" fill="none" stroke="currentColor" stroke-width="1.6"></path><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle></svg>Hide</span>
+        <span style="display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df)">
+          <span class="lt" style="width: 24px; height: 24px; border-radius: 7px; background: var(--p-0e1013); color: var(--p-f2f3ef); display: grid; place-items: center"><svg width="13" height="13" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></span>
+          <span class="dk" style="width: 24px; height: 24px; border-radius: 7px; color: var(--p-5b616b); display: grid; place-items: center"><svg width="13" height="13" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></span>
+          <span class="lt" style="width: 24px; height: 24px; border-radius: 7px; color: var(--p-5b616b); display: grid; place-items: center"><svg width="13" height="13" viewBox="0 0 16 16"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></span>
+          <span class="dk" style="width: 24px; height: 24px; border-radius: 7px; background: var(--p-0e1013); color: var(--p-f2f3ef); display: grid; place-items: center"><svg width="13" height="13" viewBox="0 0 16 16"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></span>
+          <span style="width: 24px; height: 24px; border-radius: 7px; color: var(--p-5b616b); display: grid; place-items: center"><svg width="13" height="13" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 2.2a5.8 5.8 0 0 1 0 11.6Z" fill="currentColor"></path></svg></span>
+        </span>
+        <span style="position: relative; width: 32px; height: 32px; border-radius: 10px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: grid; place-items: center"><svg width="15" height="15" viewBox="0 0 20 20"><path d="M5 8.5a5 5 0 0 1 10 0c0 4 1.5 5.5 1.5 5.5h-13S5 12.5 5 8.5ZM8.2 16.5a2 2 0 0 0 3.6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></path></svg><span class="num" style="position: absolute; top: -5px; right: -5px; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: var(--p-0e1013); color: var(--p-f2f3ef); box-shadow: 0 0 0 2px var(--p-f2f3ef); font-size: 10.5px; font-weight: 650; line-height: 17px; text-align: center">6</span></span>
+        <span style="width: 32px; height: 32px; border-radius: 16px; background: var(--p-0e1013); color: var(--p-f2f3ef); display: grid; place-items: center; font-weight: 620; font-size: 13px">Y</span>
       </div>
-      <div style="padding: 18px; border-radius: 18px; box-shadow: 0 0 0 1px #E3E5DF; display: grid; gap: 10px">
-        <b style="font-weight: 600">Contribution field</b>
-        <span aria-hidden="true" style="display: grid; grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr); gap: 3px"><span style="display: flex; justify-content: flex-end; gap: 2px"><span style="width: 22%; height: 26px; border-radius: 5px; background: #F9CDB9"></span><span style="width: 46%; height: 26px; border-radius: 5px; background: #F4A383"></span></span><span style="background: #0E1013"></span><span style="display: flex; gap: 2px"><span style="width: 60%; height: 26px; border-radius: 5px; background: #6FCFA2"></span><span style="width: 30%; height: 26px; border-radius: 5px; background: #B7E4CC"></span></span></span>
-        <span style="font-size: 12.5px; color: #5B616B">Every holding, sized by contribution. Losses left, gains right; together they make the headline.</span>
+      <p class="cap">Tabs · Hide / Show (aria “Hide balances”) · Light / Dark / Match system · bell with a numeric unread count in ink · avatar (initials or photo). Phones: tabs scroll in one row; the theme moves into the avatar menu.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+      <div class="card">
+        <b style="font-weight: 600">Waiting</b>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; border: 1.5px dashed var(--p-5b616b)">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; color: var(--p-5b616b)"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+          <span style="display: grid; gap: 1px; font-size: 12.5px"><b style="font-weight: 580; font-size: 13px">Thu 3 Dec is still closing</b><span style="color: var(--p-5b616b)">Prices arrive after the US close.</span></span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <span class="chip" style="background: var(--p-f7f8f5); color: var(--p-0e1013)"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 6.3 2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Confirmed close</span>
+          <span class="chip" style="background: var(--h-0e1013); box-shadow: var(--h-panel); color: var(--h-f5c26b)"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: var(--h-f5c26b)"></span>Needs you</span>
+        </div>
+        <p class="cap">Graphite + dashed edge + clock while waiting; ✓ in ink once confirmed; amber only when you must act, on ink.</p>
       </div>
-      <div style="padding: 18px; border-radius: 18px; box-shadow: 0 0 0 1px #E3E5DF; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-        <b style="font-weight: 600; width: 100%">States and actions</b>
-        <span style="display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: #E3F3EA; color: #064D34; font-size: 12.5px; font-weight: 560"><span style="width: 7px; height: 7px; border-radius: 50%; background: #0A7A52"></span>Verified close</span>
-        <span style="display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: #0E1013; color: #F5C26B; font-size: 12.5px; font-weight: 560"><span style="width: 7px; height: 7px; border-radius: 50%; background: #F5C26B"></span>Waiting on you</span>
-        <button style="height: 44px; padding: 0 18px; border-radius: 14px; background: #0E1013; color: #FFFFFF; font-weight: 600">Confirm and measure</button>
-        <button style="height: 44px; padding: 0 18px; border-radius: 14px; background: #FFFFFF; color: #0E1013; box-shadow: 0 0 0 1px #E3E5DF; font-weight: 560">Review source</button>
+
+      <div class="card">
+        <b style="font-weight: 600">Destructive confirm</b>
+        <div role="img" aria-label="Inline confirm: Remove passkey? with Cancel and a loss-coloured Remove passkey button" style="display: grid; gap: 8px; padding: 10px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--p-e3e5df)">
+          <b style="font-weight: 600; font-size: 13px">Remove ‘Passkey on this device’?</b>
+          <span style="display: flex; gap: 6px; flex-wrap: wrap">
+            <span style="height: 32px; padding: 0 10px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); display: inline-flex; align-items: center; font-weight: 600; font-size: 12.5px">Cancel</span>
+            <span style="height: 32px; padding: 0 10px; border-radius: 10px; background: var(--p-b8300a); color: var(--p-f2f3ef); display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12.5px"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Remove passkey</span>
+          </span>
+        </div>
+        <p class="cap">Confirm inline, next to the thing; the action names itself. Loss fill, on-ink text #F2F3EF / #0E1013 (5.4 / 6.3:1). Delete workspace also asks you to type its name.</p>
       </div>
-      <div style="padding: 18px; border-radius: 18px; box-shadow: 0 0 0 1px #E3E5DF; display: grid; gap: 8px">
+
+      <div class="card">
+        <b style="font-weight: 600">Hide balances</b>
+        <div class="num" style="display: grid; gap: 2px; padding: 10px; border-radius: 12px; background: var(--p-f7f8f5); font-size: 12.5px; white-space: nowrap">
+          <span style="font-size: 11.5px; color: var(--p-5b616b)">Shown</span>
+          <span>€77,928.40</span><span style="color: var(--p-0a7a52); font-weight: 600">▲ +€422.80 (+0.55%)</span>
+          <span style="margin-top: 4px; font-size: 11.5px; color: var(--p-5b616b)">Hidden</span>
+          <span>€ ••••••</span><span style="font-weight: 600"><span style="color: var(--p-0a7a52)">▲</span> € •••••• <span style="color: var(--p-0a7a52)">(+0.55%)</span></span>
+          <span style="color: var(--p-5b616b)">Quantity •••</span>
+        </div>
+        <p class="cap">Masks every euro amount and quantity (they give the value away); keeps % and arrows. Shared across pages for the session.</p>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 12px">
+      <div class="card">
+        <b style="font-weight: 600">Statement panel</b>
+        <div style="padding: 12px; border-radius: 14px; background: var(--h-0e1013); box-shadow: var(--h-panel); display: grid; gap: 8px; color: var(--h-f4f5f1)">
+          <span aria-hidden="true" style="display: flex; height: 8px; gap: 3px; border-radius: 4px; overflow: hidden"><span style="width: 70.3%; background: #8B78FF repeating-linear-gradient(135deg, rgba(14,16,19,.30) 0 3px, transparent 3px 7px)"></span><span style="width: 29.7%; background: var(--h-3ecf8e)"></span></span>
+          <span class="num" style="font-size: 12px; color: var(--h-a9aeb6)">Opening + money you moved + market result = closing, always.</span>
+        </div>
+      </div>
+      <div class="card">
         <b style="font-weight: 600">Money, four ways</b>
-        <span class="num" style="display: flex; justify-content: space-between; font-size: 17px; font-weight: 600"><span style="color: #0A7A52">+€240.00</span><span style="color: #B8300A">−€184.80</span><span style="color: #5436E8">+€1,000.00</span><span style="color: #5B616B">€ ••••••</span></span>
-        <span style="font-size: 12.5px; color: #5B616B">Gain · loss · money moved · hidden balance. True minus sign, cents always shown, euro first.</span>
+        <span class="num" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; font-size: 15px; font-weight: 600; white-space: nowrap"><span style="color: var(--p-0a7a52)">▲ +€240.00</span><span style="color: var(--p-b8300a)">▼ −€184.80</span><span style="color: var(--mv-t)">+€1,000.00 in</span><span style="color: var(--p-5b616b)">€ ••••••</span></span>
+        <p class="cap">Gain · loss · money moved · hidden. True minus, cents always, euro first.</p>
       </div>
     </div>
   </section>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":860,"height":1280}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light"},"$preview":{"width":860,"height":2320}}'>
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  renderVals() {
+    const t = this.props.theme;
+    let themeName = 'light';
+    if (t === 'dark') themeName = 'dark';
+    else if (t === 'auto') { try { themeName = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) {} }
+    return { themeName };
+  }
 }
 </script>
 </body>

@@ -10,94 +10,242 @@
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0}
-a{color:#0E1013}a:hover{color:#3D424A}
+body{margin:0;background:#F2F3EF}
+body:has(.pc[data-theme="dark"]){background:#0E1013;color-scheme:dark}
+.pc{--p-0a7a52:#0A7A52;--p-0e1013:#0E1013;--p-3d424a:#3D424A;--p-5b616b:#5B616B;--p-b8300a:#B8300A;--p-e3e5df:#E3E5DF;--p-eef0ea:#EEF0EA;--p-f2f3ef:#F2F3EF;--p-f7f8f5:#F7F8F5;--p-ffffff:#FFFFFF;--h-0e1013:#0E1013;--h-2a2e35:#2A2E35;--h-panel:none;--mv-soft:#EEEBFF;--mv-t:#5436E8;--p-scrim:rgba(14,16,19,.32);--p-sheet-sh:0 -20px 40px rgba(14,16,19,.18)}
+.pc[data-theme="dark"]{--p-0a7a52:#3ECF8E;--p-0e1013:#F4F5F1;--p-3d424a:#D5D8DD;--p-5b616b:#A9AEB6;--p-b8300a:#FF5E45;--p-e3e5df:#2A2E35;--p-eef0ea:#23272E;--p-f2f3ef:#0E1013;--p-f7f8f5:#1C1F25;--p-ffffff:#16191E;--h-0e1013:#20242A;--h-2a2e35:#343A43;--h-panel:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px #343A43;--mv-soft:#221D3A;--mv-t:#B3A6FF;--p-scrim:rgba(0,0,0,.6);--p-sheet-sh:inset 0 1px 0 rgba(255,255,255,.06), 0 -20px 40px rgba(0,0,0,.5)}
+a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
 .pc button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
-.pc button:focus-visible{outline:2px solid #0E1013;outline-offset:2px}
+.pc button:focus-visible,.pc a:focus-visible{outline:2px solid var(--p-0e1013);outline-offset:2px;border-radius:12px}
+.pc .hero-btn:focus-visible{outline:2px solid #F4F5F1} /*hero*/
+.pc h2:focus{outline:none}
+.pc button:disabled{cursor:default}
 .pc .num{font-variant-numeric:tabular-nums}
 </style>
 </helmet>
-<div class="pc" style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; position: relative; background: #F2F3EF; color: #0E1013; font-family: Geist, Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4">
-  <header style="padding: 18px 18px 10px; display: flex; gap: 8px">
-    <span style="height: 44px; padding: 0 14px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 0 0 1px #E3E5DF; display: flex; align-items: center; font-weight: 600">Wed 2 Dec</span>
-    <span style="height: 44px; padding: 0 14px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 0 0 1px #E3E5DF; display: flex; align-items: center; color: #3D424A">All accounts</span>
-  </header>
+<div class="pc" data-theme="{{themeName}}" style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; position: relative; background: var(--p-f2f3ef); color: var(--p-0e1013); font-family: Geist, Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4">
+  <div aria-hidden="{{bgHidden}}">
+    <header style="padding: 14px 14px 10px; display: grid; gap: 10px">
+      <p style="margin: 0 4px; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--p-5b616b)">Scenario · Unverified cash flows</p>
+      <div style="display: flex; align-items: center; gap: 8px">
+        <a href="Phone.dc.html" aria-label="Back to Today" style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        <span style="height: 44px; padding: 0 14px; border-radius: 14px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: flex; align-items: center; font-weight: 600; white-space: nowrap">Wed 2 Dec</span>
+        <span style="height: 44px; min-width: 0; padding: 0 14px; border-radius: 14px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: flex; align-items: center; color: var(--p-3d424a); white-space: nowrap; overflow: hidden">All accounts</span>
+        <span style="flex: 1"></span>
+        <button onClick="{{togglePrivacy}}" aria-label="{{privacyAria}}" style="height: 44px; flex: none; padding: 0 12px; border-radius: 14px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: flex; align-items: center; gap: 7px; font-weight: 540"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z" fill="none" stroke="currentColor" stroke-width="1.6"></path><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle></svg>{{privacyLabel}}</button>
+      </div>
+    </header>
 
-  <section aria-labelledby="c-hero" style="margin: 4px 14px 0; background: #0E1013; color: #F4F5F1; border-radius: 22px; padding: 20px; display: grid; gap: 10px">
-    <div style="display: flex; justify-content: space-between; align-items: center">
-      <h1 id="c-hero" style="margin: 0; font-size: 13px; font-weight: 500; color: #A9AEB6">Net investment gain</h1>
-      <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: {{badgeColor}}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{badgeColor}}"></span>{{badge}}</span>
-    </div>
-    <div style="display: flex; align-items: baseline; gap: 12px">
-      <p class="num" style="margin: 0; font-size: 46px; line-height: 1; font-weight: 500; letter-spacing: -0.045em; color: {{heroColor}}">{{heroGain}}</p>
-      <p class="num" style="margin: 0; font-size: 16px; font-weight: 560; color: {{heroColor}}">{{heroRet}}</p>
-    </div>
-    <p style="margin: 0; font-size: 14.5px; color: #D5D8DD">{{heroLine}}</p>
-    <p class="num" style="margin: 0; padding-top: 10px; border-top: 1px solid #2A2E35; font-size: 12.5px; color: #A9AEB6">Closing value <b style="color: #FFFFFF; font-weight: 560">€48,250.00</b> · verified</p>
-  </section>
+    <section aria-labelledby="c-hero" style="margin: 4px 14px 0; background: var(--h-0e1013); color: #F4F5F1; box-shadow: var(--h-panel); border-radius: 22px; padding: 20px; display: grid; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+        <h1 id="c-hero" style="margin: 0; font-size: 13px; font-weight: 500; color: #A9AEB6">Market result · Wed 2 Dec</h1>
+        <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #D5D8DD"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.9 2.9 6.1-6.6" fill="none" stroke="#D5D8DD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Confirmed close</span>
+        </sc-if>
+        <sc-if value="{{pending}}" hint-placeholder-val="{{ true }}">
+          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #F5C26B"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #F5C26B"></span>Waiting on you</span>
+        </sc-if>
+      </div>
+      <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
+        <p class="num" style="margin: 0; font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.045em; color: {{heroColor}}">{{heroGain}}</p>
+        <sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><p class="num" title="{{retLabel}}" style="margin: 0; font-size: 16px; font-weight: 560; color: {{heroColor}}"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">{{retLabel}}: </span>{{heroRet}}</p></sc-if>
+      </div>
+      <p class="num" style="margin: 0; font-size: 14.5px; color: #D5D8DD">{{heroLine}}</p>
+      <p class="num" style="margin: 0; padding-top: 10px; border-top: 1px solid var(--h-2a2e35); font-size: 12.5px; color: #A9AEB6; display: flex; align-items: center; gap: 6px; flex-wrap: wrap">Closing value <b style="color: #F4F5F1; font-weight: 560">{{closeVal}}</b><span style="display: inline-flex; align-items: center; gap: 4px; color: #D5D8DD"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.9 2.9 6.1-6.6" fill="none" stroke="#D5D8DD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>confirmed</span></p>
+    </section>
 
-  <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
-    <div role="status" style="margin: 12px 14px 0; padding: 12px 14px; border-radius: 16px; background: #E3F3EA; display: flex; align-items: center; gap: 10px">
-      <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="#0A7A52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      <span style="flex: 1; font-size: 13.5px; color: #064D34"><b style="font-weight: 600">Day confirmed.</b> {{doneLine}}</span>
-      <button onClick="{{undo}}" style="height: 44px; padding: 0 6px; font-weight: 600; color: #064D34">Undo</button>
-    </div>
-  </sc-if>
+    <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="margin: 12px 14px 0; padding: 8px 8px 8px 14px; border-radius: 16px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: flex; align-items: center; gap: 10px">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span class="num" style="flex: 1; font-size: 13.5px; color: var(--p-3d424a)"><b style="font-weight: 600; color: var(--p-0e1013)">Day confirmed.</b> {{doneLine}}</span>
+        <button onClick="{{undo}}" style="height: 44px; padding: 0 10px; border-radius: 12px; font-weight: 600">Undo</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{reopenShow}}" hint-placeholder-val="{{ false }}">
+      <div style="margin: 12px 14px 0; padding: 14px; border-radius: 16px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: grid; gap: 10px">
+        <p style="margin: 0; font-size: 13.5px; color: var(--p-3d424a)"><b style="font-weight: 600; color: var(--p-0e1013)">The day stays unsplit</b> until you say where the {{itemAmountPlain}} into Brokerage came from.</p>
+        <button id="pc-reopen" onClick="{{reopen}}" style="height: 48px; border-radius: 14px; background: var(--p-0e1013); color: var(--p-f2f3ef); font-weight: 600; text-align: center">Confirm the deposit</button>
+      </div>
+    </sc-if>
+  </div>
 
   <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
-    <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(14,16,19,.32)"></div>
-    <section role="dialog" aria-labelledby="sheet-h" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 10px 18px 24px; display: grid; gap: 14px; box-shadow: 0 -20px 40px rgba(14,16,19,.18)">
-      <span aria-hidden="true" style="justify-self: center; width: 40px; height: 5px; border-radius: 3px; background: #D3D6CE"></span>
-      <div>
-        <p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #5B616B">Step {{stepNo}} of 2 · before the day can be measured</p>
-        <h2 id="sheet-h" style="margin: 6px 0 0; font-size: 22px; font-weight: 620; letter-spacing: -0.02em">{{sheetTitle}}</h2>
+    <button tabIndex="-1" aria-label="Close" onClick="{{close}}" style="position: absolute; inset: 0; z-index: 20; background: var(--p-scrim)"></button>
+    <section id="pc-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h" onKeyDown="{{onSheetKey}}" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--p-ffffff); border-radius: 28px 28px 0 0; padding: 10px 18px 24px; display: grid; gap: 14px; box-shadow: var(--p-sheet-sh)">
+      <span aria-hidden="true" style="justify-self: center; width: 40px; height: 5px; border-radius: 3px; background: var(--p-e3e5df)"></span>
+      <div style="display: flex; align-items: flex-start; gap: 8px">
+        <div style="flex: 1; min-width: 0">
+          <p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--p-5b616b)">Step {{stepNo}} of 2 · before the day can be measured</p>
+          <h2 id="sheet-h" tabIndex="-1" style="margin: 6px 0 0; font-size: 22px; font-weight: 620; letter-spacing: -0.02em">{{sheetTitle}}</h2>
+        </div>
+        <button onClick="{{close}}" aria-label="Close" style="width: 44px; height: 44px; flex: none; margin: -6px -8px 0 0; border-radius: 12px; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button>
       </div>
-      <div style="padding: 14px; border-radius: 16px; background: #F7F8F5; display: flex; align-items: center; gap: 12px">
-        <span style="width: 40px; height: 40px; border-radius: 12px; background: #ECE8FE; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5" fill="none" stroke="#5436E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-        <span style="flex: 1"><b style="display: block; font-weight: 600">{{itemTitle}}</b><span style="font-size: 12.5px; color: #5B616B">{{itemMeta}}</span></span>
-        <b class="num" style="color: #5436E8; font-weight: 600">{{itemAmount}}</b>
+      <div style="padding: 14px; border-radius: 16px; background: var(--p-f7f8f5); display: flex; align-items: center; gap: 12px">
+        <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: {{itemIconBg}}; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 20 20"><sc-if value="{{isStep1}}" hint-placeholder-val="{{ true }}"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5" fill="none" style="stroke: {{itemIconFg}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></sc-if><sc-if value="{{isStep2}}" hint-placeholder-val="{{ false }}"><path d="M5.5 10h9" fill="none" style="stroke: {{itemIconFg}}" stroke-width="1.8" stroke-linecap="round"></path></sc-if></svg></span>
+        <span style="flex: 1; min-width: 0"><b style="display: block; font-weight: 600">{{itemTitle}}</b><span style="font-size: 12.5px; color: var(--p-5b616b)">{{itemMeta}}</span></span>
+        <b class="num" style="color: {{itemColor}}; font-weight: 600; white-space: nowrap">{{itemAmount}}</b>
       </div>
-      <sc-for list="{{choices}}" as="c" hint-placeholder-count="2">
-        <button role="radio" aria-checked="{{c.on}}" onClick="{{c.pick}}" style="padding: 14px 16px; border-radius: 16px; box-shadow: 0 0 0 {{c.ringW}} {{c.ring}}; background: {{c.bg}}; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: start">
-          <span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 {{c.dotW}} #0E1013; margin-top: 1px"></span>
-          <span><b style="display: block; font-weight: 600">{{c.title}}</b><span style="font-size: 12.5px; color: #5B616B">{{c.detail}}</span></span>
-          <span class="num" style="text-align: right; font-size: 12px; color: #5B616B">Day gain<b style="display: block; font-size: 14px; font-weight: 600; color: #0A7A52">{{c.result}}</b></span>
+      <sc-if value="{{isStep1}}" hint-placeholder-val="{{ true }}">
+        <div role="radiogroup" aria-labelledby="sheet-h" onKeyDown="{{onRadioKey}}" style="display: grid; gap: 10px">
+          <sc-for list="{{choices}}" as="c" hint-placeholder-count="2">
+            <button id="{{c.domId}}" role="radio" aria-checked="{{c.on}}" tabIndex="{{c.tab}}" onClick="{{c.pick}}" style="padding: 14px 16px; border-radius: 16px; box-shadow: 0 0 0 {{c.ringW}} {{c.ring}}; background: {{c.bg}}; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: start">
+              <span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 {{c.dotW}} var(--p-0e1013); margin-top: 1px"></span>
+              <span><b style="display: block; font-weight: 600">{{c.title}}</b><span style="font-size: 12.5px; color: var(--p-5b616b)">{{c.detail}}</span></span>
+              <span class="num" style="text-align: right; font-size: 12px; color: var(--p-5b616b); white-space: nowrap">Market result<b style="display: block; font-size: 14px; font-weight: 600; color: var(--p-0a7a52)">{{c.result}}</b></span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{isStep2}}" hint-placeholder-val="{{ false }}">
+        <button id="pc-none" role="checkbox" aria-checked="{{noneStr}}" onClick="{{toggleNone}}" style="padding: 14px 16px; border-radius: 16px; box-shadow: 0 0 0 {{noneRingW}} {{noneRing}}; background: {{noneBg}}; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: start">
+          <span aria-hidden="true" style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 6px; border: 1.5px solid var(--p-0e1013); background: {{noneBox}}; display: grid; place-items: center; margin-top: 1px"><sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 16 16"><path d="m3.5 8.4 2.9 2.9 6.1-6.6" fill="none" stroke="var(--p-f2f3ef)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if></span>
+          <span><b style="display: block; font-weight: 600">Nothing else happened</b><span style="font-size: 12.5px; color: var(--p-5b616b)">Retirement had no deposits, withdrawals or transfers on Wed 2 Dec.</span></span>
+          <span class="num" style="text-align: right; font-size: 12px; color: var(--p-5b616b); white-space: nowrap">Market result<b style="display: block; font-size: 14px; font-weight: 600; color: var(--p-0a7a52)">{{step2Result}}</b></span>
         </button>
-      </sc-for>
-      <button onClick="{{next}}" disabled="{{nextDisabled}}" style="height: 52px; border-radius: 16px; background: {{nextBg}}; color: {{nextFg}}; font-weight: 620; font-size: 15px; text-align: center">{{nextLabel}}</button>
+      </sc-if>
+      <div style="display: flex; gap: 10px">
+        <sc-if value="{{isStep2}}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{back}}" style="height: 52px; flex: none; padding: 0 18px; border-radius: 16px; box-shadow: 0 0 0 1px var(--p-e3e5df); font-weight: 600; font-size: 15px; text-align: center">Back</button>
+        </sc-if>
+        <button onClick="{{next}}" disabled="{{nextDisabled}}" style="height: 52px; flex: 1; border-radius: 16px; background: {{nextBg}}; color: {{nextFg}}; font-weight: 620; font-size: 15px; text-align: center">{{nextLabel}}</button>
+      </div>
     </section>
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { step: 1, choice: null, none: false, done: false }; }
+  constructor(p) {
+    super(p);
+    this.state = { step: 1, choice: null, none: false, done: false, sheet: true, hidden: false, themePref: null, sysDark: false, focusTo: null };
+  }
+  // ---- S1: state shared across pages (this board has no account switcher, so it ignores scope)
+  readStore() {
+    const S = {};
+    try { const ss = window.sessionStorage; S.theme = ss.getItem('nestfolio.theme'); S.hidden = ss.getItem('nestfolio.hidden'); } catch (e) {}
+    try { S.hideOnOpen = window.localStorage.getItem('nestfolio.hideOnOpen'); } catch (e) {}
+    return S;
+  }
+  applyStore(initial) {
+    const S = this.readStore(), patch = {};
+    if (S.theme === 'light' || S.theme === 'dark' || S.theme === 'auto') patch.themePref = S.theme;
+    if (S.hidden === '1' || S.hidden === '0') patch.hidden = S.hidden === '1';
+    else if (initial) patch.hidden = S.hideOnOpen === '1';
+    if (Object.keys(patch).length) this.setState(patch);
+  }
+  nfPut(store, key, value) {
+    try { (store === 'local' ? window.localStorage : window.sessionStorage).setItem(key, value); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('nestfolio-sync', { detail: { key } })); } catch (e) {}
+  }
+  componentDidMount() {
+    if (typeof matchMedia === 'function') {
+      this.mq = matchMedia('(prefers-color-scheme: dark)');
+      this.onScheme = e => this.setState({ sysDark: e.matches });
+      if (this.mq.addEventListener) this.mq.addEventListener('change', this.onScheme);
+      this.setState({ sysDark: this.mq.matches });
+    }
+    this.onSync = () => this.applyStore(false);
+    window.addEventListener('storage', this.onSync);
+    window.addEventListener('nestfolio-sync', this.onSync);
+    this.applyStore(true);
+    this.focusPending();
+  }
+  componentWillUnmount() {
+    if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onScheme);
+    window.removeEventListener('storage', this.onSync);
+    window.removeEventListener('nestfolio-sync', this.onSync);
+  }
+  componentDidUpdate() { this.focusPending(); }
+  focusPending() {
+    const id = this.state.focusTo;
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } this.setState({ focusTo: null }); }
+  }
   renderVals() {
-    const { step, choice, none, done } = this.state;
-    const R = { external: ['+€240.00', '+0.51%'], income: ['+€1,240.00', '+2.64%'] };
-    const pending = !done;
-    const opts = step === 1
-      ? [{ id: 'external', title: 'Money in from outside', detail: 'A transfer from your bank. Kept out of performance.', result: R.external[0] },
-         { id: 'income', title: 'Income', detail: 'A dividend or interest. Counts toward the gain.', result: R.income[0] }]
-      : [{ id: 'none', title: 'Nothing else happened', detail: 'Retirement had no deposits, withdrawals or transfers on 2 Dec.', result: choice === 'income' ? R.income[0] : R.external[0] }];
-    const sel = step === 1 ? choice : (none ? 'none' : null);
+    const st = this.state, { step, choice, none, done } = st, hide = st.hidden;
+    const pref = this.props.theme === 'dark' ? 'dark' : (st.themePref || (['light', 'dark', 'auto'].includes(this.props.theme) ? this.props.theme : 'light'));
+    const themeName = pref === 'auto' ? (st.sysDark ? 'dark' : 'light') : pref;
+    const eur = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
+    const money = (v, signed) => hide ? '€ ••••••' : (v < 0 ? '−' : signed && v > 0 ? '+' : '') + eur.format(Math.abs(v));
+    const pct = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 100).toFixed(2) + '%';
+    const arrow = v => v < 0 ? '▼ ' : '▲ ';
+    // ---- portfolio scenario, all accounts, Wed 2 Dec (same fixtures as Phone, Main and Activity)
+    const OPEN = 76505.6, CLOSE = 77928.4, DEP = 1000;
+    const changed = Math.round((CLOSE - OPEN) * 100) / 100;            // +1,422.80, unsplit
+    const R = {
+      external: { v: Math.round((changed - DEP) * 100) / 100, r: (changed - DEP) / (OPEN + DEP / 2) },   // +422.80, +0.55% (money moved in)
+      income: { v: changed, r: changed / OPEN },                                                       // +1,422.80 (deposit counted as income)
+    };
+    const IDS = ['external', 'income'];
+    const opts = [
+      { id: 'external', title: 'Money in from outside', detail: 'A transfer from your bank. Counted as money you moved in, not a market result.' },
+      { id: 'income', title: 'Income', detail: 'A dividend or interest paid in. Counts toward the market result.' },
+    ];
+    const pickChoice = id => this.setState({ choice: id });
+    const onRadioKey = e => {
+      const i = Math.max(0, IDS.indexOf(this.state.choice || 'external')), n = IDS.length;
+      const j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+      if (j === undefined) return;
+      e.preventDefault(); e.stopPropagation();
+      const id = IDS[(j + n) % n];
+      this.setState({ choice: id, focusTo: 'pc-opt-' + id });
+    };
+    const close = () => this.setState({ sheet: false, focusTo: 'pc-reopen' });
+    const onSheetKey = e => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+      if (e.key === 'Tab') {
+        const box = document.getElementById('pc-sheet');
+        const f = box ? Array.from(box.querySelectorAll('button')).filter(b => b.tabIndex >= 0 && !b.disabled) : [];
+        if (!f.length) return;
+        const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && (i === f.length - 1 || i < 0)) { e.preventDefault(); f[0].focus(); }
+      }
+    };
+    const next = () => {
+      if (!choice) return;
+      if (step === 1) this.setState({ step: 2, focusTo: 'sheet-h' });
+      else if (none) this.setState({ done: true, sheet: false, focusTo: null });
+    };
+    const res = c => c ? arrow(R[c].v) + money(R[c].v, true) : '';
+    const ready = step === 1 ? !!choice : none;
+    const pending = !done, open = pending && st.sheet;
     return {
-      done: done, open: pending,
-      badge: done ? 'Verified close' : 'Waiting on you', badgeColor: done ? '#3ECF8E' : '#F5C26B',
-      heroGain: done ? R[choice][0] : 'On hold', heroRet: done ? R[choice][1] : '', heroColor: done ? '#3ECF8E' : '#A9AEB6',
-      heroLine: done ? (choice === 'income' ? 'The €1,000.00 you marked as income counts toward the gain.' : 'The €1,000.00 you added is money in, not performance.') : 'The closing value is verified. The gain waits until you confirm today’s cash movements.',
-      doneLine: choice === 'income' ? '€1,000.00 counted as income.' : '€1,000.00 kept out of performance.',
-      undo: () => this.setState({ step: 1, choice: null, none: false, done: false }),
-      stepNo: step, sheetTitle: step === 1 ? 'Where did this €1,000 come from?' : 'Anything else in Retirement?',
-      itemTitle: step === 1 ? 'Deposit into Brokerage' : 'No movements recorded',
-      itemMeta: step === 1 ? '2 Dec · read-only connection · LINK-042' : '2 Dec · CSV import covers the day',
-      itemAmount: step === 1 ? '+€1,000.00' : '€0.00',
-      choices: opts.map(o => ({ ...o, on: String(sel === o.id), ring: sel === o.id ? '#0E1013' : '#E3E5DF', ringW: sel === o.id ? '2px' : '1px',
-        bg: sel === o.id ? '#F7F8F5' : '#FFFFFF', dotW: sel === o.id ? '6px' : '1.5px',
-        pick: () => this.setState(step === 1 ? { choice: o.id } : { none: !none }) })),
-      next: () => step === 1 ? this.setState({ step: 2 }) : this.setState({ done: true }),
-      nextDisabled: step === 1 ? !choice : !none,
-      nextBg: (step === 1 ? choice : none) ? '#0E1013' : '#E3E5DF', nextFg: (step === 1 ? choice : none) ? '#FFFFFF' : '#5B616B',
+      themeName, bgHidden: String(open),
+      privacyLabel: hide ? 'Show' : 'Hide', privacyAria: hide ? 'Show balances' : 'Hide balances',
+      togglePrivacy: () => { this.setState({ hidden: !hide }); this.nfPut('session', 'nestfolio.hidden', hide ? '0' : '1'); },
+      done, pending, open, reopenShow: pending && !st.sheet,
+      reopen: () => this.setState({ sheet: true, focusTo: 'sheet-h' }), close, onSheetKey,
+      heroGain: done ? res(choice) : 'On hold', heroColor: done ? '#3ECF8E' : '#A9AEB6',
+      heroRet: done ? arrow(R[choice].v) + pct(R[choice].r) : '', retLabel: choice === 'income' ? 'Return' : 'Return, adjusted for the money you moved',
+      heroLine: done
+        ? (choice === 'income' ? `The ${money(DEP)} you marked as income counts toward the market result.` : `The ${money(DEP)} you added is money you moved in, not a market result.`)
+        : `Value changed ${money(changed, true)} on Wed 2 Dec, but how much was the market can’t be said until you confirm where the ${money(DEP)} came from.`,
+      closeVal: money(CLOSE),
+      doneLine: choice === 'income' ? `${money(DEP)} counted as income.` : `${money(DEP)} counted as money you moved in.`,
+      undo: () => this.setState({ step: 1, choice: null, none: false, done: false, sheet: true, focusTo: 'sheet-h' }),
+      stepNo: step, isStep1: step === 1, isStep2: step === 2,
+      sheetTitle: step === 1 ? `Where did this ${hide ? 'deposit' : '€1,000'} come from?` : 'Anything else in Retirement?',
+      itemTitle: step === 1 ? 'Money into Brokerage' : 'No movements recorded',
+      itemMeta: step === 1 ? 'Wed 2 Dec · LINK-042 · not yet confirmed' : 'Wed 2 Dec · CSV import covers the day',
+      itemAmount: step === 1 ? money(DEP, true) : money(0), itemAmountPlain: money(DEP),
+      itemColor: step === 1 ? 'var(--mv-t)' : 'var(--p-5b616b)',
+      itemIconBg: step === 1 ? 'var(--mv-soft)' : 'var(--p-f7f8f5)', itemIconFg: step === 1 ? 'var(--mv-t)' : 'var(--p-5b616b)',
+      choices: opts.map(o => {
+        const on = choice === o.id;
+        return { ...o, domId: 'pc-opt-' + o.id, result: res(o.id), on: String(on), tab: (choice ? on : o.id === 'external') ? 0 : -1,
+          ring: on ? 'var(--p-0e1013)' : 'var(--p-e3e5df)', ringW: on ? '2px' : '1px', bg: on ? 'var(--p-f7f8f5)' : 'var(--p-ffffff)', dotW: on ? '6px' : '1.5px',
+          pick: () => pickChoice(o.id) };
+      }),
+      onRadioKey,
+      none, noneStr: String(none), toggleNone: () => this.setState({ none: !none }),
+      noneRing: none ? 'var(--p-0e1013)' : 'var(--p-e3e5df)', noneRingW: none ? '2px' : '1px', noneBg: none ? 'var(--p-f7f8f5)' : 'var(--p-ffffff)', noneBox: none ? 'var(--p-0e1013)' : 'transparent',
+      step2Result: res(choice || 'external'),
+      back: () => this.setState({ step: 1, focusTo: 'sheet-h' }),
+      next, nextDisabled: !ready,
+      nextBg: ready ? 'var(--p-0e1013)' : 'var(--p-e3e5df)', nextFg: ready ? 'var(--p-f2f3ef)' : 'var(--p-5b616b)',
       nextLabel: step === 1 ? 'Continue' : 'Confirm and measure the day',
     };
   }

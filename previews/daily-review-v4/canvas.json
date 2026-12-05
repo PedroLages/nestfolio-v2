@@ -20,7 +20,7 @@
   },
   "Holdings.dc.html": {
    "expand": "fill",
-   "h": 1800,
+   "h": 1660,
    "is_interactive": true,
    "title": "Holdings · desktop",
    "w": 1440,
@@ -29,7 +29,7 @@
   },
   "HoldingsDark.dc.html": {
    "expand": "fill",
-   "h": 1800,
+   "h": 1660,
    "is_interactive": true,
    "title": "Holdings · desktop · dark",
    "w": 1440,
@@ -38,7 +38,7 @@
   },
   "Main.dc.html": {
    "expand": "fill",
-   "h": 2660,
+   "h": 2460,
    "is_interactive": true,
    "title": "Today · desktop",
    "w": 1440,
@@ -47,7 +47,7 @@
   },
   "MainDark.dc.html": {
    "expand": "fill",
-   "h": 2660,
+   "h": 2460,
    "is_interactive": true,
    "title": "Today · desktop · dark",
    "w": 1440,
@@ -87,22 +87,22 @@
    "y": 3060
   },
   "System.dc.html": {
-   "h": 1280,
+   "h": 2320,
    "title": "Design language",
    "w": 860,
-   "x": 1520,
-   "y": 964
+   "x": 11420,
+   "y": 0
   },
   "SystemDark.dc.html": {
-   "h": 1280,
+   "h": 2320,
    "title": "Design language · dark",
    "w": 860,
-   "x": 1520,
-   "y": 4024
+   "x": 12360,
+   "y": 0
   },
   "Activity.dc.html": {
    "expand": "fill",
-   "h": 2200,
+   "h": 2180,
    "is_interactive": true,
    "title": "Activity · desktop",
    "w": 1440,
@@ -111,7 +111,7 @@
   },
   "ActivityDark.dc.html": {
    "expand": "fill",
-   "h": 2200,
+   "h": 2180,
    "is_interactive": true,
    "title": "Activity · desktop · dark",
    "w": 1440,
@@ -120,7 +120,7 @@
   },
   "Accounts.dc.html": {
    "expand": "fill",
-   "h": 2520,
+   "h": 2640,
    "is_interactive": true,
    "title": "Accounts · desktop",
    "w": 1440,
@@ -129,7 +129,7 @@
   },
   "AccountsDark.dc.html": {
    "expand": "fill",
-   "h": 2520,
+   "h": 2640,
    "is_interactive": true,
    "title": "Accounts · desktop · dark",
    "w": 1440,
@@ -138,7 +138,7 @@
   },
   "Performance.dc.html": {
    "expand": "fill",
-   "h": 2960,
+   "h": 2800,
    "is_interactive": true,
    "title": "Performance · desktop",
    "w": 1440,
@@ -147,7 +147,7 @@
   },
   "PerformanceDark.dc.html": {
    "expand": "fill",
-   "h": 2960,
+   "h": 2800,
    "is_interactive": true,
    "title": "Performance · desktop · dark",
    "w": 1440,
@@ -213,7 +213,7 @@
    "x": 4480,
    "y": 0,
    "w": 1440,
-   "h": 2720,
+   "h": 2520,
    "title": "Today · read-only sample",
    "page": "auth",
    "is_interactive": true,
@@ -517,7 +517,7 @@
   },
   "Settings.dc.html": {
    "expand": "fill",
-   "h": 2960,
+   "h": 3140,
    "is_interactive": true,
    "title": "Settings · desktop",
    "w": 1440,
@@ -526,12 +526,12 @@
   },
   "SettingsDark.dc.html": {
    "expand": "fill",
-   "h": 2960,
+   "h": 3140,
    "is_interactive": true,
    "title": "Settings · desktop · dark",
    "w": 1440,
    "x": 9900,
-   "y": 3060
+   "y": 3260
   },
   "SignInPhoneQR.dc.html": {
    "x": 6640,
@@ -539,6 +539,66 @@
    "w": 1280,
    "h": 1420,
    "title": "Sign in · phone passkey (QR) · desktop",
+   "page": "auth",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "HoldingsSample.dc.html": {
+   "x": 8000,
+   "y": 0,
+   "w": 1440,
+   "h": 1720,
+   "title": "Holdings · read-only sample",
+   "page": "auth",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "ActivitySample.dc.html": {
+   "x": 9520,
+   "y": 0,
+   "w": 1440,
+   "h": 2240,
+   "title": "Activity · read-only sample",
+   "page": "auth",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "AccountsSample.dc.html": {
+   "x": 11040,
+   "y": 0,
+   "w": 1440,
+   "h": 2700,
+   "title": "Accounts · read-only sample",
+   "page": "auth",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "PerformanceSample.dc.html": {
+   "x": 12560,
+   "y": 0,
+   "w": 1440,
+   "h": 2860,
+   "title": "Performance · read-only sample",
+   "page": "auth",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SignInCreate.dc.html": {
+   "x": 8000,
+   "y": 3260,
+   "w": 1440,
+   "h": 1180,
+   "title": "Sign in · create workspace",
+   "page": "auth",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "SignInDeleted.dc.html": {
+   "x": 9520,
+   "y": 3260,
+   "w": 1440,
+   "h": 1240,
+   "title": "Sign in · workspace deleted",
    "page": "auth",
    "is_interactive": true,
    "expand": "fill"
@@ -579,12 +639,16 @@
   "settings-title",
   "settings-how",
   "header-bell",
-  "auth-phone-qr"
+  "auth-phone-qr",
+  "auth-sample-more-title",
+  "auth-states-title",
+  "review-fixes",
+  "system-title"
  ],
  "notes": {
   "cal-desktop": {
    "fill": "orange",
-   "text": "Day picker. Both dates (the header pill and the eyebrow in the dark card) open one calendar. Each closed day shows its result in whole euros: ▲ gain, ▼ loss. Striped days had no prices (weekend, US holiday). The dashed amber day is still closing and can't be opened. Grey days are before tracking or not closed yet; focus one and the box under the grid says why. The ‹ › arrows and the ← → keys jump straight to days you can open. Picking a day redraws the whole page for that day: 2 Dec has full detail, 1 Dec and 30 Nov show real totals and say what's missing.",
+   "text": "Day picker. Both dates (the header pill and the eyebrow in the dark card) open one calendar. Each closed day shows its result in whole euros: ▲ gain, ▼ loss. Striped days had no prices (weekend, US holiday). The dashed graphite day is still closing and can't be opened. Grey days are before tracking or not closed yet; focus one and the box under the grid says why. The ‹ › arrows and the ← → keys jump straight to days you can open. Picking a day redraws the whole page for that day: 2 Dec has full detail, 1 Dec and 30 Nov show real totals and say what's missing.",
    "w": 560,
    "x": 0,
    "y": -820
@@ -677,7 +741,7 @@
    "w": 560,
    "x": 8380,
    "y": -820,
-   "text": "Performance. Reached from the Performance tab on every page. It answers two questions that sound alike: how did my investments do, and how did my money do? They differ whenever you add or take out money. Time-weighted ignores when money moved, so it's the one to compare with a benchmark; money-weighted counts it. Over 1Y: +19.89% against +19.04%, because most of your deposits came after the strong first half and missed it. Value over time: the striped violet band between the two lines is money you moved, never performance; the marks under it are each deposit and the August withdrawal. Against benchmarks: pick 2 to 4 of S&P 500, Nasdaq-100, MSCI World, Semiconductors, US bonds and Gold; each gets its own small chart against your line, on one shared scale, with the gap in points. Worst fall: −10.06% from 17 Feb to 7 Apr, back by 28 Apr. Contribution by holding adds up to the time-weighted return. Hide balances masks euros, keeps percentages. Nothing under a year is annualised. History before 30 Nov is generated sample data (not marked on the page)."
+   "text": "Performance. Reached from the Performance tab on every page. It answers two questions that sound alike: how did my investments do, and how did my money do? They differ whenever you add or take out money. Time-weighted ignores when money moved, so it's the one to compare with a benchmark; money-weighted counts it. It opens on Since 30 Nov, the only period backed by your own closes. 1M, 3M, YTD and 1Y use generated example history before Mon 30 Nov, and the page says so: the eyebrow reads \"Performance · example history before Mon 30 Nov\" and one line under the headline repeats it. No tint or chips on the charts. Over 1Y: +19.89% against +19.04%, because most deposits came after the strong first half. Value over time: the striped violet band is money you moved, never performance. Against benchmarks: choose 1 to 4, as small charts or one Together view; benchmark colours only draw lines and dots, never text. Contribution by holding adds up to the time-weighted return. Hide balances masks euros, keeps percentages. Nothing under a year is annualised."
   },
   "auth-title": {
    "x": 0,
@@ -761,7 +825,7 @@
    "y": 0,
    "w": 560,
    "fill": "blue",
-   "text": "Sample mode. Explore sample opens Today with session = sample: a slim ink banner says you are looking at a read-only sample with Create workspace, and the header shows a Read-only sample chip and Sign in instead of the account menu. Today, Holdings, Activity and Accounts all have this session switch (Tweaks); signed in is the default, so their figures and layout are unchanged. Signed in, the header has the account menu beside Hide balances: Private workspace, you@example.com, Sign out with a confirm.",
+   "text": "Sample mode. Explore sample opens Today with session = sample: a slim ink banner says you are looking at a read-only sample, with Create workspace (opens Sign in in create mode). The header shows Sign in instead of the account menu; the Read-only sample chip is off by default because the banner already says it. Every tab stays in the sample: Today, Holdings, Activity, Accounts and Performance each have a sample board (row on the right), so clicking a tab never turns the sample into your workspace. Signed in is the default everywhere else.",
    "page": "auth"
   },
   "settings-title": {
@@ -793,6 +857,40 @@
    "fill": "blue",
    "page": "auth",
    "text": "Why the browser’s passkey QR, not our own “scan to sign in” code. A custom QR login is phishable: an attacker opens the real Nestfolio sign-in, shows you its QR on a fake page, and you approve their session from your phone (QR login hijacking). Nothing ties the code to the page you are looking at. The browser’s passkey QR (cross-device, FIDO hybrid) is different on two counts: the phone signs only for the site address the browser reports, so a look-alike domain gets nothing, and the phone must reach this computer over Bluetooth, so a relayed QR from across the internet fails. We never draw that QR; the board shows a labelled mock of the browser’s own window, the same way “Your device asks” mocks the passkey prompt. It only appears on a computer: on a phone the passkey is already on the phone, so the phone screens are unchanged. Errors: “Couldn’t reach your phone” (Bluetooth off or too far) and “Cancelled on your phone”, each with Try again and a code by email; offline keeps the email. After signing in this way we offer “Add a passkey on this computer too” once, then return to the same page and day. Later, a custom QR pairing makes sense only for a desktop or TV app paired with a phone app that is already signed in, and then only with number matching on both screens."
+  },
+  "auth-sample-more-title": {
+   "kind": "title1",
+   "maxW": 5960,
+   "text": "Sample mode · every page",
+   "w": 240,
+   "x": 8000,
+   "y": -300,
+   "page": "auth"
+  },
+  "auth-states-title": {
+   "kind": "title1",
+   "maxW": 2960,
+   "text": "Sign in · more states",
+   "w": 240,
+   "x": 8000,
+   "y": 2990,
+   "page": "auth",
+   "maxH": 120
+  },
+  "review-fixes": {
+   "fill": "green",
+   "w": 560,
+   "x": 13300,
+   "y": 0,
+   "text": "Review fixes, 5 Dec. An independent review found 41 issues (3 high); all are addressed. Today now works on phones (no sideways scroll at 390). Performance opens on Since 30 Nov and labels the generated history on longer periods. Hide balances masks every euro and quantity, including Settings and the bell. Theme, Hide, account and read notifications now carry between pages (per browser tab). One header on phones: tabs scroll in one row, Hide + bell + avatar on one row, theme in the avatar menu. One vocabulary: Market result, Return, Money you moved, Confirmed through Wed 2 Dec; ▲/▼ on every market result, never on money moved. Status ticks are ink or graphite, green only means money went up. Waiting edges and off switches now pass 3:1. Dead span buttons became real links; Confirm a deposit shows the real 2 Dec figures; the phone has working tabs, Performance, bell and avatar. Full list: REVIEW.md and README in the SSD folder."
+  },
+  "system-title": {
+   "kind": "title1",
+   "maxW": 1800,
+   "text": "Design language",
+   "w": 240,
+   "x": 11420,
+   "y": -300
   }
  },
  "order": [
@@ -856,7 +954,13 @@
   "PhoneAuthSessionEndedDark.dc.html",
   "PhoneAuthMenu.dc.html",
   "PhoneAuthMenuDark.dc.html",
-  "SignInPhoneQR.dc.html"
+  "SignInPhoneQR.dc.html",
+  "HoldingsSample.dc.html",
+  "ActivitySample.dc.html",
+  "AccountsSample.dc.html",
+  "PerformanceSample.dc.html",
+  "SignInCreate.dc.html",
+  "SignInDeleted.dc.html"
  ],
  "pages": [
   {

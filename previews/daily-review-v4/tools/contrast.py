@@ -58,9 +58,16 @@ PAIRS=[
  ('phone QR · light · QR placeholder label','#5B616B','#FFFFFF'),('phone QR · dark · QR placeholder label','#A9AEB6','#16191E'),
  ('phone QR · light · waiting text','#3D424A','#FFFFFF'),('phone QR · dark · waiting text','#D5D8DD','#16191E'),
  ('phone QR · light · step number on card','#0E1013','#FFFFFF'),('phone QR · dark · step number on card','#F4F5F1','#16191E'),
+ ('settings · light · switch off track on card (UI 3:1)','#858B94','#FFFFFF'),('settings · dark · switch off track on card (UI 3:1)','#6B717B','#16191E'),
+ ('settings · light · loss button text','#F2F3EF','#B8300A'),('settings · dark · loss button text','#0E1013','#FF5E45'),
+ ('settings · light · error panel text','#B8300A','#FBEDE8'),('settings · dark · error panel text','#FF5E45','#2A1714'),
+ ('bell · light · close icon on raised','#0A7A52','#F7F8F5'),('bell · dark · close icon on raised','#3ECF8E','#1C1F25'),
+ ('bell · badge light','#F2F3EF','#0E1013'),('bell · badge dark','#0E1013','#F4F5F1'),
+ ('waiting edge · light on white (UI 3:1)','#5B616B','#FFFFFF'),('waiting edge · light on porcelain','#5B616B','#F2F3EF'),('waiting edge · dark on card','#A9AEB6','#16191E'),
+ ('field tooltip · dark text on raised','#F4F5F1','#1C1F25'),('phone confirm · amber on ink','#F5C26B','#0E1013'),
 ]
 bad=0
 for n,f,b in PAIRS:
-    r=ratio(f,b); ok=r>=4.5; bad+=not ok
+    r=ratio(f,b); ok=r>=(3.0 if '3:1' in n else 4.5); bad+=not ok
     print(f"{'PASS' if ok else 'FAIL'} {r:5.2f}  {n}  {f} on {b}")
 sys.exit(bad)

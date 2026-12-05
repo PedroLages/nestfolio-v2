@@ -1,7 +1,7 @@
 # Daily Review v4 — "Porcelain ledger"
 
 Source files of the Design canvas: https://claude.ai/artifact/KhgziFAvq4EW8DKDKe7Gxm
-(snapshot of version 1796465823-6fdf, 5 Dec 2026).
+(snapshot of version 1796477438-b158, 5 Dec 2026).
 
 | File | Board | Size |
 |---|---|---|
@@ -280,8 +280,7 @@ render inside the canvas, not when opened straight in a browser. Every figure co
   passkey → code → signed in; session ended → Holdings; first account → CSV mapping → preview), phone boards light and dark,
   flow map, Accounts and Performance headers with the menu open at 1440, 390 and 330. Fixed during the check: identity chip
   duplicated the account menu when signed in; facts list stacks under 420 px; menu opens leftward on phones; sample chip hides
-  under 420 px (the banner says it). Not fixed (not mine, predates this work): Today scrolls sideways at 390 px (the hero row is
-  848 px wide).
+  under 420 px (the banner says it). Today scrolling sideways at 390 px was fixed on 5 Dec (review fixes): Today now has a ≤860 px layout.
 - `contrast.py`: 26 new auth pairs (error panel, saved note, disabled button, hints, device prompt, primary hover, banner, ink
   panel, flow map). All 100 pass AA.
 
@@ -358,3 +357,39 @@ render inside the canvas, not when opened straight in a browser. Every figure co
 - The header avatar (32 px) and the account menu (40 px) show the picture. Settings passes it to `AccountMenu` as the `photo`
   prop (with `initials`); on the other pages `AccountMenu` reads what Settings saved in this browser (`localStorage`
   key `nestfolio.avatar`, try/catch) and updates live through the `storage` event. It's per viewer and not shared through the canvas.
+
+## Review fixes (5 Dec, afternoon)
+An independent review (`REVIEW.md`, 41 findings: 3 high, 18 medium, 20 low) was fixed by five parallel agents, each owning separate
+files, then checked by a render pass (light and dark at 1440, 1000, 860, 390, 330). Snapshot above = version 1796477438-b158.
+- Shared rules on every page: theme, Hide and account scope persist per browser tab (sessionStorage `nestfolio.theme`,
+  `nestfolio.hidden`, `nestfolio.scope`); read notifications, initials, photo and "hide on open" persist per browser (localStorage
+  `nestfolio.read`, `nestfolio.initials`, `nestfolio.avatar`, `nestfolio.hideOnOpen`). Every write goes through `nfPut` and fires
+  `nestfolio-sync`, so boards side by side update live. `theme="dark"` boards always stay dark.
+- Header: skip link; Hide button reads Hide/Show with a matching label (no aria-pressed); at ≤860 the tabs scroll in one row, Hide +
+  bell + avatar share a row, and the theme control moves into the avatar menu. When a desktop header wraps, controls sit right.
+  Today, scrolled (account chip shown): the wordmark hides and gaps tighten so everything stays on one row at 1440 and 1280.
+- Vocabulary: Market result (euros), Return (%), Money you moved (in/out), Confirmed through Wed 2 Dec, "Confirmed close";
+  ▲/▼ before every market result, never before money moved; short dates "Wed 2 Dec", "Since Mon 30 Nov".
+- Colour: status ticks are ink/graphite (green only means money went up); waiting edges #5B616B / #A9AEB6 everywhere (sign-in was
+  #9AA0A8, 2.6:1); off switches #858B94 / #6B717B; no text on loss buttons in #FFFFFF.
+- Today: responsive (one-column top, 2×2 reconciliation, compact What moved under 600 px); "Biggest movers today" top 5 + All holdings.
+- Performance: opens on Since 30 Nov. Longer periods carry "Performance · example history before Mon 30 Nov" and one line under the
+  headline (no chart tint or chips, as decided earlier). Benchmark colours never set text.
+- Hide balances: masks Holdings quantities and the value formula, Settings' format samples (now €1,234.56), the bell and every note.
+- Holdings: drops Weight and Since columns at 861–1100 px; ETF badge hides under 360 px. Activity: pill and filter shorten under 420 px.
+- Accounts/Activity: the 11 dead span buttons are real links (Confirm the deposit → PhoneConfirm, Sign in, Explore sample, …).
+- AccountMenu: popovers stay on screen at any width, close on outside click, focus their heading; bell items say what they open;
+  Brokerage cash is information, not a task; Connected accounts count comes from Settings.
+- Settings: passkey removal confirms; "Start page"; Delete workspace goes to SignInDeleted.
+- Sample mode stays in the sample: HoldingsSample, ActivitySample, AccountsSample, PerformanceSample (auth page, x 8000+);
+  "Create workspace" opens SignInCreate. New SignInDeleted. The sample chip is off (the banner says it).
+- Phone: five working tabs incl. Performance; bell and avatar in the header; pie / calendar-day icons; compact What moved no longer
+  overprints. PhoneConfirm: real 2 Dec figures (€77,928.40; deposit → ▲ +€422.80, income → ▲ +€1,422.80), scenario eyebrow, Back,
+  aria-modal sheet with Esc, radiogroup + checkbox. Phone, PhoneConfirm and System now use CSS variables; their Dark boards are wrappers.
+- What moved: the offset band is a neutral graphite strip at the zero line ("€372.00 of gains offset by losses (not any one holding)").
+- System board: rebuilt as the design-language reference (roles, contribution ramp, chart colours, controls, vocabulary, patterns),
+  860 × 2320, moved beside Settings (x 11420).
+- Canvas: frame heights match content; stale stickies fixed; green "Review fixes" sticky at x 13300.
+- Known, left as is: console noise from SVG `d`/`x1`/`points` and `<img src>` holes; header heights differ slightly on phones
+  (111–181 px); SignIn's theme switch wraps at 390.
+

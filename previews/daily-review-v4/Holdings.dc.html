@@ -28,7 +28,15 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
 .nf .hrow{display:grid;grid-template-columns:minmax(220px,2.4fr) 96px 104px 128px 132px 112px 120px;gap:0 16px;align-items:center}
 .nf .hrow:not(.hhead):hover{background:var(--p-f7f8f5)}
 .nf .cell-r{text-align:right;justify-self:end}
+@media (min-width: 861px) and (max-width: 1100px){.nf .hrow{grid-template-columns:minmax(200px,2.4fr) 96px 104px 128px 132px}.nf .c-weight,.nf .c-since{display:none !important}} /* mid widths: the table drops Weight and Since 30 Nov (both shown above) so it never scrolls sideways */
 @media (max-width: 860px){
+.nf .hbar{gap:10px 12px !important;padding-top:10px !important;padding-bottom:10px !important}
+.nf .hspace{display:none}
+.nf .hctl{margin-left:auto;gap:8px !important;flex-wrap:nowrap !important}
+.nf .hthm{display:none !important}
+.nf .pnav{order:3;width:100%;box-sizing:border-box;flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px 0}
+.nf .pnav::-webkit-scrollbar{display:none}
+.nf .pnav a{flex:none}
 .nf .hrow{grid-template-columns:minmax(0,1fr) auto auto;gap:0 12px}
 .nf header{position:static !important}
 .nf .scopes{width:100%;box-sizing:border-box}.nf .scopes button{flex:1 1 0;justify-content:center;padding:0 6px !important;min-width:0}.nf .scopes .tile{display:none}
@@ -38,44 +46,58 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
 .nf .wrap{padding-left:16px !important;padding-right:16px !important}
 .nf .card{padding-left:16px !important;padding-right:16px !important}
 }
+.nf .skip{position:absolute;left:12px;top:8px;z-index:60;height:44px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 16px;border-radius:12px;background:var(--p-0e1013);color:var(--p-f2f3ef);font-weight:600;text-decoration:none}
+.nf .skip:hover,.nf .skip:focus{color:var(--p-f2f3ef)}
+.nf .skip:not(:focus){width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width: 420px){
+.nf .hrow{grid-template-columns:minmax(0,1fr) auto !important}
+.nf .hrow > .c-hold{grid-row:span 2}
+.nf .hrow > .cell-r{line-height:1.3}
+}
+@media (max-width: 359px){.nf .etf-b{display:none}}
+@media (max-width: 400px){.nf .wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @keyframes nfIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (min-width: 861px){.nf header > .wrap{justify-content:flex-end}} /* a wrapped header row keeps Hide, theme, bell and avatar on the right, as on Today */
 @media (prefers-reduced-motion: reduce){.nf *{animation-duration:1ms !important;transition-duration:1ms !important}}
 </style>
 </helmet>
 <div class="nf" data-theme="{{themeName}}" style="min-height: 100vh; background: var(--p-f2f3ef); color: var(--p-0e1013); font-family: Geist, Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
 
   <header style="position: sticky; top: 0; z-index: 20; background: var(--p-glass86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--p-e3e5df)">
-    <div class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
-      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--p-0e1013)">
+    <a href="#main" class="skip">Skip to content</a>
+    <div class="wrap hbar" style="max-width: 1280px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap">
+      <a href="{{nav.today}}" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--p-0e1013)">
         <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" style="fill: var(--p-0e1013)"></rect><path d="M8 19V10.5c1.6-2.3 3.4-1.6 5.6.8l4.8 6.6c1.8 2.2 3 1.5 3-1.1V9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--p-f2f3ef)"></path></svg>
-        <span style="font-weight: 650; font-size: 16px; letter-spacing: -0.02em">Nestfolio</span>
+        <span class="wordmark" style="font-weight: 650; font-size: 16px; letter-spacing: -0.02em">Nestfolio</span>
       </a>
-      <nav aria-label="Primary" style="display: flex; gap: 2px; flex-wrap: wrap">
-        <a href="Main.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Today</a>
-        <a href="Holdings.dc.html" aria-current="page" style="padding: 8px 12px; border-radius: 10px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); font-weight: 560; text-decoration: none">Holdings</a>
-        <a href="Activity.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Activity</a>
-        <a href="Accounts.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Accounts</a>
-        <a href="Performance.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Performance</a>
+      <nav aria-label="Primary" class="pnav" style="display: flex; gap: 2px; flex-wrap: wrap">
+        <a href="{{nav.today}}" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Today</a>
+        <a href="{{nav.holdings}}" aria-current="page" style="padding: 8px 12px; border-radius: 10px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); font-weight: 560; text-decoration: none">Holdings</a>
+        <a href="{{nav.activity}}" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Activity</a>
+        <a href="{{nav.accounts}}" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Accounts</a>
+        <a href="{{nav.performance}}" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Performance</a>
       </nav>
-      <div style="flex: 1 1 20px"></div>
-      <button onClick="{{togglePrivacy}}" aria-pressed="{{hiddenStr}}" aria-label="Hide balances" style="height: 40px; padding: 0 12px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: flex; align-items: center; gap: 8px; font-weight: 540">
-        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z" fill="none" stroke="currentColor" stroke-width="1.6"></path><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle></svg>{{privacyLabel}}
-      </button>
-      <div role="radiogroup" aria-label="Colour theme" onKeyDown="{{onThemeKey}}" style="display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df)">
-        <sc-for list="{{themes}}" as="m" hint-placeholder-count="3">
-          <button id="{{m.id}}" class="thm" role="radio" aria-checked="{{m.on}}" aria-label="{{m.label}}" title="{{m.label}}" tabIndex="{{m.tab}}" onClick="{{m.pick}}" style="width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: {{m.bg}}; color: {{m.fg}}">
-            <sc-if value="{{m.isLight}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></sc-if>
-            <sc-if value="{{m.isDark}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg></sc-if>
-            <sc-if value="{{m.isAuto}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 2.2a5.8 5.8 0 0 1 0 11.6Z" fill="currentColor"></path></svg></sc-if>
-          </button>
-        </sc-for>
+      <div class="hspace" style="flex: 1 1 20px"></div>
+      <div class="hctl" style="display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap">
+        <button onClick="{{togglePrivacy}}" aria-label="{{privacyAria}}" style="height: 40px; padding: 0 12px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: flex; align-items: center; gap: 8px; font-weight: 540">
+          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z" fill="none" stroke="currentColor" stroke-width="1.6"></path><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle></svg>{{privacyLabel}}
+        </button>
+        <div role="radiogroup" aria-label="Colour theme" class="hthm" onKeyDown="{{onThemeKey}}" style="display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df)">
+          <sc-for list="{{themes}}" as="m" hint-placeholder-count="3">
+            <button id="{{m.id}}" class="thm" role="radio" aria-checked="{{m.on}}" aria-label="{{m.label}}" title="{{m.label}}" tabIndex="{{m.tab}}" onClick="{{m.pick}}" style="width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: {{m.bg}}; color: {{m.fg}}">
+              <sc-if value="{{m.isLight}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></sc-if>
+              <sc-if value="{{m.isDark}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg></sc-if>
+              <sc-if value="{{m.isAuto}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 2.2a5.8 5.8 0 0 1 0 11.6Z" fill="currentColor"></path></svg></sc-if>
+            </button>
+          </sc-for>
+        </div>
+        <dc-import name="AccountMenu" session="{{session}}" theme="{{themeName}}" hide="{{hiddenStr}}" hint-size="140px,40px"></dc-import>
       </div>
-      <dc-import name="AccountMenu" session="{{session}}" theme="{{themeName}}" hide="{{hiddenStr}}" hint-size="140px,40px"></dc-import>
     </div>
   </header>
   <sc-if value="{{isSample}}" hint-placeholder-val="{{ false }}"><dc-import name="SampleBanner" hint-size="100%,56px"></dc-import></sc-if>
 
-  <main class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 28px 32px 64px; display: grid; gap: 20px">
+  <main id="main" tabIndex="-1" class="wrap" style="outline: none; max-width: 1280px; margin: 0 auto; padding: 28px 32px 64px; display: grid; gap: 20px">
 
     <div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between">
       <div style="min-width: 0; flex: 1 1 320px">
@@ -102,12 +124,12 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
         <p class="num" style="margin: 2px 0 0; font-size: 12.5px; color: var(--p-5b616b)">{{cashNote}}</p>
       </div>
       <div class="card" style="background: var(--p-ffffff); border-radius: 20px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 18px 20px">
-        <p style="margin: 0; font-size: 13px; color: var(--p-5b616b)">Day · 2 Dec</p>
+        <p style="margin: 0; font-size: 13px; color: var(--p-5b616b)">Market result · Wed 2 Dec</p>
         <p class="num" style="margin: 4px 0 0; font-size: 22px; font-weight: 560; letter-spacing: -0.02em; color: {{dayColor}}">{{dayText}}</p>
         <p class="num" style="margin: 2px 0 0; font-size: 12.5px; color: var(--p-5b616b)">{{dayNote}}</p>
       </div>
       <div class="card" style="background: var(--p-ffffff); border-radius: 20px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 18px 20px">
-        <p style="margin: 0; font-size: 13px; color: var(--p-5b616b)">Since tracking started · 30 Nov</p>
+        <p style="margin: 0; font-size: 13px; color: var(--p-5b616b)">Market result · since Mon 30 Nov</p>
         <p class="num" style="margin: 4px 0 0; font-size: 22px; font-weight: 560; letter-spacing: -0.02em; color: {{sinceColor}}">{{sinceText}}</p>
         <p class="num" style="margin: 2px 0 0; font-size: 12.5px; color: var(--p-5b616b)">{{sinceNote}}</p>
       </div>
@@ -168,12 +190,12 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
         <div role="rowgroup">
           <sc-for list="{{rows}}" as="r" hint-placeholder-count="11">
             <div role="row" class="hrow num" onMouseEnter="{{r.enter}}" onMouseLeave="{{r.leave}}" style="padding: 10px 8px; border-bottom: 1px solid var(--p-eef0ea); border-radius: 10px; background: {{r.bg}}; transition: background-color 120ms; animation: nfIn 220ms cubic-bezier(.2,.8,.2,1) both">
-              <span role="cell" style="min-width: 0">
+              <span role="cell" class="c-hold" style="min-width: 0">
                 <button onClick="{{r.toggle}}" aria-expanded="{{r.openStr}}" aria-controls="{{r.panelId}}" disabled="{{r.isCash}}" style="display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; min-width: 0; cursor: {{r.cursor}}">
                   <span aria-hidden="true" style="width: 14px; flex: none; display: grid; place-items: center; color: var(--p-5b616b)"><sc-if value="{{r.notCash}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 12 12" style="transform: {{r.chev}}; transition: transform 200ms cubic-bezier(.2,.8,.2,1)"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if></span>
-                  <span aria-hidden="true" style="width: 32px; height: 32px; flex: none; border-radius: 50%; overflow: hidden; background: {{r.chipBg}}; box-shadow: inset 0 0 0 1px var(--p-e3e5df); display: grid; place-items: center; font-size: 13px; font-weight: 620; color: #0E1013"><sc-if value="{{r.hasLogo}}" hint-placeholder-val="{{ false }}"><img src="{{r.logo}}" alt="" style="width: 100%; height: 100%; box-sizing: border-box; padding: {{r.lpad}}; object-fit: {{r.fit}}; background: #FFFFFF"></sc-if><sc-if value="{{r.noLogo}}" hint-placeholder-val="{{ true }}"><span>{{r.mono}}</span></sc-if></span>
+                  <span aria-hidden="true" style="width: 32px; height: 32px; flex: none; border-radius: 50%; overflow: hidden; background: {{r.chipBg}}; box-shadow: inset 0 0 0 1px var(--p-e3e5df); display: grid; place-items: center; font-size: 13px; font-weight: 620; color: {{r.chipFg}}"><sc-if value="{{r.hasLogo}}" hint-placeholder-val="{{ false }}"><img src="{{r.logo}}" alt="" style="width: 100%; height: 100%; box-sizing: border-box; padding: {{r.lpad}}; object-fit: {{r.fit}}; background: #FFFFFF"></sc-if><sc-if value="{{r.noLogo}}" hint-placeholder-val="{{ true }}"><span>{{r.mono}}</span></sc-if></span>
                   <span style="display: grid; min-width: 0">
-                    <span style="display: flex; align-items: center; gap: 8px"><b class="mono" style="font-size: 13px; font-weight: 600">{{r.t}}</b><sc-if value="{{r.isEtf}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10.5px; padding: 1px 6px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); color: var(--p-5b616b)">ETF</span></sc-if><span aria-hidden="true" class="acct-tiles" style="display: flex; gap: 3px"><sc-for list="{{r.tiles}}" as="a" hint-placeholder-count="1"><span class="mono" title="{{a.name}}" style="font-size: 9.5px; padding: 1px 4px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); color: var(--p-5b616b)">{{a.mono}}</span></sc-for></span></span>
+                    <span style="display: flex; align-items: center; gap: 8px; min-width: 0"><b class="mono" style="font-size: 13px; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{r.t}}</b><sc-if value="{{r.isEtf}}" hint-placeholder-val="{{ false }}"><span class="etf-b" style="flex: none; font-size: 10.5px; padding: 1px 6px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); color: var(--p-5b616b)">ETF</span></sc-if><span aria-hidden="true" class="acct-tiles" style="display: flex; gap: 3px"><sc-for list="{{r.tiles}}" as="a" hint-placeholder-count="1"><span class="mono" title="{{a.name}}" style="font-size: 9.5px; padding: 1px 4px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); color: var(--p-5b616b)">{{a.mono}}</span></sc-for></span></span>
                     <span style="font-size: 12.5px; color: var(--p-5b616b); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{r.n}}</span>
                   </span>
                 </button>
@@ -199,13 +221,13 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
                   <p style="margin: 0; font-size: 12px; color: var(--p-5b616b)">Closing price, USD · the three closes on record</p>
                   <svg viewBox="0 0 240 64" width="100%" height="64" role="img" aria-label="{{r.pathAria}}" style="overflow: visible">
                     <polyline points="{{r.pts}}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" style="color: {{r.sColor}}"></polyline>
-                    <circle cx="{{r.d0.x}}" cy="{{r.d0.y}}" r="3.5" style="fill: var(--p-f7f8f5); stroke: {{r.sColor}}" stroke-width="1.6"></circle><circle cx="{{r.d1.x}}" cy="{{r.d1.y}}" r="3.5" style="fill: var(--p-f7f8f5); stroke: {{r.sColor}}" stroke-width="1.6"></circle><circle cx="{{r.d2.x}}" cy="{{r.d2.y}}" r="3.5" style="fill: var(--p-f7f8f5); stroke: {{r.sColor}}" stroke-width="1.6"></circle>
+                    <circle r="3.5" style="cx: {{r.d0.x}}px; cy: {{r.d0.y}}px; fill: var(--p-f7f8f5); stroke: {{r.sColor}}" stroke-width="1.6"></circle><circle r="3.5" style="cx: {{r.d1.x}}px; cy: {{r.d1.y}}px; fill: var(--p-f7f8f5); stroke: {{r.sColor}}" stroke-width="1.6"></circle><circle r="3.5" style="cx: {{r.d2.x}}px; cy: {{r.d2.y}}px; fill: var(--p-f7f8f5); stroke: {{r.sColor}}" stroke-width="1.6"></circle>
                   </svg>
                   <div class="num" style="display: flex; justify-content: space-between; font-size: 12px; color: var(--p-5b616b)"><sc-for list="{{r.dots}}" as="d" hint-placeholder-count="3"><span>{{d.label}} <b style="font-weight: 560; color: var(--p-0e1013)">{{d.price}}</b></span></sc-for></div>
                 </div>
                 <div style="display: grid; gap: 8px; align-content: start">
                   <p style="margin: 0; font-size: 12px; color: var(--p-5b616b)">Total return</p>
-                  <p style="margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--p-3d424a)">Needs what you paid. Cost basis isn't imported yet, so Nestfolio shows only what it can prove: the change since 30 Nov.</p>
+                  <p style="margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--p-3d424a)">Needs what you paid. Cost basis isn't imported yet, so Nestfolio shows only what it can prove: the market result since Mon 30 Nov.</p>
                   <button onClick="{{r.basis}}" aria-expanded="{{r.basisStr}}" style="justify-self: start; height: 40px; padding: 0 14px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); font-weight: 560">Add cost basis</button>
                   <sc-if value="{{r.basisOpen}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 12.5px; color: var(--p-5b616b)">Not in this prototype. It would take lots from the broker connection, or let you type them in.</p></sc-if>
                 </div>
@@ -218,7 +240,7 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
         </div>
         <div role="rowgroup">
           <div role="row" class="hrow num" style="padding: 12px 8px 6px; font-size: 13px; color: var(--p-3d424a)">
-            <span role="cell" style="font-weight: 600; color: var(--p-0e1013)">{{footLabel}}</span>
+            <span role="cell" class="c-hold" style="font-weight: 600; color: var(--p-0e1013)">{{footLabel}}</span>
             <span role="cell" class="c-qty"></span>
             <span role="cell" class="c-price"></span>
             <span role="cell" class="cell-r" style="font-weight: 600; color: var(--p-0e1013)">{{footValue}}</span>
@@ -232,18 +254,51 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
 
     <footer class="num" style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 12.5px; color: var(--p-5b616b); padding: 0 4px">
       <sc-for list="{{sources}}" as="so" hint-placeholder-count="2"><span><b class="mono" style="font-weight: 600; font-size: 11px; color: var(--p-3d424a)">{{so.mono}}</b> {{so.name}} · {{so.src}}</span></sc-for>
-      <span>Values are closing prices × quantity × USD/EUR. Deposits and transfers never count as gains.</span>
+      <span>Values are closing prices × quantity × USD/EUR. Money you moved never counts as a gain.</span>
     </footer>
   </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light"},"session":{"editor":"enum","options":["signed-in","sample"],"default":"signed-in"},"$preview":{"width":1440,"height":1800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light"},"session":{"editor":"enum","options":["signed-in","sample"],"default":"signed-in"},"$preview":{"width":1440,"height":1660}}'>
 class Component extends DCLogic {
   constructor(p) {
     super(p);
     this.state = { scope: 'all', hidden: false, kind: 'all', q: '', sort: 'value', dir: -1, open: null, hl: null, basis: null, themePref: null, sysDark: false };
+    Object.assign(this.state, this.readShared()); // no flash of balances before mount when Hide is stored
+  }
+  navHrefs() {
+    const sm = this.props.session === 'sample';
+    return { today: sm ? 'MainSample.dc.html' : 'Main.dc.html', holdings: sm ? 'HoldingsSample.dc.html' : 'Holdings.dc.html', activity: sm ? 'ActivitySample.dc.html' : 'Activity.dc.html', accounts: sm ? 'AccountsSample.dc.html' : 'Accounts.dc.html', performance: sm ? 'PerformanceSample.dc.html' : 'Performance.dc.html' };
+  }
+  resetOnScope() { return { open: null, hl: null }; }
+  // ---- S1 · state shared across pages: session keys theme/hidden/scope, persistent hideOnOpen
+  store(name) { try { return window[name] || null; } catch (e) { return null; } }
+  nfGet(name, key) { try { const s = this.store(name); return s ? s.getItem(key) : null; } catch (e) { return null; } }
+  nfPut(store, key, value) {
+    try { if (store) store.setItem(key, value); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('nestfolio-sync', { detail: { key } })); } catch (e) {}
+  }
+  readShared() {
+    const o = {};
+    try {
+      const t = this.nfGet('sessionStorage', 'nestfolio.theme');
+      if (this.props.theme !== 'dark' && ['light', 'dark', 'auto'].includes(t)) o.themePref = t;
+      const h = this.nfGet('sessionStorage', 'nestfolio.hidden');
+      o.hidden = h === '1' ? true : h === '0' ? false : this.nfGet('localStorage', 'nestfolio.hideOnOpen') === '1';
+      const sc = this.nfGet('sessionStorage', 'nestfolio.scope');
+      if (['all', 'brokerage', 'retirement'].includes(sc)) o.scope = sc;
+    } catch (e) {}
+    return o;
+  }
+  applyShared() {
+    const o = this.readShared(), st = this.state || {};
+    if (o.scope && o.scope !== st.scope) Object.assign(o, this.resetOnScope());
+    this.setState(o);
   }
   componentDidMount() {
+    this.applyShared();
+    this.onShared = () => this.applyShared();
+    try { window.addEventListener('storage', this.onShared); window.addEventListener('nestfolio-sync', this.onShared); } catch (e) {}
     if (typeof matchMedia === 'function') {
       this.mq = matchMedia('(prefers-color-scheme: dark)');
       this.onScheme = e => this.setState({ sysDark: e.matches });
@@ -251,7 +306,13 @@ class Component extends DCLogic {
       this.setState({ sysDark: this.mq.matches });
     }
   }
-  componentWillUnmount() { if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onScheme); }
+  componentWillUnmount() {
+    try { window.removeEventListener('storage', this.onShared); window.removeEventListener('nestfolio-sync', this.onShared); } catch (e) {}
+    if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onScheme);
+  }
+  pickTheme(id) { this.setState({ themePref: id }); this.nfPut(this.store('sessionStorage'), 'nestfolio.theme', id); }
+  setHidden(v) { this.setState({ hidden: v }); this.nfPut(this.store('sessionStorage'), 'nestfolio.hidden', v ? '1' : '0'); }
+  setScope(id, extra) { this.setState(Object.assign({ scope: id }, this.resetOnScope(), extra || {})); this.nfPut(this.store('sessionStorage'), 'nestfolio.scope', id); }
   focus(id) { const el = document.getElementById(id); if (el) el.focus(); }
   radioKey(list, cur, pick, prefix) {
     return e => {
@@ -283,7 +344,7 @@ class Component extends DCLogic {
       TSM: ['Taiwan Semiconductor', 'NYSE · TSM', 'stock'], AVGO: ['Broadcom', 'Nasdaq · AVGO', 'stock'], MU: ['Micron Technology', 'Nasdaq · MU', 'stock'],
       PLTR: ['Palantir', 'Nasdaq · PLTR', 'stock'], ALAB: ['Astera Labs', 'Nasdaq · ALAB', 'stock'],
     };
-    const ACC = { brokerage: { name: 'Brokerage', mono: 'BR', src: 'Read-only connection · synced' }, retirement: { name: 'Retirement', mono: 'RT', src: 'CSV import · through 2 Dec' } };
+    const ACC = { brokerage: { name: 'Brokerage', mono: 'BR', src: 'Read-only connection · synced' }, retirement: { name: 'Retirement', mono: 'RT', src: 'CSV import · confirmed through Wed 2 Dec' } };
     // same logo map as Main and ContributionField
     const LOGO = {
       AAPL: { src: '/_blob/2fa0c8e6b77e5241953af3ab885aa4c4', pad: '20%' },
@@ -302,12 +363,13 @@ class Component extends DCLogic {
       id: 'thm-' + id, label: id === 'auto' ? label + (pref === 'auto' ? ' (now ' + themeName + ')' : '') : label,
       on: String(pref === id), tab: pref === id ? 0 : -1, isLight: id === 'light', isDark: id === 'dark', isAuto: id === 'auto',
       bg: pref === id ? 'var(--p-0e1013)' : 'transparent', fg: pref === id ? 'var(--p-f2f3ef)' : 'var(--p-5b616b)',
-      pick: () => this.setState({ themePref: id }),
+      pick: () => this.pickTheme(id),
     }));
-    const onThemeKey = this.radioKey(TH.map(t => t[0]), pref, id => this.setState({ themePref: id }), 'thm-');
+    const onThemeKey = this.radioKey(TH.map(t => t[0]), pref, id => this.pickTheme(id), 'thm-');
 
     // ---- formatting
-    const hide = st.hidden;
+    const hide = !!st.hidden;
+    const mq = s => hide ? '•••' : s; // B2: quantities give the euro values away, so they mask with them
     const eur = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
     const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
     const money = (c, signed) => hide ? '€ ••••••' : (c < 0 ? '−' : signed && c > 0 ? '+' : '') + eur.format(Math.abs(c) / 100);
@@ -342,7 +404,7 @@ class Component extends DCLogic {
 
     // ---- scope control
     const SC = ['all', 'brokerage', 'retirement'];
-    const pickScope = id => this.setState({ scope: id, open: null, hl: null });
+    const pickScope = id => this.setScope(id);
     const scopes = SC.map(id => ({
       id: 'scope-' + id, label: id === 'all' ? 'All accounts' : ACC[id].name, mono: id === 'all' ? 'ALL' : ACC[id].mono,
       on: String(st.scope === id), tab: st.scope === id ? 0 : -1, pick: () => pickScope(id),
@@ -375,7 +437,7 @@ class Component extends DCLogic {
     const KEY = { name: p => p.t, value: p => p.v[2], day: p => p.v[2] - p.v[1], since: p => p.v[2] - p.v[0], weight: p => p.v[2], qty: p => p.units, price: p => CLOSE['2 Dec'][p.t] };
     const shown = list.filter(p => (st.kind === 'all' || INS[p.t][2] === st.kind) && (!q || p.t.toLowerCase().includes(q) || INS[p.t][0].toLowerCase().includes(q)))
       .sort((a, b) => { const ka = KEY[st.sort](a), kb = KEY[st.sort](b); return (ka < kb ? -1 : ka > kb ? 1 : 0) * st.dir; });
-    const COLS = [['name', 'Holding', ''], ['qty', 'Quantity', 'c-qty cell-r'], ['price', 'Price · day', 'c-price cell-r'], ['value', 'Value', 'cell-r'], ['weight', 'Weight', 'c-weight cell-r'], ['day', 'Day', 'cell-r'], ['since', 'Since 30 Nov', 'c-since cell-r']];
+    const COLS = [['name', 'Holding', 'c-hold'], ['qty', 'Quantity', 'c-qty cell-r'], ['price', 'Price · day', 'c-price cell-r'], ['value', 'Value', 'cell-r'], ['weight', 'Weight', 'c-weight cell-r'], ['day', 'Market · 2 Dec', 'cell-r'], ['since', 'Since 30 Nov', 'c-since cell-r']];
     const cols = COLS.map(([k, label, cls]) => {
       const on = st.sort === k;
       return { label, cls, sort: on ? (st.dir > 0 ? 'ascending' : 'descending') : 'none', arrow: on ? (st.dir > 0 ? '↑' : '↓') : '', fw: on ? 600 : 500, fg: on ? 'var(--p-0e1013)' : 'var(--p-5b616b)',
@@ -388,17 +450,17 @@ class Component extends DCLogic {
       const dots = cl.map((c, i) => ({ x: 12 + i * 108, y: (8 + (1 - (c - lo) / span) * 48).toFixed(1), label: DAYS[i], price: usd.format(c / 100) }));
       return {
         t: p.t, n: INS[p.t][0], isEtf: INS[p.t][2] === 'etf', isCash: false, notCash: true, cursor: 'pointer',
-        hasLogo: !!LOGO[p.t], noLogo: !LOGO[p.t], logo: LOGO[p.t] ? LOGO[p.t].src : '', lpad: LOGO[p.t] ? LOGO[p.t].pad : '0', fit: LOGO[p.t] && LOGO[p.t].pad !== '0' ? 'contain' : 'cover', mono: p.t[0], chipBg: '#FFFFFF',
+        hasLogo: !!LOGO[p.t], noLogo: !LOGO[p.t], logo: LOGO[p.t] ? LOGO[p.t].src : '', lpad: LOGO[p.t] ? LOGO[p.t].pad : '0', fit: LOGO[p.t] && LOGO[p.t].pad !== '0' ? 'contain' : 'cover', mono: p.t[0], chipBg: '#FFFFFF', chipFg: '#0E1013',
         tiles: p.split.map(x => ({ mono: ACC[x.a].mono, name: ACC[x.a].name })),
-        qty: qtyFmt(p.units), price: usd.format(c2 / 100), pMove: arrow(mv) + pct(mv, true), pColor: tone(mv),
+        qty: mq(qtyFmt(p.units)), price: usd.format(c2 / 100), pMove: arrow(mv) + pct(mv, true), pColor: tone(mv),
         value: money(p.v[2]), w: pctW(p.v[2] / total), wBar: Math.min(100, p.v[2] / total * 300).toFixed(1) + '%',
-        day: money(d, true), dColor: tone(d), since: money(s, true), sincePct: arrow(s) + pct(s / p.v[0], true), sColor: tone(s),
+        day: arrow(d) + money(d, true), dColor: tone(d), since: arrow(s) + money(s, true), sincePct: arrow(s) + pct(s / p.v[0], true), sColor: tone(s),
         bg: st.hl === p.t ? 'var(--p-f7f8f5)' : 'transparent',
         enter: () => this.setState({ hl: p.t }), leave: () => this.setState({ hl: null }),
         open, openStr: String(open), chev: open ? 'rotate(90deg)' : 'none', panelId: 'panel-' + p.t, panelLabel: INS[p.t][0] + ' details',
         toggle: () => this.setState({ open: open ? null : p.t, basis: null }),
-        split: p.split.map(x => ({ mono: ACC[x.a].mono, name: ACC[x.a].name, qty: qtyFmt(x.u) + ' sh', value: money(x.v) })),
-        formula: hide ? qtyFmt(p.units) + ' × ' + usd.format(c2 / 100) + ' × 0.80 = € ••••••' : qtyFmt(p.units) + ' × ' + usd.format(c2 / 100) + ' × 0.80 = ' + money(p.v[2]),
+        split: p.split.map(x => ({ mono: ACC[x.a].mono, name: ACC[x.a].name, qty: mq(qtyFmt(x.u)) + ' sh', value: money(x.v) })),
+        formula: hide ? 'quantity × ' + usd.format(c2 / 100) + ' × 0.80' : qtyFmt(p.units) + ' × ' + usd.format(c2 / 100) + ' × 0.80 = ' + money(p.v[2]),
         listing: INS[p.t][1] + (INS[p.t][2] === 'etf' ? ' · exchange-traded fund' : ' · stock'),
         pts: dots.map(o => o.x + ',' + o.y).join(' '), dots, d0: dots[0], d1: dots[1], d2: dots[2],
         pathAria: p.t + ' closed at ' + dots.map(o => o.price + ' on ' + o.label).join(', '),
@@ -408,7 +470,7 @@ class Component extends DCLogic {
     const cashShown = st.kind === 'all' && (!q || 'cash eur euro'.includes(q));
     if (cashShown) rows.push({
       t: 'EUR', n: 'Euro cash', isEtf: false, isCash: true, notCash: false, cursor: 'default',
-      hasLogo: false, noLogo: true, logo: '', lpad: '0', fit: 'cover', mono: '€', chipBg: 'var(--p-f2f3ef)', tiles: ids.map(a => ({ mono: ACC[a].mono, name: ACC[a].name + ' ' + money(CASH[a]) })),
+      hasLogo: false, noLogo: true, logo: '', lpad: '0', fit: 'cover', mono: '€', chipBg: 'var(--p-f2f3ef)', chipFg: 'var(--p-0e1013)', tiles: ids.map(a => ({ mono: ACC[a].mono, name: ACC[a].name + ' ' + money(CASH[a]) })),
       qty: '', price: '', pMove: '', pColor: 'var(--p-5b616b)', value: money(cash), w: pctW(cash / total), wBar: Math.max(0, Math.min(100, cash / total * 300)).toFixed(1) + '%',
       day: money(0), dColor: 'var(--p-5b616b)', since: '—', sincePct: 'not a gain', sColor: 'var(--p-5b616b)',
       bg: st.hl === 'EUR' ? 'var(--p-f7f8f5)' : 'transparent', enter: () => this.setState({ hl: 'EUR' }), leave: () => this.setState({ hl: null }),
@@ -421,20 +483,21 @@ class Component extends DCLogic {
     return {
       session: this.props.session === 'sample' ? 'sample' : 'signed-in', isSample: this.props.session === 'sample',
       themeName, themes, onThemeKey,
-      hiddenStr: String(hide), privacyLabel: hide ? 'Show' : 'Hide', togglePrivacy: () => this.setState({ hidden: !hide }),
+      hiddenStr: String(hide), privacyLabel: hide ? 'Show' : 'Hide', privacyAria: hide ? 'Show balances' : 'Hide balances', togglePrivacy: () => this.setHidden(!hide),
+      nav: this.navHrefs(),
       scopeName: st.scope === 'all' ? 'All accounts' : ACC[st.scope].name, scopes,
       onScopeKey: this.radioKey(SC, st.scope, pickScope, 'scope-'),
       totalText: money(total), posCount: list.length,
       investedText: money(invested), investedShare: pctW(invested / total),
       cashText: money(cash), cashNote: ids.length > 1 ? ids.map(a => ACC[a].mono + ' ' + money(CASH[a])).join(' · ') : (cash < 0 ? 'Below zero in this account' : 'Held in euros'),
-      dayText: money(dayAll, true), dayColor: tone(dayAll), dayNote: arrow(dayAll) + pct(r2, true) + (ids.includes('brokerage') ? ' · deposit not counted' : ' · no money moved'),
-      sinceText: money(sinceAll, true), sinceColor: tone(sinceAll), sinceNote: arrow(twr) + pct(twr, true) + ' · time-weighted',
+      dayText: arrow(dayAll) + money(dayAll, true), dayColor: tone(dayAll), dayNote: 'Return ' + arrow(r2) + pct(r2, true) + (ids.includes('brokerage') ? ' · the deposit isn’t counted' : ' · no money moved'),
+      sinceText: arrow(sinceAll) + money(sinceAll, true), sinceColor: tone(sinceAll), sinceNote: 'Return ' + arrow(twr) + pct(twr, true) + ' · time-weighted',
       mix, mixKey, facts,
       kinds, onKindKey: this.radioKey(KINDS.map(k => k[0]), st.kind, pickKind, 'kind-'),
       q: st.q, onQ: e => this.setState({ q: e.target.value }),
       cols, rows, empty: rows.length === 0, rowCount: rows.length + 2,
       footLabel: filtered ? 'Shown' : 'Total', footValue: money(shownVal), footW: pctW(shownVal / total),
-      footDay: money(shownDay, true), footDayColor: tone(shownDay), footSince: money(shownSince, true), footSinceColor: tone(shownSince),
+      footDay: arrow(shownDay) + money(shownDay, true), footDayColor: tone(shownDay), footSince: arrow(shownSince) + money(shownSince, true), footSinceColor: tone(shownSince),
       sources: ids.map(a => ({ mono: ACC[a].mono, name: ACC[a].name, src: ACC[a].src })),
     };
   }

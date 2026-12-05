@@ -13,8 +13,8 @@
 <style>
 body{margin:0;background:#F2F3EF}
 body:has(.nf[data-theme="dark"]){background:#0E1013;color-scheme:dark}
-.nf{--p-0a7a52:#0A7A52;--p-0e1013:#0E1013;--p-3d424a:#3D424A;--p-5b616b:#5B616B;--p-b8300a:#B8300A;--p-e3e5df:#E3E5DF;--p-eef0ea:#EEF0EA;--p-f2f3ef:#F2F3EF;--p-f7f8f5:#F7F8F5;--p-ffffff:#FFFFFF;--p-glass86:rgba(242,243,239,.86);--p-edge:#858B94;--p-track:#C9CCC4;--p-errbg:#FBEDE8}
-.nf[data-theme="dark"]{--p-0a7a52:#3ECF8E;--p-0e1013:#F4F5F1;--p-3d424a:#D5D8DD;--p-5b616b:#A9AEB6;--p-b8300a:#FF5E45;--p-e3e5df:#2A2E35;--p-eef0ea:#23272E;--p-f2f3ef:#0E1013;--p-f7f8f5:#1C1F25;--p-ffffff:#16191E;--p-glass86:rgba(14,16,19,.86);--p-edge:#6B717B;--p-track:#4A515C;--p-errbg:#2A1714}
+.nf{--p-0a7a52:#0A7A52;--p-0e1013:#0E1013;--p-3d424a:#3D424A;--p-5b616b:#5B616B;--p-b8300a:#B8300A;--p-e3e5df:#E3E5DF;--p-eef0ea:#EEF0EA;--p-f2f3ef:#F2F3EF;--p-f7f8f5:#F7F8F5;--p-ffffff:#FFFFFF;--p-glass86:rgba(242,243,239,.86);--p-edge:#858B94;--p-track:#858B94;--p-errbg:#FBEDE8}
+.nf[data-theme="dark"]{--p-0a7a52:#3ECF8E;--p-0e1013:#F4F5F1;--p-3d424a:#D5D8DD;--p-5b616b:#A9AEB6;--p-b8300a:#FF5E45;--p-e3e5df:#2A2E35;--p-eef0ea:#23272E;--p-f2f3ef:#0E1013;--p-f7f8f5:#1C1F25;--p-ffffff:#16191E;--p-glass86:rgba(14,16,19,.86);--p-edge:#6B717B;--p-track:#6B717B;--p-errbg:#2A1714}
 a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
 .nf button,.nf input,.nf select{font:inherit;color:inherit}
 .nf button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
@@ -39,8 +39,18 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
 .nf .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:14px 0;border-top:1px solid var(--p-eef0ea)}
 .nf .row:first-child{border-top:0}
 .nf .ngrid{display:grid;grid-template-columns:minmax(0,1fr) 88px 88px;gap:0 8px;align-items:center}
+.nf .skip{position:absolute;left:-9999px;top:8px;z-index:60}.nf .skip:focus{left:16px;height:44px;padding:0 16px;display:inline-flex;align-items:center;border-radius:12px;background:var(--p-0e1013);color:var(--p-f2f3ef);font-weight:600;text-decoration:none}
+.nf .pnav{scrollbar-width:none}.nf .pnav::-webkit-scrollbar{display:none}
 @media (max-width: 860px){
+.nf .pnav a{min-height:44px !important;box-sizing:border-box;display:flex !important;align-items:center}
+.nf .side{scrollbar-width:none}.nf .side::-webkit-scrollbar{display:none}
 .nf header{position:static !important}
+.nf .hdr{gap:12px !important}
+.nf .hsp{flex-basis:0 !important}
+.nf .pnav{order:10;flex-wrap:nowrap !important;overflow-x:auto;width:100%}
+.nf .pnav a{flex:none}
+.nf .hthm{display:none !important}
+.nf .hctl{gap:8px !important}
 .nf .wrap{padding-left:16px !important;padding-right:16px !important}
 .nf .card{padding-left:16px !important;padding-right:16px !important}
 .nf .layout{grid-template-columns:minmax(0,1fr) !important}
@@ -52,29 +62,33 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
 .nf .ngrid{grid-template-columns:minmax(0,1fr) 64px 64px}
 .nf .two{grid-template-columns:minmax(0,1fr) !important}
 }
+@media (min-width: 861px){.nf header > .wrap{justify-content:flex-end}} /* a wrapped header row keeps Hide, theme, bell and avatar on the right, as on Today */
+@media (max-width: 420px){.nf .wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media (prefers-reduced-motion: reduce){.nf *{animation-duration:1ms !important;transition-duration:1ms !important}}
 </style>
 </helmet>
 <div class="nf" data-theme="{{themeName}}" style="min-height: 100vh; background: var(--p-f2f3ef); color: var(--p-0e1013); font-family: Geist, Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
 
   <header style="position: sticky; top: 0; z-index: 20; background: var(--p-glass86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--p-e3e5df)">
-    <div class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
-      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--p-0e1013)">
+    <a href="#main" class="skip">Skip to content</a>
+    <div class="wrap hdr" style="max-width: 1280px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+      <a href="{{hrefToday}}" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--p-0e1013)">
         <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" style="fill: var(--p-0e1013)"></rect><path d="M8 19V10.5c1.6-2.3 3.4-1.6 5.6.8l4.8 6.6c1.8 2.2 3 1.5 3-1.1V9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--p-f2f3ef)"></path></svg>
-        <span style="font-weight: 650; font-size: 16px; letter-spacing: -0.02em">Nestfolio</span>
+        <span class="wordmark" style="font-weight: 650; font-size: 16px; letter-spacing: -0.02em">Nestfolio</span>
       </a>
-      <nav aria-label="Primary" style="display: flex; gap: 2px; flex-wrap: wrap">
-        <a href="Main.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Today</a>
-        <a href="Holdings.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Holdings</a>
-        <a href="Activity.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Activity</a>
-        <a href="Accounts.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Accounts</a>
-        <a href="Performance.dc.html" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Performance</a>
+      <nav aria-label="Primary" class="pnav" style="display: flex; gap: 2px; flex-wrap: wrap">
+        <a href="{{hrefToday}}" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Today</a>
+        <a href="{{hrefHoldings}}" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Holdings</a>
+        <a href="{{hrefActivity}}" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Activity</a>
+        <a href="{{hrefAccounts}}" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Accounts</a>
+        <a href="{{hrefPerformance}}" style="padding: 8px 12px; border-radius: 10px; color: var(--p-5b616b); font-weight: 520; text-decoration: none">Performance</a>
       </nav>
-      <div style="flex: 1 1 20px"></div>
-      <button onClick="{{togglePrivacy}}" aria-pressed="{{hiddenStr}}" aria-label="Hide balances" style="height: 40px; padding: 0 12px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: flex; align-items: center; gap: 8px; font-weight: 540">
+      <div class="hsp" style="flex: 1 1 20px"></div>
+      <div class="hctl" style="display: flex; align-items: center; gap: 20px">
+      <button onClick="{{togglePrivacy}}" aria-label="{{privacyAria}}" style="height: 40px; padding: 0 12px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); display: flex; align-items: center; gap: 8px; font-weight: 540">
         <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z" fill="none" stroke="currentColor" stroke-width="1.6"></path><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle></svg>{{privacyLabel}}
       </button>
-      <div role="radiogroup" aria-label="Colour theme" onKeyDown="{{onThemeKey}}" style="display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df)">
+      <div role="radiogroup" aria-label="Colour theme" class="hthm" onKeyDown="{{onThemeKey}}" style="display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df)">
         <sc-for list="{{themes}}" as="m" hint-placeholder-count="3">
           <button id="{{m.id}}" class="thm" role="radio" aria-checked="{{m.on}}" aria-label="{{m.label}}" title="{{m.label}}" tabIndex="{{m.tab}}" onClick="{{m.pick}}" style="width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: {{m.bg}}; color: {{m.fg}}">
             <sc-if value="{{m.isLight}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></sc-if>
@@ -83,11 +97,12 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
           </button>
         </sc-for>
       </div>
-      <dc-import name="AccountMenu" session="signed-in" theme="{{themeName}}" hide="{{hiddenStr}}" photo="{{photo}}" initials="{{initials}}" hint-size="140px,40px"></dc-import>
+      <dc-import name="AccountMenu" session="signed-in" theme="{{themeName}}" hide="{{hiddenStr}}" photo="{{photo}}" initials="{{initials}}" accounts="{{acctCount}}" hint-size="140px,40px"></dc-import>
+      </div>
     </div>
   </header>
 
-  <main class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 28px 32px 72px; display: grid; gap: 24px">
+  <main id="main" tabIndex="-1" class="wrap" style="outline: none; max-width: 1280px; margin: 0 auto; padding: 28px 32px 72px; display: grid; gap: 24px">
 
     <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between">
       <div style="min-width: 0">
@@ -215,12 +230,24 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
               </div>
               <button class="ghost" onClick="{{addPasskey}}" disabled="{{pkBusy}}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-weight: 560; display: inline-flex; align-items: center; gap: 8px; opacity: {{pkBtnOp}}"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>Add a passkey</button>
             </div>
-            <ul style="list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 8px">
+            <ul id="pk-list" tabIndex="-1" aria-label="Passkeys" style="list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 8px; outline: none">
               <sc-for list="{{passkeys}}" as="k" hint-placeholder-count="1">
-                <li style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: var(--p-f7f8f5); box-shadow: inset 0 0 0 1px var(--p-e3e5df); flex-wrap: wrap">
+                <li style="display: grid; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--p-f7f8f5); box-shadow: inset 0 0 0 1px var(--p-e3e5df)">
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
                   <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: var(--p-ffffff); box-shadow: inset 0 0 0 1px var(--p-e3e5df); display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 20 20"><circle cx="7" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10.6 10h6.4M14.5 10v2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></span>
                   <span style="flex: 1; min-width: 160px; display: grid; gap: 1px"><b style="font-weight: 580">{{k.name}}</b><span style="font-size: 12.5px; color: var(--p-5b616b)">{{k.note}}</span></span>
-                  <button class="ghost" onClick="{{k.remove}}" disabled="{{k.only}}" title="{{k.removeTitle}}" aria-label="{{k.removeLabel}}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 560; color: {{k.removeColor}}; cursor: {{k.removeCursor}}">Remove</button>
+                  <button id="{{k.rmId}}" class="ghost" onClick="{{k.remove}}" disabled="{{k.only}}" aria-expanded="{{k.confirmingStr}}" title="{{k.removeTitle}}" aria-label="{{k.removeLabel}}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 560; color: {{k.removeColor}}; cursor: {{k.removeCursor}}">Remove</button>
+                </div>
+                <sc-if value="{{k.confirming}}" hint-placeholder-val="{{ false }}">
+                  <div role="alertdialog" aria-labelledby="{{k.cId}}" aria-describedby="{{k.cBodyId}}" style="padding: 14px; border-radius: 12px; background: var(--p-ffffff); box-shadow: inset 0 0 0 1px var(--p-e3e5df); display: grid; gap: 10px">
+                    <b id="{{k.cId}}" tabIndex="-1" style="font-weight: 600; outline: none">{{k.confirmTitle}}</b>
+                    <p id="{{k.cBodyId}}" style="margin: 0; font-size: 13px; color: var(--p-3d424a)">{{k.confirmBody}}</p>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                      <button class="ghost" onClick="{{k.cancel}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-weight: 600">Cancel</button>
+                      <button onClick="{{k.doRemove}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--p-b8300a); color: var(--p-f2f3ef); font-weight: 600; display: inline-flex; align-items: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Remove passkey</button>
+                    </div>
+                  </div>
+                </sc-if>
                 </li>
               </sc-for>
               <sc-if value="{{pkWaiting}}" hint-placeholder-val="{{ false }}">
@@ -243,7 +270,7 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
                 <b style="font-weight: 580">Signed-in devices</b>
                 <p style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">Only this device is signed in.</p>
               </div>
-              <span style="font-size: 13px; color: var(--p-5b616b); display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: var(--p-0a7a52)"></span>This device · now</span>
+              <span style="font-size: 13px; color: var(--p-3d424a); display: inline-flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; color: var(--p-0e1013)"><path d="m3 8.4 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>This device · now</span>
             </div>
           </div>
         </section>
@@ -273,7 +300,7 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
                 </div>
                 <div style="display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--p-eef0ea)">
                   <span role="status" class="num" style="flex: 1; min-width: 200px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: {{a.stateColor}}">
-                    <span aria-hidden="true" style="width: 10px; height: 10px; box-sizing: border-box; border-radius: 5px; background: {{a.dotBg}}; border: {{a.dotBorder}}"></span>{{a.state}}
+                    <sc-if value="{{a.ok}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; color: var(--p-0e1013)"><path d="m3 8.4 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{a.notOk}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 10px; height: 10px; margin: 0 2px; box-sizing: border-box; border-radius: 5px; border: {{a.dotBorder}}"></span></sc-if>{{a.state}}
                   </span>
                   <sc-if value="{{a.showActions}}" hint-placeholder-val="{{ true }}">
                     <button class="ghost" onClick="{{a.sync}}" disabled="{{a.busy}}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-size: 13px; font-weight: 560; opacity: {{a.busyOp}}">{{a.syncLabel}}</button>
@@ -360,17 +387,17 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
               <button class="sw" role="switch" aria-checked="{{hideOpenStr}}" aria-labelledby="lbl-hideopen" onClick="{{toggleHideOpen}}"><span class="track"><span class="knob"></span></span></button>
             </div>
             <div class="row">
-              <div style="min-width: 0"><b style="font-weight: 580">Open on</b><p style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">The page and account you land on after signing in.</p></div>
+              <div style="min-width: 0"><b style="font-weight: 580">Start page</b><p style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">Where Nestfolio opens on a new device or a new session. After a sign-in prompt you go back to the page you were on.</p></div>
               <div style="display: flex; gap: 8px; flex-wrap: wrap">
-                <select class="field" value="{{openPage}}" onChange="{{onOpenPage}}" aria-label="Page" style="width: 160px; padding: 0 10px"><sc-for list="{{pages}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.l}}</option></sc-for></select>
-                <select class="field" value="{{openAcct}}" onChange="{{onOpenAcct}}" aria-label="Account" style="width: 160px; padding: 0 10px"><sc-for list="{{acctOpts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select>
+                <select class="field" value="{{openPage}}" onChange="{{onOpenPage}}" aria-label="Start page" style="width: 160px; padding: 0 10px"><sc-for list="{{pages}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.l}}</option></sc-for></select>
+                <select class="field" value="{{openAcct}}" onChange="{{onOpenAcct}}" aria-label="Start page account" style="width: 160px; padding: 0 10px"><sc-for list="{{acctOpts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select>
               </div>
             </div>
             <div class="row">
-              <div style="min-width: 0"><b id="lbl-fmt" style="font-weight: 580">Number format</b><p class="num" style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">Your total reads <b style="color: var(--p-0e1013); font-weight: 600">{{fmtPreview}}</b></p></div>
+              <div style="min-width: 0"><b id="lbl-fmt" style="font-weight: 580">Number format</b><p class="num" style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">Your total reads <b class="num" style="color: var(--p-0e1013); font-weight: 600">{{fmtPreview}}</b></p></div>
               <div role="radiogroup" aria-labelledby="lbl-fmt" onKeyDown="{{onFmtKey}}" style="display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: var(--p-ffffff); box-shadow: 0 0 0 1px var(--p-e3e5df); justify-self: start; flex-wrap: wrap">
                 <sc-for list="{{fmts}}" as="f" hint-placeholder-count="3">
-                  <button id="{{f.id}}" class="seg-btn num" role="radio" aria-checked="{{f.on}}" tabIndex="{{f.tab}}" onClick="{{f.pick}}" style="height: 36px; padding: 0 12px; border-radius: 8px; font-weight: 560; white-space: nowrap; background: {{f.bg}}; color: {{f.fg}}">{{f.label}}</button>
+                  <button id="{{f.id}}" class="seg-btn num" role="radio" aria-checked="{{f.on}}" tabIndex="{{f.tab}}" aria-label="{{f.aria}}" onClick="{{f.pick}}" style="height: 36px; padding: 0 12px; border-radius: 8px; font-weight: 560; white-space: nowrap; background: {{f.bg}}; color: {{f.fg}}">{{f.label}}</button>
                 </sc-for>
               </div>
             </div>
@@ -409,7 +436,7 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
             <div style="display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap">
               <div style="min-width: 0">
                 <b style="font-weight: 600">Delete this workspace</b>
-                <p style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">Removes both accounts, every close and import. This can't be undone. Export first if you want a copy.</p>
+                <p style="margin: 2px 0 0; font-size: 13px; color: var(--p-5b616b)">Removes both accounts, every close and import, and signs you out. This can't be undone. Export first if you want a copy.</p>
               </div>
               <sc-if value="{{delIdle}}" hint-placeholder-val="{{ true }}">
                 <button class="ghost" onClick="{{askDelete}}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-weight: 600; color: var(--p-b8300a)">Delete workspace…</button>
@@ -424,16 +451,17 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
                 </label>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap">
                   <button class="ghost" onClick="{{cancelDelete}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--p-e3e5df); font-weight: 600">Cancel</button>
-                  <button onClick="{{doDelete}}" aria-disabled="{{delBlockedStr}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; background: {{delBg}}; color: {{delFg}}; font-weight: 600; cursor: {{delCursor}}">Delete for good</button>
+                  <sc-if value="{{delMatch}}" hint-placeholder-val="{{ false }}">
+                    <a href="SignInDeleted.dc.html" onClick="{{doDelete}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--p-b8300a); color: var(--p-f2f3ef); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; text-decoration: none"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Delete for good</a>
+                  </sc-if>
+                  <sc-if value="{{delNoMatch}}" hint-placeholder-val="{{ true }}">
+                    <button aria-disabled="true" style="min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--p-eef0ea); color: var(--p-5b616b); font-weight: 600; cursor: not-allowed">Delete for good</button>
+                  </sc-if>
                 </div>
               </div>
             </sc-if>
             <sc-if value="{{delDone}}" hint-placeholder-val="{{ false }}">
-              <div role="alert" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; background: var(--p-errbg); color: var(--p-0e1013)">
-                <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; color: var(--p-b8300a)"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10 6v4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path><circle cx="10" cy="13.6" r="1" fill="currentColor"></circle></svg>
-                <span style="flex: 1; min-width: 200px; font-size: 13.5px">Workspace deleted. You've been signed out on this device.</span>
-                <a href="SignIn.dc.html" style="min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--p-0e1013); color: var(--p-f2f3ef); display: inline-flex; align-items: center; font-weight: 600; text-decoration: none">Go to sign in</a>
-              </div>
+              <p role="status" style="margin: 0; padding-top: 12px; border-top: 1px solid var(--p-eef0ea); font-size: 13.5px; color: var(--p-3d424a)">Workspace deleted. <a href="SignInDeleted.dc.html" style="font-weight: 600">Go to sign in</a></p>
             </sc-if>
           </div>
         </section>
@@ -443,7 +471,7 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
   </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light"},"$preview":{"width":1440,"height":2960}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light"},"$preview":{"width":1440,"height":3140}}'>
 class Component extends DCLogic {
   constructor(p) {
     super(p);
@@ -452,7 +480,7 @@ class Component extends DCLogic {
       themePref: null, sysDark: false, hidden: false, sec: 'profile',
       name: '', photo: null, photoBusy: false, photoErr: null, wsName: 'Private workspace', tz: 'Europe/Amsterdam',
       emailOpen: false, emailSent: false, newEmail: '', newEmailTried: false,
-      passkeys: [{ id: 'pk1', name: 'Passkey on this device', note: 'Created with the workspace · used to sign in today' }], pkWaiting: false, pkN: 1,
+      passkeys: [{ id: 'pk1', name: 'Passkey on this device', note: 'Created with the workspace · used to sign in today' }], pkWaiting: false, pkN: 1, pkConfirm: null, savedInitials: null,
       codeOn: true,
       accts: { brokerage: 'ok', retirement: 'ok' }, confirm: null,
       notify: {
@@ -467,6 +495,23 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     try { const ph = localStorage.getItem('nestfolio.avatar'); if (ph && ph.indexOf('data:image/') === 0) this.setState({ photo: ph }); } catch (e) {}
+    // S1 · shared state: theme and Hide for this tab (sessionStorage), hide-on-open and initials for this browser (localStorage)
+    this.readShared = initial => {
+      const patch = {};
+      let hideOpen = null, hidden = null;
+      try { const v = localStorage.getItem('nestfolio.hideOnOpen'); if (v === '1' || v === '0') { hideOpen = v === '1'; patch.hideOpen = hideOpen; } } catch (e) {}
+      try { const v = sessionStorage.getItem('nestfolio.hidden'); if (v === '1' || v === '0') hidden = v === '1'; } catch (e) {}
+      // Hide for this tab wins; only a fresh tab falls back to "hide when Nestfolio opens"
+      if (hidden !== null) patch.hidden = hidden; else if (initial) patch.hidden = hideOpen === true;
+      try { const ini = localStorage.getItem('nestfolio.initials'); patch.savedInitials = ini && /^[A-Za-z\u00C0-\u024F]{1,2}$/.test(ini) ? ini.toUpperCase() : null; } catch (e) {}
+      if (!(this.props && this.props.theme === 'dark')) {
+        try { const t = sessionStorage.getItem('nestfolio.theme'); if (['light', 'dark', 'auto'].includes(t)) patch.themePref = t; } catch (e) {}
+      }
+      this.setState(patch);
+    };
+    this.readShared(true);
+    this.onSync = () => this.readShared(false);
+    if (typeof window !== 'undefined' && window.addEventListener) { window.addEventListener('storage', this.onSync); window.addEventListener('nestfolio-sync', this.onSync); }
     if (typeof matchMedia === 'function') {
       this.mq = matchMedia('(prefers-color-scheme: dark)');
       this.onScheme = e => this.setState({ sysDark: e.matches });
@@ -477,6 +522,11 @@ class Component extends DCLogic {
   componentWillUnmount() {
     if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onScheme);
     this.timers.forEach(t => clearTimeout(t));
+    if (typeof window !== 'undefined' && window.removeEventListener) { window.removeEventListener('storage', this.onSync); window.removeEventListener('nestfolio-sync', this.onSync); }
+  }
+  nfPut(store, key, value) {
+    try { store.setItem(key, value); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('nestfolio-sync', { detail: { key } })); } catch (e) {}
   }
   later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
   focus(id) { setTimeout(() => { const el = document.getElementById(id); if (el) el.focus(); }, 0); }
@@ -490,7 +540,9 @@ class Component extends DCLogic {
     };
   }
   storePhoto(url) {
-    try { if (url) localStorage.setItem('nestfolio.avatar', url); else localStorage.removeItem('nestfolio.avatar'); } catch (e) {}
+    if (url) { this.nfPut(localStorage, 'nestfolio.avatar', url); return; }
+    try { localStorage.removeItem('nestfolio.avatar'); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('nestfolio-sync', { detail: { key: 'nestfolio.avatar' } })); } catch (e) {}
   }
   pickPhoto(e) {
     const input = e && e.target;
@@ -533,9 +585,9 @@ class Component extends DCLogic {
 
     // ---- theme (header switch and the Display setting share one choice)
     const TH = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Match system']];
-    const pref = st.themePref || (['light', 'dark', 'auto'].includes(this.props.theme) ? this.props.theme : 'light');
+    const pref = this.props.theme === 'dark' ? 'dark' : (st.themePref || (['light', 'dark', 'auto'].includes(this.props.theme) ? this.props.theme : 'light'));
     const themeName = pref === 'auto' ? (st.sysDark ? 'dark' : 'light') : pref;
-    const pickTheme = id => this.save({ themePref: id }, 'colour theme');
+    const pickTheme = id => { this.save({ themePref: id }, 'colour theme'); try { this.nfPut(sessionStorage, 'nestfolio.theme', id); } catch (e) {} };
     const themes = TH.map(([id, label]) => ({
       id: 'thm-' + id, label: id === 'auto' ? label + (pref === 'auto' ? ' (now ' + themeName + ')' : '') : label,
       on: String(pref === id), tab: pref === id ? 0 : -1, isLight: id === 'light', isDark: id === 'dark', isAuto: id === 'auto',
@@ -551,9 +603,10 @@ class Component extends DCLogic {
     // ---- money (fixtures.js, portfolio scenario, cents at the Wed 2 Dec close)
     const hide = st.hidden;
     const FMT = {
-      en: { label: '€77,928.40', loc: 'en-IE' },
-      de: { label: '€ 77.928,40', loc: 'de-DE' },
-      fr: { label: '77 928,40 €', loc: 'fr-FR' },
+      // neutral samples, so the options never show (or leak) the real total; the preview line below carries it, masked by Hide
+      en: { label: '€1,234.56', aria: '€1,234.56, comma thousands and point decimals', loc: 'en-IE' },
+      de: { label: '€ 1.234,56', aria: '€ 1.234,56, point thousands and comma decimals', loc: 'de-DE' },
+      fr: { label: '1 234,56 €', aria: '1 234,56 €, space thousands and comma decimals', loc: 'fr-FR' },
     };
     const fmtMoney = (c, key) => {
       const v = (Math.abs(c) / 100);
@@ -587,7 +640,8 @@ class Component extends DCLogic {
 
     // ---- profile
     const nm = (st.name || '').trim();
-    const initials = nm ? nm.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') : 'Y';
+    const initialsOf = v => v ? v.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') : '';
+    const initials = nm ? initialsOf(nm) : (st.savedInitials || 'Y');
     const ws = (st.wsName || '').trim();
     const TZ = [
       ['Europe/Amsterdam', 'Amsterdam (CET)', '22:00'], ['Europe/Lisbon', 'Lisbon (WET)', '21:00'],
@@ -600,14 +654,25 @@ class Component extends DCLogic {
 
     // ---- security
     const pks = st.passkeys;
-    const passkeys = pks.map(k => ({
-      name: k.name, note: k.note, only: pks.length === 1 && !st.codeOn,
-      removeLabel: 'Remove ' + k.name,
-      removeTitle: pks.length === 1 && !st.codeOn ? 'Your only way to sign in. Turn on emailed codes or add another passkey first.' : 'Remove this passkey',
-      removeColor: pks.length === 1 && !st.codeOn ? 'var(--p-5b616b)' : 'var(--p-b8300a)',
-      removeCursor: pks.length === 1 && !st.codeOn ? 'not-allowed' : 'pointer',
-      remove: () => { if (pks.length === 1 && !st.codeOn) return; this.save({ passkeys: pks.filter(x => x.id !== k.id) }, 'passkey removed'); },
-    }));
+    const passkeys = pks.map(k => {
+      const locked = pks.length === 1 && !st.codeOn;
+      const others = pks.length - 1;
+      return {
+        name: k.name, note: k.note, only: locked, rmId: 'pk-rm-' + k.id,
+        removeLabel: 'Remove ' + k.name,
+        removeTitle: locked ? 'Your only way to sign in. Turn on emailed codes or add another passkey first.' : 'Remove this passkey',
+        removeColor: locked ? 'var(--p-5b616b)' : 'var(--p-b8300a)',
+        removeCursor: locked ? 'not-allowed' : 'pointer',
+        confirming: st.pkConfirm === k.id, confirmingStr: String(st.pkConfirm === k.id), cId: 'pk-c-' + k.id, cBodyId: 'pk-cb-' + k.id,
+        confirmTitle: 'Remove \u2018' + k.name + '\u2019?',
+        confirmBody: others === 0
+          ? 'You\u2019ll sign in with an emailed code until you add another.'
+          : 'You\u2019ll still sign in with ' + (others === 1 ? 'your other passkey' : 'your other ' + others + ' passkeys') + (st.codeOn ? ' or an emailed code.' : '.'),
+        remove: () => { if (locked) return; this.setState({ pkConfirm: k.id }); this.focus('pk-c-' + k.id); },
+        cancel: () => { this.setState({ pkConfirm: null }); this.focus('pk-rm-' + k.id); },
+        doRemove: () => { this.save({ pkConfirm: null, passkeys: pks.filter(x => x.id !== k.id) }, 'passkey removed'); this.focus('pk-list'); },
+      };
+    });
     const codeLocked = pks.length === 0;
 
     // ---- accounts (fixtures.js; same figures as Accounts)
@@ -628,7 +693,7 @@ class Component extends DCLogic {
           : s === 'synced' ? 'Up to date. Thu 3 Dec is still closing.'
           : 'Confirmed through Wed 2 Dec',
         stateColor: removed || busy ? 'var(--p-5b616b)' : 'var(--p-3d424a)',
-        dotBg: removed || busy ? 'transparent' : 'var(--p-0a7a52)',
+        ok: !removed && !busy, notOk: removed || busy,
         dotBorder: busy ? '1.5px dashed var(--p-5b616b)' : removed ? '1.5px solid var(--p-5b616b)' : '0',
         showActions: !removed, removed,
         busy, busyOp: busy ? .6 : 1,
@@ -653,11 +718,11 @@ class Component extends DCLogic {
 
     // ---- notifications
     const NT = [
-      ['close', 'A day closes', 'The day’s result, after each US close (around ' + tzRow[2] + ' ' + tzCity + ').'],
-      ['moved', 'Money moves', 'Deposits, withdrawals and transfers, once matched to a reference.'],
+      ['close', 'A day closes', 'The day’s market result, after each US close (around ' + tzRow[2] + ' ' + tzCity + ').'],
+      ['moved', 'Money you moved', 'Deposits, withdrawals and transfers, once matched to a reference.'],
       ['needs', 'Something needs you', 'An unconfirmed deposit, a missing price or rate, an account that’s behind.', true],
       ['late', 'A day is late to close', 'When prices haven’t arrived by the usual time.'],
-      ['week', 'Weekly summary', 'Mondays: last week’s result, time-weighted, and what money moved.'],
+      ['week', 'Weekly summary', 'Mondays: last week’s market result and time-weighted return, and the money you moved.'],
     ];
     const setN = (id, ch, v, label) => this.save({ notify: Object.assign({}, st.notify, { [id]: Object.assign({}, st.notify[id], { [ch]: v }) }) }, label);
     const notify = NT.map(([id, label, note, locked]) => {
@@ -681,7 +746,7 @@ class Component extends DCLogic {
     // ---- display
     const FK = ['en', 'de', 'fr'];
     const fmts = FK.map(k => ({
-      id: 'fmt-' + k, label: FMT[k].label, on: String(st.fmt === k), tab: st.fmt === k ? 0 : -1,
+      id: 'fmt-' + k, label: FMT[k].label, aria: FMT[k].aria, on: String(st.fmt === k), tab: st.fmt === k ? 0 : -1,
       bg: st.fmt === k ? 'var(--p-0e1013)' : 'transparent', fg: st.fmt === k ? 'var(--p-f2f3ef)' : 'var(--p-3d424a)',
       pick: () => this.save({ fmt: k }, 'number format'),
     }));
@@ -705,7 +770,11 @@ class Component extends DCLogic {
       onThemeKey: this.radioKey(TH.map(t => t[0]), pref, pickTheme, 'thm-'),
       onThemeKey2: this.radioKey(TH.map(t => t[0]), pref, pickTheme, 'thm2-'),
       themeNote: pref === 'auto' ? 'Follows this device, now ' + themeName + '. Also in the header.' : 'Also switchable from the header on every page.',
-      hiddenStr: String(hide), privacyLabel: hide ? 'Show' : 'Hide', togglePrivacy: () => this.setState({ hidden: !hide }),
+      hiddenStr: String(hide), privacyLabel: hide ? 'Show' : 'Hide', privacyAria: hide ? 'Show balances' : 'Hide balances',
+      togglePrivacy: () => { this.setState({ hidden: !hide }); try { this.nfPut(sessionStorage, 'nestfolio.hidden', hide ? '0' : '1'); } catch (e) {} },
+      // Settings is signed-in only, so the tabs point at the normal boards
+      hrefToday: 'Main.dc.html', hrefHoldings: 'Holdings.dc.html', hrefActivity: 'Activity.dc.html', hrefAccounts: 'Accounts.dc.html', hrefPerformance: 'Performance.dc.html',
+      acctCount: ACC.filter(a => st.accts[a.id] !== 'removed').length,
       savedText: st.saved,
       sections,
 
@@ -717,8 +786,8 @@ class Component extends DCLogic {
       photoErr: !!st.photoErr, photoHintRole: st.photoErr ? 'alert' : 'none',
       photoHintColor: st.photoErr ? 'var(--p-b8300a)' : 'var(--p-5b616b)',
       photoHint: st.photoErr || (st.photo ? 'Cropped to a circle from the centre. Only you see it.' : 'JPG, PNG or WebP, up to 10 MB. We crop it to a square from the centre.'),
-      avatarNote: st.photo ? 'Your picture shows in the header and the account menu.' : 'No picture yet, so your avatar shows ' + (initials.length > 1 ? 'the initials ' + initials : 'the letter ' + initials) + ' from ' + (nm ? 'your display name' : 'your email') + '.',
-      name: st.name, onName: e => this.save({ name: e.target.value }, 'display name'),
+      avatarNote: st.photo ? 'Your picture shows in the header and the account menu.' : 'No picture yet, so your avatar shows ' + (initials.length > 1 ? 'the initials ' + initials : 'the letter ' + initials) + ' from ' + (nm || st.savedInitials ? 'your display name' : 'your email') + '.',
+      name: st.name, onName: e => { const v = e.target.value; const ini = initialsOf((v || '').trim()); this.save({ name: v, savedInitials: ini || null }, 'display name'); try { this.nfPut(localStorage, 'nestfolio.initials', ini); } catch (x) {} },
       wsName: st.wsName, onWs: e => this.save({ wsName: e.target.value }, 'workspace name'),
       wsBad: String(!ws), wsHint: ws ? 'Shown in the account menu and on sign-in.' : 'Give your workspace a name.',
       wsHintColor: ws ? 'var(--p-5b616b)' : 'var(--p-b8300a)',
@@ -757,21 +826,20 @@ class Component extends DCLogic {
       hours, qFrom: String(st.qFrom), qTo: String(st.qTo),
       onQFrom: e => this.save({ qFrom: +e.target.value }, 'quiet hours'), onQTo: e => this.save({ qTo: +e.target.value }, 'quiet hours'),
 
-      hideOpenStr: String(st.hideOpen), toggleHideOpen: () => this.save({ hideOpen: !st.hideOpen }, 'hide balances on open'),
-      pages: PAGES.map(([v, l]) => ({ v, l })), openPage: st.openPage, onOpenPage: e => this.save({ openPage: e.target.value }, 'opening page'),
+      hideOpenStr: String(st.hideOpen), toggleHideOpen: () => { this.save({ hideOpen: !st.hideOpen }, 'hide balances on open'); try { this.nfPut(localStorage, 'nestfolio.hideOnOpen', st.hideOpen ? '0' : '1'); } catch (e) {} },
+      pages: PAGES.map(([v, l]) => ({ v, l })), openPage: st.openPage, onOpenPage: e => this.save({ openPage: e.target.value }, 'start page'),
       acctOpts: [{ v: 'all', l: 'All accounts' }, { v: 'brokerage', l: 'Brokerage' }, { v: 'retirement', l: 'Retirement' }],
-      openAcct: st.openAcct, onOpenAcct: e => this.save({ openAcct: e.target.value }, 'opening account'),
+      openAcct: st.openAcct, onOpenAcct: e => this.save({ openAcct: e.target.value }, 'start page account'),
       fmts, onFmtKey: this.radioKey(FK, st.fmt, k => this.save({ fmt: k }, 'number format'), 'fmt-'),
       fmtPreview: hide ? '€ ••••••' : fmtMoney(7792840, st.fmt),
 
       exports,
-      delIdle: st.del === 'idle', delAsk: st.del === 'ask', delDone: st.del === 'done',
+      delIdle: st.del === 'idle', delAsk: st.del === 'ask', delMatch, delNoMatch: !delMatch, delDone: st.del === 'done',
       askDelete: () => { this.setState({ del: 'ask', delText: '' }); this.focus('del-input'); },
       cancelDelete: () => this.setState({ del: 'idle', delText: '' }),
       delText: st.delText, onDelText: e => this.setState({ delText: e.target.value }),
       delHint: delMatch ? 'Matches. Deleting removes everything now.' : 'Letters and spaces must match exactly.',
-      delBlockedStr: String(!delMatch),
-      delBg: delMatch ? 'var(--p-b8300a)' : 'var(--p-eef0ea)', delFg: delMatch ? 'var(--p-f2f3ef)' : 'var(--p-5b616b)', delCursor: delMatch ? 'pointer' : 'not-allowed',
+      // the link goes to SignInDeleted (sign-in with a "Workspace deleted" note); the board is signed out from here on
       doDelete: () => { if (delMatch) this.setState({ del: 'done' }); },
     };
   }
