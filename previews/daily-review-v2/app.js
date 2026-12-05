@@ -381,7 +381,8 @@ function renderResults() {
   if (m.state !== "completed") { review.innerHTML = notReady(m); return; }
   const pendingBanner = m.requested ? `<div class="banner" role="status"><span>${ICON.hourglass.replace("<svg", '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"')}
     <strong>${shortDate(m.requested)} hasn't closed yet.</strong> <span class="muted">Showing ${shortDate(m.day)}, the latest verified close. Nestfolio publishes a day once every price and FX rate is in.</span></span></div>` : "";
-  review.innerHTML = pendingBanner + `<div class="grid review-grid">
+  const exceptionFirst = S.gainFirst && m.issues.some(i => warnIssue(i.issue));
+  review.innerHTML = pendingBanner + `<div class="grid review-grid${exceptionFirst ? " with-exception" : ""}">
     <div class="stack">${hero(m)}${attention(m)}${S.gainFirst ? "" : bridge(m)}</div>
     <div class="stack">${movers(m)}${accountsCard(m)}</div>
   </div><div class="full">${historyCard(m)}</div>`;
@@ -465,6 +466,9 @@ function exclusionReason(row, m) {
 }
 function exclusionActions(row) {
   if (row?.affected) return `<button class="btn sm" data-holding="${row.affected}:${row.id}">View evidence</button>`;
+  if (S.gainFirst && row?.issue === "stale") {
+    return `<button class="btn sm" data-source="${row.id}">Review ${accounts[row.id].name} import</button>`;
+  }
   const extra = row?.issue === "stale" ? `<button class="btn sm ghost" data-scenario="normal" title="Prototype: simulate a fresh import">Simulate import</button>` : "";
   return `<button class="btn sm" data-source="${row.id}">Review source</button>${extra}`;
 }
@@ -484,7 +488,7 @@ function balanceChangeSentence(m) {
 function gainCalculation(m) {
   const b = m.bridge;
   let content = `<p class="sub">${reconciliationReason(m)}</p>`;
-  if (b) {
+  if (b && m.basis.join() === m.gain.ids.join()) {
     const rows = [
       ["Opening value", b.opening, false], ["External cash flow", b.external, true],
       ["Investment gain", b.gain, true], ["Closing value", b.close, false],
@@ -503,23 +507,29 @@ function hero(m) {
     : `<span class="chip ok" title="Every price, FX rate and cash movement for this day is verified"><span class="dot"></span>Verified close</span>`;
   const closeLabel = m.partial ? `Closing value <span class="chip warn">${listNames(m.close.ids)} only</span>` : "Closing value";
   const gain = m.gain.value;
-  const gainCoverage = gain !== null && m.gain.ids.length < m.ids.length
+  const partialGain = gain !== null && m.gain.ids.length < m.ids.length;
+  const gainCoverage = partialGain
     ? `<span class="chip warn">${listNames(m.gain.ids)} only</span>` : "";
   const onHold = m.issues.some(i => i.issue === "flows");
+  const gainFirstCloseLabel = onHold && m.close.ids.length === m.ids.length
+    ? 'Closing value <span class="chip ok">Verified</span>' : closeLabel;
   const changeBlock = `<div><div class="figure-label">Investment gain ${gainCoverage}</div>
       <div class="change">${gain === null ? `<span class="amt muted">${onHold ? "On hold" : "Not available"}</span>`
         : `<span class="amt num ${tone(gain)}">${money(gain, { signed: true })}</span>${m.pct === null ? "" : `<span class="pct num ${tone(gain)}">${pct(m.pct)}</span>`}`}</div></div>`;
   const excluded = m.close.value === null ? "" : m.excluded.map(e => `<div class="excluded">
       <span class="ex-icon">${ICON.warn}</span>
-      <div class="ex-text"><strong>${accounts[e.id].name} is left out</strong> because ${exclusionReason(e.row, m)}.
+      <div class="ex-text">${S.gainFirst && e.row?.issue === "stale"
+        ? `<strong>${accounts[e.id].name} activity is confirmed through ${dm(firstReviewDay)}.</strong> Update the import to include this account.`
+        : `<strong>${accounts[e.id].name} is left out</strong> because ${exclusionReason(e.row, m)}.`}
         ${e.last ? `<span class="muted">Last confirmed at <span class="num">${money(e.last.value)}</span> on ${dm(e.last.day)}.</span>` : ""}</div>
       <div class="ex-actions">${exclusionActions(e.row)}</div></div>`).join("");
   if (S.gainFirst) return `<section class="card hero" aria-labelledby="hero-title">
     <div class="hero-top"><h2 class="eyebrow" id="hero-title" tabindex="-1">${fullDate(m.day)} · ${scopeName(m.scope)}</h2>${health}</div>
     <div class="figures">
-      <div><div class="figure-label">Investment gain ${gainCoverage}</div>
-        <div class="big num ${tone(gain)}">${gain === null ? "Gain pending" : (gain > 0 && !S.hidden ? "+" : "") + bigMoney(gain)}</div></div>
-      <div><div class="figure-label">${closeLabel}</div><div class="change"><span class="amt num">${money(m.close.value)}</span></div></div>
+      <div><div class="figure-label">Investment gain</div>
+        <div class="big num gain-headline ${tone(gain)}">${gain === null ? "Gain pending" : `<span class="money-inline">${gain > 0 && !S.hidden ? "+" : ""}${bigMoney(gain)}</span>`}${partialGain ? ` <span class="gain-basis">· ${listNames(m.gain.ids)} only</span>` : ""}</div>
+        ${partialGain ? `<div class="figure-label">${m.gain.ids.length} of ${m.ids.length} accounts included</div>` : ""}</div>
+      <div><div class="figure-label">${gainFirstCloseLabel}</div><div class="change"><span class="amt num">${money(m.close.value)}</span></div></div>
     </div>
     ${balanceChangeSentence(m)}${excluded}${gainCalculation(m)}
   </section>`;
@@ -543,7 +553,7 @@ function issueCopy(row, m) {
   const d = dm(m.day);
   return {
     stale: [`${name} is behind`, `Activity is confirmed through ${dm(firstReviewDay)}. An import covering ${d} is needed before ${name} can be valued.`, "warn",
-      [`<button class="btn sm" data-source="${row.id}">Review source</button>`, `<button class="btn sm ghost" data-scenario="normal" title="Prototype: simulate a fresh import">Simulate import</button>`]],
+      [exclusionActions(row)]],
     quote: [`${sym?.name} closing price is missing`, `The ${d} close for ${row.affected} hasn't arrived from the price source, so ${name} is left out of today's value and gain.`, "warn",
       [`<button class="btn sm" data-holding="${row.affected}:${row.id}">View evidence</button>`]],
     fx: [`USD → EUR rate is missing`, `${row.affected}'s price is in, but there's no ${d} USD/EUR rate to convert it. ${name} is left out until the rate arrives.`, "warn",
