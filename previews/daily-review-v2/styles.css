@@ -574,3 +574,18 @@ body.collapsed .dev-pill > :not(.dev-dot) { display: none; }
 .calculation-terms div { display: flex; justify-content: space-between; gap: 12px; padding-block: 5px; }
 .calculation-terms dd { margin: 0; }
 .calculation-terms div:last-child { padding-block-start: 8px; border-block-start: 1px solid var(--line); font-weight: 600; }
+
+.review-grid.with-exception { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1181px) {
+  .review-grid.with-exception > .stack:last-child {
+    grid-template-columns: minmax(0, 1.4fr) minmax(360px, 1fr);
+    align-items: start;
+  }
+}
+.gain-headline { white-space: normal; }
+.gain-basis {
+  font: 600 13px "Inter", sans-serif;
+  letter-spacing: normal;
+  color: var(--amber);
+  white-space: nowrap;
+}

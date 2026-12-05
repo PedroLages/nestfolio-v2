@@ -58,4 +58,61 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 
     await page.getByText(/hasn't closed yet/).waitFor();
     assert.match(await result.innerText(), /Investment gain\s*\+€422.80/i);
   });
+
+  test(`stale Retirement shows the covered gain before contributors at ${viewport.width}px`, async t => {
+    const page = await browser.newPage({ viewport });
+    t.after(() => page.close());
+    await page.goto(entry + "?hierarchy=gain&state=stale");
+    const result = page.getByRole("region", { name: /2 Dec 2026 · All accounts/ });
+    await result.waitFor();
+    assert.match(await result.innerText(), /\+€218\.00 · Brokerage only\s*1 of 2 accounts included/);
+    assert.match(await result.innerText(), /Closing value\s+Brokerage only\s+€28,450\.00/);
+    const exception = result.getByText(/Retirement activity is confirmed through 1 Dec/);
+    const action = result.getByRole("button", { name: "Review Retirement import" });
+    const contributors = page.getByRole("region", { name: "What moved" });
+    const review = await page.getByRole("main").ariaSnapshot();
+    assert.match(review, /button "Review Retirement import"[\s\S]+heading "What moved"/);
+    const exceptionBox = await exception.boundingBox();
+    const actionBox = await action.boundingBox();
+    const contributorsBox = await contributors.boundingBox();
+    assert.ok(exceptionBox.y > 0 && actionBox.y + actionBox.height <= viewport.height);
+    assert.ok(actionBox.y + actionBox.height <= contributorsBox.y);
+    assert.ok(await action.evaluate(el => {
+      const r = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.x + r.width / 2, r.bottom - 1));
+    }));
+
+    await page.getByRole("button", { name: "Hide balances" }).focus();
+    await page.keyboard.press("Tab");
+    assert.ok(await action.evaluate(el => document.activeElement === el));
+    await page.keyboard.press("Enter");
+    const source = page.getByRole("dialog", { name: "Retirement" });
+    await source.waitFor();
+    assert.match(await source.innerText(), /Source · Wed,? 2 Dec/i);
+    assert.match(await source.innerText(), /Activity confirmed through\s+Tue,? 1 Dec 2026/i);
+    await page.keyboard.press("Escape");
+    assert.ok(await action.evaluate(el => document.activeElement === el));
+  });
+
+  test(`unconfirmed cash movements show only the verified close at ${viewport.width}px`, async t => {
+    const page = await browser.newPage({ viewport });
+    t.after(() => page.close());
+    await page.goto(entry + "?hierarchy=gain&state=flows");
+    const result = page.getByRole("region", { name: /2 Dec 2026 · All accounts/ });
+    await result.waitFor();
+    assert.match(await result.innerText(), /Gain pending\s+Closing value\s+Verified\s+€48,250\.00/);
+    const exception = page.getByRole("region", { name: "Needs attention" });
+    assert.match(await exception.innerText(), /Confirm Brokerage cash movements/i);
+    assert.match(await exception.innerText(), /today's movements came from outside your portfolio/i);
+    const review = await page.getByRole("main").ariaSnapshot();
+    assert.match(review, /heading "Needs attention"[\s\S]+heading "What moved"/);
+    const action = exception.getByRole("button", { name: "Review movements" }).first();
+    const actionBox = await action.boundingBox();
+    const contributorsBox = await page.getByRole("region", { name: "What moved" }).boundingBox();
+    assert.ok(actionBox.y > 0 && actionBox.y + actionBox.height <= viewport.height);
+    assert.ok(actionBox.y + actionBox.height <= contributorsBox.y);
+    await result.getByText("How this adds up", { exact: true }).click();
+    assert.match(await result.innerText(), /Confirm today's cash movements to see how the day reconciles/);
+    assert.doesNotMatch(await result.innerText(), /Opening value|External cash flow/);
+  });
 }
