@@ -7,7 +7,7 @@ def add(f,x,y,w,h,title,inter=False,fill=False):
     e={"x":x,"y":y,"w":w,"h":h,"title":title,"page":"auth"}
     if inter: e["is_interactive"]=True
     if fill: e["expand"]="fill"
-    old=B.get(f,{}); 
+    old=B.get(f,{});
     for k in ('locked','frameless','guides','radius'):
         if k in old: e[k]=old[k]
     B[f]=e
