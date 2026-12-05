@@ -1,0 +1,191 @@
+{
+  "accounts": {
+    "brokerage": {
+      "name": "Brokerage",
+      "source": "Read-only connection",
+      "icon": "connection"
+    },
+    "retirement": {
+      "name": "Retirement",
+      "source": "CSV import",
+      "icon": "receipt"
+    }
+  },
+  "instruments": {
+    "VOO": {
+      "name": "Vanguard S&P 500 ETF",
+      "listing": "NYSE Arca · VOO",
+      "image": "vanguard.png",
+      "type": "etf"
+    },
+    "MSFT": {
+      "name": "Microsoft",
+      "listing": "Nasdaq · MSFT",
+      "image": "microsoft.png",
+      "type": "stock"
+    },
+    "AAPL": {
+      "name": "Apple",
+      "listing": "Nasdaq · AAPL",
+      "image": "apple.png",
+      "type": "stock"
+    },
+    "SPCX": {
+      "name": "SpaceX",
+      "listing": "SPCX · Sample position",
+      "image": "spacex.svg",
+      "type": "stock"
+    },
+    "TSLA": {
+      "name": "Tesla",
+      "listing": "Nasdaq · TSLA",
+      "image": "tesla.png",
+      "type": "stock"
+    },
+    "NVDA": {
+      "name": "Nvidia",
+      "listing": "Nasdaq · NVDA",
+      "image": "nvidia.png",
+      "type": "stock"
+    },
+    "TSM": {
+      "name": "Taiwan Semiconductor",
+      "listing": "NYSE · TSM",
+      "image": "tsm.png",
+      "type": "stock"
+    },
+    "AVGO": {
+      "name": "Broadcom",
+      "listing": "Nasdaq · AVGO",
+      "image": "broadcom.png",
+      "type": "stock"
+    },
+    "MU": {
+      "name": "Micron Technology",
+      "listing": "Nasdaq · MU",
+      "image": "micron.png",
+      "type": "stock"
+    },
+    "PLTR": {
+      "name": "Palantir",
+      "listing": "Nasdaq · PLTR",
+      "image": "palantir.png",
+      "type": "stock"
+    },
+    "ALAB": {
+      "name": "Astera Labs",
+      "listing": "Nasdaq · ALAB",
+      "image": "astera-labs.png",
+      "type": "stock"
+    },
+    "EUR": {
+      "name": "Euro cash",
+      "type": "cash"
+    }
+  },
+  "quantities": {
+    "brokerage": {
+      "VOO": 3506494,
+      "MSFT": 2500000
+    },
+    "retirement": {
+      "VOO": 1493506,
+      "AAPL": 5000000
+    }
+  },
+  "extraQuantities": {
+    "brokerage": {
+      "SPCX": 1800000,
+      "TSLA": 1400000,
+      "NVDA": 2400000,
+      "ALAB": 1800000
+    },
+    "retirement": {
+      "TSM": 1600000,
+      "AVGO": 2100000,
+      "MU": 1800000,
+      "PLTR": 2300000
+    }
+  },
+  "cashAtOpening": {
+    "brokerage": -138247,
+    "retirement": 413247
+  },
+  "eurPerUsd": {
+    "numerator": 4,
+    "denominator": 5
+  },
+  "usdCloses": {
+    "2026-11-30": {
+      "VOO": 62010,
+      "MSFT": 54325,
+      "AAPL": 21250,
+      "SPCX": 20100,
+      "TSLA": 43100,
+      "NVDA": 17550,
+      "TSM": 30300,
+      "AVGO": 34600,
+      "MU": 24100,
+      "PLTR": 15900,
+      "ALAB": 14700
+    },
+    "2026-12-01": {
+      "VOO": 62115,
+      "MSFT": 54450,
+      "AAPL": 21310,
+      "SPCX": 20300,
+      "TSLA": 43800,
+      "NVDA": 17800,
+      "TSM": 30600,
+      "AVGO": 34850,
+      "MU": 23800,
+      "PLTR": 16100,
+      "ALAB": 14500
+    },
+    "2026-12-02": {
+      "VOO": 62500,
+      "MSFT": 55000,
+      "AAPL": 21250,
+      "SPCX": 20700,
+      "TSLA": 42150,
+      "NVDA": 19050,
+      "TSM": 30850,
+      "AVGO": 34350,
+      "MU": 23250,
+      "PLTR": 16450,
+      "ALAB": 15450
+    }
+  },
+  "events": [
+    {
+      "id": "transfer-out",
+      "day": "2026-12-01",
+      "account": "retirement",
+      "kind": "Transfer",
+      "cents": -30000,
+      "sourceId": "CSV-014",
+      "pair": "transfer-in",
+      "sequence": 1
+    },
+    {
+      "id": "transfer-in",
+      "day": "2026-12-01",
+      "account": "brokerage",
+      "kind": "Transfer",
+      "cents": 30000,
+      "sourceId": "LINK-041",
+      "pair": "transfer-out",
+      "sequence": 1
+    },
+    {
+      "id": "deposit",
+      "day": "2026-12-02",
+      "account": "brokerage",
+      "kind": "Deposit",
+      "cents": 100000,
+      "sourceId": "LINK-042",
+      "sequence": 1
+    }
+  ],
+  "openingDay": "2026-11-30"
+}

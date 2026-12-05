@@ -6,7 +6,7 @@ import { sql } from './db.ts';
 const hero = (page: Page) => page.getByRole('region', { name: 'Net investment gain' });
 
 test('the sample opens on Wed 2 Dec with the gain first, then the closing value', async ({ page }) => {
-  await page.goto('/sample/today');
+  await page.goto('/');
 
   await expect(page.getByText('read-only sample', { exact: false }).first()).toBeVisible();
   await expect(hero(page)).toContainText('Wednesday 2 December 2026');
@@ -97,8 +97,9 @@ for (const scheme of ['light', 'dark'] as const) {
     test(`no sideways scroll at ${width} px in ${scheme}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.setViewportSize({ width, height: 900 });
-      await page.goto('/sample/today');
-      await expect(hero(page).getByTestId('gain')).toBeVisible();
+      await page.goto('/');
+      await expect(hero(page).getByTestId('gain')).toHaveText('+€422.80');
+      await expect(hero(page).getByTestId('closing-value')).toHaveText('€77,928.40');
       const { scrollWidth, clientWidth } = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
         clientWidth: document.documentElement.clientWidth,
@@ -138,4 +139,10 @@ test('keyboard focus moves from the header to the review in board order', async 
   }
   // Sign in joins after Today once #3 adds it, as on the board's sample header.
   expect(order).toEqual(['Skip to the review', 'Nestfolio', 'Today']);
+});
+
+test('opening the app with a saved reporting day keeps the selection', async ({ page }) => {
+  await page.goto('/?day=2026-12-01&accounts=retirement');
+  await expect(page).toHaveURL(/\/sample\/today\?day=2026-12-01&accounts=retirement$/);
+  await expect(hero(page)).toContainText('Tuesday 1 December 2026');
 });

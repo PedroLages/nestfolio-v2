@@ -39,7 +39,7 @@ npm run stack:stop
 - `app/domain/` — the financial core: pure, no UI, storage or runtime dependencies (ADR 0001). `daily-result.ts` (`scopedDailyResult`), `reporting-day.ts` (Europe/Amsterdam days, latest completed day), `format.ts` (display rounding, run on the server).
 - `app/server/` — workflows (`review.server.ts`) and database access (`db.server.ts`: every request-scoped read runs in `withReader`, which switches to the `anon`/`authenticated` role so row-level security applies).
 - `app/routes/` — thin route modules: loader validates the selection, calls a workflow, builds a view model (`app/features/<page>/*-view.server.ts`) of finished strings; components render only those strings.
-- `app/sample/` — the read-only sample built from `previews/daily-review/fixtures.js` (`portfolio.ts`, `scenarios.ts`); `scripts/seed.ts` writes it. Clock override for dev: `NESTFOLIO_NOW=<ISO instant>`.
+- `app/sample/` — the read-only sample built from `app/sample/portfolio-inputs.json` (`portfolio.ts`, `scenarios.ts`); `scripts/seed.ts` writes it. Clock override for dev: `NESTFOLIO_NOW=<ISO instant>`.
 - Several worktrees can run stacks at once: `scripts/stack.ts` gives each a slot (`.stack/slot`, or `NESTFOLIO_STACK_SLOT=0–49`) with ports `56000 + 20 × slot + offset` and project id `nestfolio-v2-s<slot>`.
 
 ## Previews and their checks
@@ -47,9 +47,9 @@ npm run stack:stop
 Fixture numbers are in integer cents. Run `npm test` for the decimal and preview fixture tests. To run individual fixture suites:
 
 ```sh
-node --test previews/daily-review/fixtures.test.cjs
-node --test previews/dark-ledger/fixtures.test.mjs
-node --test --test-name-pattern "transfer boundary" previews/daily-review/fixtures.test.cjs   # one test
+node --test tests/parity/daily-review/fixtures.test.cjs
+node --test tests/parity/dark-ledger/fixtures.test.mjs
+node --test --test-name-pattern "transfer boundary" tests/parity/daily-review/fixtures.test.cjs   # one test
 ```
 
 Serve plain-HTML previews from the repo root: `python3 -m http.server 4173 --bind 127.0.0.1`, then open e.g. `/previews/dark-ledger/` or `/previews/dashboard/`.

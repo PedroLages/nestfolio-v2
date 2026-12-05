@@ -4,25 +4,11 @@ import test from 'node:test';
 import { colorTokens, contrastPairs, contrastRatio, resolveColors } from './tokens.ts';
 import { renderTokensCss } from './render-css.ts';
 
-const todayBoard = readFileSync(new URL('../../previews/daily-review-v4/Main.dc.html', import.meta.url), 'utf8');
-
-// The v4 Today board keeps every theme-dependent colour in two variable blocks:
-// `.nf{…}` (light) and `.nf[data-theme="dark"]{…}` (dark).
-function boardVariables(selector: string): Map<string, string> {
-  const start = todayBoard.indexOf(`${selector}{--`);
-  assert.notEqual(start, -1, `board block ${selector} not found`);
-  const body = todayBoard.slice(start + selector.length + 1, todayBoard.indexOf('}', start));
-  const vars = new Map<string, string>();
-  for (const decl of body.split(/;(?=--)/)) {
-    const colon = decl.indexOf(':');
-    vars.set(decl.slice(0, colon), decl.slice(colon + 1));
-  }
-  return vars;
-}
+import reference from './v4-reference.json' with { type: 'json' };
 
 test('resolving the tokens reproduces every light and dark value of the v4 Today board', () => {
-  for (const [theme, selector] of [['light', '.nf'], ['dark', '.nf[data-theme="dark"]']] as const) {
-    const board = boardVariables(selector);
+  for (const theme of ['light', 'dark'] as const) {
+    const board = new Map(Object.entries(reference[theme]));
     assert.ok(board.size >= 25, `expected the full ${theme} block, parsed ${board.size} variables`);
     const resolved = resolveColors(theme);
     const byBoardVar = new Map<string, string>(

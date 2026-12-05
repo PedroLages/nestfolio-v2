@@ -1,12 +1,5 @@
-/**
- * The read-only sample, defined from the `portfolio` scenario of the daily review fixtures
- * (previews/daily-review/fixtures.js). The fixtures stay the oracle for the v4 boards, so the
- * seeded sample and the design read the same numbers.
- *
- * Node-only (seed scripts and tests). The app never imports this; it reads the seeded database.
- */
-import { readFileSync } from 'node:fs';
-import vm from 'node:vm';
+/** Illustrative closing inputs captured from the Porcelain ledger snapshot for seeding and tests. */
+import portfolioInputs from './portfolio-inputs.json' with { type: 'json' };
 
 export type SampleAccount = {
   slug: string;
@@ -67,16 +60,6 @@ type Fixtures = {
   openingDay: string;
 };
 
-const FIXTURES = new URL('../../previews/daily-review/fixtures.js', import.meta.url);
-
-function loadFixtures(): Fixtures {
-  const source = readFileSync(FIXTURES, 'utf8');
-  // JSON in the fixture's realm, parsed in ours: objects from another realm fail deepStrictEqual.
-  return JSON.parse(vm.runInNewContext(
-    `${source}\nJSON.stringify({ accounts, instruments, quantities, extraQuantities, cashAtOpening, eurPerUsd, usdCloses, events, openingDay })`,
-  ));
-}
-
 /** Integer in 10^-places units → plain decimal string, without floating point. */
 function scaled(units: number, places: number): string {
   const negative = units < 0;
@@ -90,7 +73,7 @@ function scaled(units: number, places: number): string {
 const closeReadyAt = (day: string) => `${day}T22:30:00+01:00`;
 
 export function portfolioSample(): Sample {
-  const f = loadFixtures();
+  const f: Fixtures = portfolioInputs;
   const slugs = Object.keys(f.accounts);
   const symbols = [...new Set(slugs.flatMap(a => Object.keys({ ...f.quantities[a], ...f.extraQuantities[a] })))];
   const days = Object.keys(f.usdCloses).sort();
