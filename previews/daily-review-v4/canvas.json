@@ -20,7 +20,7 @@
   },
   "Holdings.dc.html": {
    "expand": "fill",
-   "h": 1660,
+   "h": 1730,
    "is_interactive": true,
    "title": "Holdings · desktop",
    "w": 1440,
@@ -29,7 +29,7 @@
   },
   "HoldingsDark.dc.html": {
    "expand": "fill",
-   "h": 1660,
+   "h": 1730,
    "is_interactive": true,
    "title": "Holdings · desktop · dark",
    "w": 1440,
@@ -547,7 +547,7 @@
    "x": 8000,
    "y": 0,
    "w": 1440,
-   "h": 1720,
+   "h": 1790,
    "title": "Holdings · read-only sample",
    "page": "auth",
    "is_interactive": true,

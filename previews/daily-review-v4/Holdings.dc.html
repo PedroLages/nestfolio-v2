@@ -9,14 +9,35 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F2F3EF}
 body:has(.nf[data-theme="dark"]){background:#0E1013;color-scheme:dark}
 .nf{--h-0e1013:#0E1013;--h-1a1d22:#1A1D22;--h-1c1f25:#1C1F25;--h-262a31:#262A31;--h-2a2e35:#2A2E35;--h-2e333b:#2E333B;--h-5b616b:#5B616B;--h-panel:none;--p-0a7a52:#0A7A52;--p-0e1013:#0E1013;--p-3d424a:#3D424A;--p-5436e8:#5436E8;--p-5b616b:#5B616B;--p-9aa0a8:#9AA0A8;--p-area:.14;--p-b8300a:#B8300A;--p-cfe8db:#CFE8DB;--p-e3e5df:#E3E5DF;--p-e3f3ea:#E3F3EA;--p-eef0ea:#EEF0EA;--p-f0f1ec:#F0F1EC;--p-f2f3ef:#F2F3EF;--p-f7f8f5:#F7F8F5;--p-ffffff:#FFFFFF;--p-glass86:rgba(242,243,239,.86)}
 .nf[data-theme="dark"]{--h-0e1013:#20242A;--h-1a1d22:#2A2F36;--h-1c1f25:#14171B;--h-262a31:#353B44;--h-2a2e35:#343A43;--h-2e333b:#3E4550;--h-5b616b:#6B717B;--h-panel:inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px #343A43;--p-0a7a52:#3ECF8E;--p-0e1013:#F4F5F1;--p-3d424a:#D5D8DD;--p-5436e8:#8B78FF;--p-5b616b:#A9AEB6;--p-9aa0a8:#5E646D;--p-area:.16;--p-b8300a:#FF5E45;--p-cfe8db:#1F4537;--p-e3e5df:#2A2E35;--p-e3f3ea:#17342A;--p-eef0ea:#23272E;--p-f0f1ec:#191C21;--p-f2f3ef:#0E1013;--p-f7f8f5:#1C1F25;--p-ffffff:#16191E;--p-glass86:rgba(14,16,19,.86)}
-.nf{--seg-a:#C9CCC4;--seg-b:#DDE0D8;--seg-on:#0E1013;--hatch:#C9CCC4}
-.nf[data-theme="dark"]{--seg-a:#4A515C;--seg-b:#353B44;--seg-on:#F4F5F1;--hatch:#4A515C}
+/* Where your money sits · one ink ramp by rank, darkest = largest (same ramp as AllocationLab). Neighbouring steps are under 3:1, so segments keep 2 px gaps; step 5 and cash carry a 1 px edge. --rtN: label ink per step, 4.5:1 or more. */
+.nf{--r1:#0E1013;--r2:#3D424A;--r3:#5B616B;--r4:#858B94;--r5:#C9CCC4;--r-edge:#858B94;--rt1:#FFFFFF;--rt2:#FFFFFF;--rt3:#FFFFFF;--rt4:#0E1013;--rt5:#0E1013;--hatch:#5B616B;--bracket:#5B616B}
+.nf[data-theme="dark"]{--r1:#F4F5F1;--r2:#D5D8DD;--r3:#A9AEB6;--r4:#6B717B;--r5:#4A515C;--r-edge:#6B717B;--rt1:#0E1013;--rt2:#0E1013;--rt3:#0E1013;--rt4:#FFFFFF;--rt5:#F4F5F1;--hatch:#A9AEB6;--bracket:#A9AEB6}
+.nf .mixbar{container-type:inline-size;display:flex;gap:2px;height:44px;min-width:0}
+.nf .mixbar .seg{flex-basis:0;flex-shrink:1;min-width:4px;height:44px;border-radius:6px;display:flex;align-items:center;padding:0;box-sizing:border-box;overflow:hidden;font-size:13px;font-weight:600;white-space:nowrap;outline-offset:2px;transition:outline-color 120ms}
+.nf .mixbar .seg:focus-visible{outline:2px solid var(--p-0e1013) !important;border-radius:6px}
+.nf .seg-lab{margin-left:10px;border-radius:4px;line-height:1.2} /* margin, not button padding: padding would skew the flex shares the bracket measures */
+@container (max-width: 1159.98px){.nf .lab-b1160 .seg-lab{display:none}}
+@container (max-width: 1099.98px){.nf .lab-b1100 .seg-lab{display:none}}
+@container (max-width: 899.98px){.nf .lab-b900 .seg-lab{display:none}}
+@container (max-width: 759.98px){.nf .lab-b760 .seg-lab{display:none}}
+@container (max-width: 639.98px){.nf .lab-b640 .seg-lab{display:none}}
+@container (max-width: 519.98px){.nf .lab-b520 .seg-lab{display:none}}
+@container (max-width: 419.98px){.nf .lab-b420 .seg-lab{display:none}}
+@container (max-width: 339.98px){.nf .lab-b340 .seg-lab{display:none}}
+@container (max-width: 299.98px){.nf .lab-b300 .seg-lab{display:none}}
+@container (max-width: 259.98px){.nf .lab-b260 .seg-lab{display:none}}
+.nf .lg{min-height:44px;padding:0 10px;border-radius:10px;display:inline-flex;align-items:center;gap:7px;font-size:13px;transition:background-color 120ms}
+.nf .mix-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--p-e3e5df);margin-top:4px}
+.nf .mix-facts > div{padding:16px 20px 0;border-left:1px solid var(--p-e3e5df);min-width:0}
+.nf .mix-facts > div:first-child{padding-left:0;border-left:0}
+.nf .mix-facts .fact-n{margin:0;font-size:26px;font-weight:560;letter-spacing:-0.025em;line-height:1.15}
+.nf .mix-facts .fact-l{margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--p-3d424a)}
 a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
 .nf button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 .nf button:focus-visible,.nf a:focus-visible,.nf input:focus-visible{outline:2px solid var(--p-0e1013);outline-offset:2px;border-radius:10px}
@@ -45,6 +66,9 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
 .nf .c-qty,.nf .c-price,.nf .c-weight,.nf .c-since{display:none !important}
 .nf .wrap{padding-left:16px !important;padding-right:16px !important}
 .nf .card{padding-left:16px !important;padding-right:16px !important}
+.nf .mix-facts{grid-template-columns:minmax(0,1fr)}
+.nf .mix-facts > div{padding:12px 0;border-left:0;border-top:1px solid var(--p-e3e5df)}
+.nf .mix-facts > div:first-child{border-top:0}
 }
 .nf .skip{position:absolute;left:12px;top:8px;z-index:60;height:44px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 16px;border-radius:12px;background:var(--p-0e1013);color:var(--p-f2f3ef);font-weight:600;text-decoration:none}
 .nf .skip:hover,.nf .skip:focus{color:var(--p-f2f3ef)}
@@ -135,28 +159,60 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
       </div>
     </section>
 
-    <section aria-labelledby="mix-h" class="card" style="background: var(--p-ffffff); border-radius: 24px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 24px 28px; display: grid; gap: 14px">
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+    <section aria-labelledby="mix-h" class="card" style="background: var(--p-ffffff); border-radius: 24px; box-shadow: 0 0 0 1px var(--p-e3e5df); padding: 24px 28px; display: grid; gap: 12px; min-width: 0">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap">
         <h2 id="mix-h" style="margin: 0; font-size: 18px; font-weight: 620; letter-spacing: -0.015em">Where your money sits</h2>
-        <p style="margin: 0; font-size: 12.5px; color: var(--p-5b616b)">Share of {{totalText}} · point at a holding to find it below</p>
+        <p class="num" style="margin: 0; font-size: 12.5px; color: var(--p-5b616b)">Share of {{totalText}} · Select a holding to jump to it below</p>
       </div>
-      <div aria-hidden="true" style="display: flex; gap: 2px; height: 28px; border-radius: 8px; overflow: hidden">
-        <sc-for list="{{mix}}" as="x" hint-placeholder-count="12">
-          <span onMouseEnter="{{x.enter}}" onMouseLeave="{{x.leave}}" style="flex: {{x.flex}} 1 0; min-width: 2px; background: {{x.bg}}; transition: background-color 120ms"></span>
+      <div style="display: grid; gap: 6px; min-width: 0">
+        <div role="group" aria-label="{{barAria}}" class="mixbar">
+          <sc-for list="{{segs}}" as="sg" hint-placeholder-count="6">
+            <button class="seg {{sg.labCls}}" aria-label="{{sg.aria}}" aria-expanded="{{sg.expanded}}" aria-controls="{{sg.controls}}" onClick="{{sg.pick}}" onMouseEnter="{{sg.enter}}" onMouseLeave="{{sg.leave}}" onFocus="{{sg.enter}}" onBlur="{{sg.leave}}" style="flex-grow: {{sg.flex}}; background: {{sg.fill}}; box-shadow: {{sg.edge}}; color: {{sg.ink}}; outline: {{sg.ring}}">
+              <sc-if value="{{sg.labelled}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="seg-lab num" style="background: {{sg.labBg}}; padding: {{sg.labPad}}">{{sg.t}} <span style="font-weight: 450">{{sg.pct}}</span></span></sc-if>
+            </button>
+          </sc-for>
+        </div>
+        <div aria-hidden="true" class="num" style="position: relative; height: 30px">
+          <span style="position: absolute; left: 0; top: 0; height: 7px; width: calc((100% - {{brGaps}}px) * {{brFrac}} + 4px); box-sizing: border-box; border: 1.5px solid var(--bracket); border-top: 0; border-radius: 0 0 4px 4px"></span>
+          <span style="position: absolute; left: 0; top: 11px; font-size: 12.5px; white-space: nowrap; color: var(--p-3d424a)"><b style="font-weight: 600; color: var(--p-0e1013)">Top 3</b> · {{top3Pct}}</span>
+        </div>
+      </div>
+      <div role="group" aria-label="Legend" class="num" style="display: flex; flex-wrap: wrap; gap: 2px 4px; margin: -6px -10px 0">
+        <sc-for list="{{legend}}" as="lg" hint-placeholder-count="6">
+          <button class="lg" aria-label="{{lg.aria}}" aria-expanded="{{lg.expanded}}" aria-controls="{{lg.controls}}" onClick="{{lg.pick}}" onMouseEnter="{{lg.enter}}" onMouseLeave="{{lg.leave}}" onFocus="{{lg.enter}}" onBlur="{{lg.leave}}" style="background: {{lg.bg}}; box-shadow: {{lg.ring}}">
+            <span aria-hidden="true" style="width: 12px; height: 12px; flex: none; border-radius: 3px; background: {{lg.fill}}; box-shadow: {{lg.edge}}"></span>
+            <span style="font-weight: 600; color: var(--p-0e1013)">{{lg.t}}</span>
+            <span style="font-weight: 450; color: var(--p-3d424a)">{{lg.pct}}</span>
+            <sc-if value="{{lg.isMore}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="color: var(--p-5b616b); transform: {{lg.chev}}; transition: transform 200ms cubic-bezier(.2,.8,.2,1)"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+          </button>
         </sc-for>
       </div>
-      <div class="num" style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--p-3d424a)">
-        <sc-for list="{{mixKey}}" as="mk" hint-placeholder-count="5">
-          <span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: {{mk.bg}}"></span><b class="mono" style="font-weight: 600; font-size: 12px; color: var(--p-0e1013)">{{mk.t}}</b>{{mk.w}}</span>
-        </sc-for>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 4px">
-        <sc-for list="{{facts}}" as="f" hint-placeholder-count="3">
-          <div style="padding: 12px 14px; border-radius: 14px; background: var(--p-f7f8f5)">
-            <p class="num" style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em">{{f.head}}</p>
-            <p style="margin: 2px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--p-3d424a)">{{f.body}}</p>
-          </div>
-        </sc-for>
+      <sc-if value="{{moreOpen}}" hint-placeholder-val="{{ false }}">
+        <div id="mix-more" role="group" aria-label="{{moreAria}}" class="num" style="display: flex; flex-wrap: wrap; gap: 2px 4px; padding: 0 4px; border-radius: 14px; background: var(--p-f7f8f5); animation: nfIn 200ms cubic-bezier(.2,.8,.2,1) both">
+          <sc-for list="{{moreList}}" as="mm" hint-placeholder-count="7">
+            <button class="lg" aria-label="{{mm.aria}}" onClick="{{mm.pick}}" onMouseEnter="{{mm.enter}}" onMouseLeave="{{mm.leave}}" onFocus="{{mm.enter}}" onBlur="{{mm.leave}}" style="background: {{mm.bg}}; box-shadow: {{mm.ring}}">
+              <span style="font-weight: 600; color: var(--p-0e1013)">{{mm.t}}</span>
+              <span style="font-weight: 450; color: var(--p-3d424a)">{{mm.pct}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{cashNeg}}" hint-placeholder-val="{{ false }}">
+        <p class="num" style="margin: 0; font-size: 12.5px; color: var(--p-5b616b)">Cash is below zero here ({{cashText}}), so the holdings add up to {{holdSumPct}}.</p>
+      </sc-if>
+      <div class="mix-facts num">
+        <div>
+          <p class="fact-n">{{top3Pct}}</p>
+          <p class="fact-l">in your top three: {{top3Names}}</p>
+        </div>
+        <div>
+          <p class="fact-n">{{usdPct}}</p>
+          <p class="fact-l">priced in US dollars · a 1% move in USD/EUR ≈ {{fxMove}}</p>
+        </div>
+        <div>
+          <p class="fact-n">{{etfPct}}</p>
+          <p class="fact-l">{{etfLine}}</p>
+        </div>
       </div>
     </section>
 
@@ -189,7 +245,7 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
         </div>
         <div role="rowgroup">
           <sc-for list="{{rows}}" as="r" hint-placeholder-count="11">
-            <div role="row" class="hrow num" onMouseEnter="{{r.enter}}" onMouseLeave="{{r.leave}}" style="padding: 10px 8px; border-bottom: 1px solid var(--p-eef0ea); border-radius: 10px; background: {{r.bg}}; transition: background-color 120ms; animation: nfIn 220ms cubic-bezier(.2,.8,.2,1) both">
+            <div role="row" id="{{r.rowId}}" class="hrow num" onMouseEnter="{{r.enter}}" onMouseLeave="{{r.leave}}" style="padding: 10px 8px; border-bottom: 1px solid var(--p-eef0ea); border-radius: 10px; background: {{r.bg}}; transition: background-color 120ms; animation: nfIn 220ms cubic-bezier(.2,.8,.2,1) both">
               <span role="cell" class="c-hold" style="min-width: 0">
                 <button onClick="{{r.toggle}}" aria-expanded="{{r.openStr}}" aria-controls="{{r.panelId}}" disabled="{{r.isCash}}" style="display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; min-width: 0; cursor: {{r.cursor}}">
                   <span aria-hidden="true" style="width: 14px; flex: none; display: grid; place-items: center; color: var(--p-5b616b)"><sc-if value="{{r.notCash}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 12 12" style="transform: {{r.chev}}; transition: transform 200ms cubic-bezier(.2,.8,.2,1)"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if></span>
@@ -259,18 +315,38 @@ a{color:var(--p-0e1013)}a:hover{color:var(--p-3d424a)}
   </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light"},"session":{"editor":"enum","options":["signed-in","sample"],"default":"signed-in"},"$preview":{"width":1440,"height":1660}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light"},"session":{"editor":"enum","options":["signed-in","sample"],"default":"signed-in"},"$preview":{"width":1440,"height":1730}}'>
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { scope: 'all', hidden: false, kind: 'all', q: '', sort: 'value', dir: -1, open: null, hl: null, basis: null, themePref: null, sysDark: false };
+    this.state = { scope: 'all', moreOpen: false, hidden: false, kind: 'all', q: '', sort: 'value', dir: -1, open: null, hl: null, basis: null, themePref: null, sysDark: false };
     Object.assign(this.state, this.readShared()); // no flash of balances before mount when Hide is stored
   }
   navHrefs() {
     const sm = this.props.session === 'sample';
     return { today: sm ? 'MainSample.dc.html' : 'Main.dc.html', holdings: sm ? 'HoldingsSample.dc.html' : 'Holdings.dc.html', activity: sm ? 'ActivitySample.dc.html' : 'Activity.dc.html', accounts: sm ? 'AccountsSample.dc.html' : 'Accounts.dc.html', performance: sm ? 'PerformanceSample.dc.html' : 'Performance.dc.html' };
   }
-  resetOnScope() { return { open: null, hl: null }; }
+  resetOnScope() { return { open: null, hl: null, moreOpen: false }; }
+  // ---- "Where your money sits": select a holding → open its row and bring it into view
+  jumpTo(t, reset) {
+    this.pendingJump = t;
+    this.setState(Object.assign({ open: t === 'EUR' ? null : t, basis: null, hl: t }, reset ? { kind: 'all', q: '' } : {}));
+    try { requestAnimationFrame(() => this.runJump()); } catch (e) {}
+  }
+  componentDidUpdate() { if (this.pendingJump) this.runJump(); }
+  runJump() {
+    const t = this.pendingJump; if (!t) return;
+    let el = null; try { el = document.getElementById('row-' + t); } catch (e) {}
+    if (!el) return;
+    this.pendingJump = null;
+    let still = false; try { still = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    try { // clear the sticky header on wide screens; on phones it scrolls away
+      const head = el.closest('.nf') && el.closest('.nf').querySelector('header');
+      const off = head && getComputedStyle(head).position === 'sticky' ? head.getBoundingClientRect().height + 12 : 12;
+      window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off), behavior: still ? 'auto' : 'smooth' });
+    } catch (e) {}
+    try { const b = el.querySelector('button:not([disabled])'); if (b) b.focus({ preventScroll: true }); } catch (e) {}
+  }
   // ---- S1 · state shared across pages: session keys theme/hidden/scope, persistent hideOnOpen
   store(name) { try { return window[name] || null; } catch (e) { return null; } }
   nfGet(name, key) { try { const s = this.store(name); return s ? s.getItem(key) : null; } catch (e) { return null; } }
@@ -412,21 +488,63 @@ class Component extends DCLogic {
       tileEdge: st.scope === id ? 'rgba(127,127,127,.5)' : 'var(--p-e3e5df)',
     }));
 
-    // ---- composition
+    // ---- composition: top 4 by value, one "N more" group, then cash; the bar draws exactly what the legend lists
     const byVal = list.slice().sort((a, b) => b.v[2] - a.v[2]);
     const hl = st.hl;
-    const mix = byVal.map((p, i) => ({ flex: (p.v[2] / total * 1000).toFixed(1), bg: hl === p.t ? 'var(--seg-on)' : i % 2 ? 'var(--seg-b)' : 'var(--seg-a)', enter: () => this.setState({ hl: p.t }), leave: () => this.setState({ hl: null }) }));
-    if (cash > 0) mix.push({ flex: (cash / total * 1000).toFixed(1), bg: hl === 'EUR' ? 'var(--seg-on)' : 'repeating-linear-gradient(135deg, var(--hatch) 0 2px, transparent 2px 6px)', enter: () => this.setState({ hl: 'EUR' }), leave: () => this.setState({ hl: null }) });
-    const mixKey = byVal.slice(0, 4).map((p, i) => ({ t: p.t, w: pctW(p.v[2] / total), bg: i % 2 ? 'var(--seg-b)' : 'var(--seg-a)' }))
-      .concat([{ t: byVal.length - 4 + ' more', w: pctW(byVal.slice(4).reduce((s, p) => s + p.v[2], 0) / total), bg: 'var(--seg-b)' }])
-      .concat(cash > 0 ? [{ t: 'Cash', w: pctW(cash / total), bg: 'var(--hatch)' }] : []);
-    const top = byVal[0], top3 = byVal.slice(0, 3).reduce((s, p) => s + p.v[2], 0);
-    const etf = list.filter(p => INS[p.t][2] === 'etf').reduce((s, p) => s + p.v[2], 0);
-    const facts = [
-      { head: top.t + ' is ' + pctW(top.v[2] / total), body: 'Your largest position. The top three (' + byVal.slice(0, 3).map(p => p.t).join(', ') + ') hold ' + pctW(top3 / total) + ' of everything.' },
-      { head: pctW(invested / (invested + Math.max(cash, 0))) + ' priced in US dollars', body: 'Every holding trades in USD, so a 1% move in USD/EUR moves these values by about ' + money(Math.round(invested / 100)) + ', even if prices stand still.' },
-      { head: pctW(etf / Math.max(invested, 1)) + ' in a broad-market fund', body: etf ? 'VOO spreads across 500 US companies. The rest sits in ' + list.filter(p => INS[p.t][2] === 'stock').length + ' single stocks, mostly chips and tech.' : 'Everything in this account is single stocks, mostly chips and tech.' },
-    ];
+    const eur0 = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+    const top4 = byVal.slice(0, 4), rest = byVal.slice(4), restV = rest.reduce((s, p) => s + p.v[2], 0);
+    const restSet = rest.map(p => p.t);
+    const visible = t => t === 'EUR' ? cashShown : shown.some(p => p.t === t); // runs on click, after the table below has set these; a filter or search may hide the row
+    const jump = t => () => this.jumpTo(t, !visible(t));
+    const hlOn = k => hl === k || (k === 'MORE' && restSet.includes(hl));
+    const enter = k => () => { if (this.state.hl !== k) this.setState({ hl: k }); };
+    const leave = k => () => { if (this.state.hl === k) this.setState({ hl: null }); };
+    const toggleMore = () => this.setState({ moreOpen: !this.state.moreOpen });
+    const HATCH = 'repeating-linear-gradient(135deg, var(--hatch) 0 2px, transparent 2px 6px)', EDGE = 'inset 0 0 0 1px var(--r-edge)';
+    const groups = top4.map((p, i) => ({ k: p.t, t: p.t, v: p.v[2], step: i + 1 }));
+    if (rest.length) groups.push({ k: 'MORE', t: rest.length + ' more', v: restV, step: 5 });
+    if (cash > 0) groups.push({ k: 'EUR', t: 'Cash', v: cash, step: 0 });
+    const segSum = groups.reduce((s, g) => s + g.v, 0);
+    const SIZES = [260, 300, 340, 420, 520, 640, 760, 900, 1100, 1160];
+    const ariaFor = g => g.k === 'MORE' ? g.t + ' holdings, ' + pctW(g.v / total) + ', ' + money(g.v) + ', ' + (st.moreOpen ? 'hide them' : 'show them')
+      : (g.k === 'EUR' ? 'Cash' : g.t) + ', ' + pctW(g.v / total) + ', ' + money(g.v);
+    const paint = g => g.step === 0 ? { fill: HATCH, edge: EDGE, ink: 'var(--p-0e1013)' } : { fill: 'var(--r' + g.step + ')', edge: g.step === 5 ? EDGE : 'none', ink: 'var(--rt' + g.step + ')' };
+    const segs = groups.map(g => {
+      const share = g.v / total, pc = g.step === 0 ? 'Cash' : g.t, label = pc + ' ' + pctW(share);
+      const need = (label.length * 7.4 + 26) / Math.max(g.v / segSum, 1e-6); // bar width at which the label fits inside
+      const size = SIZES.find(x => x >= need);
+      const labelled = share >= 0.12 && !!size;
+      const pt = paint(g), more = g.k === 'MORE';
+      return Object.assign({ t: pc, pct: pctW(share), flex: (g.v / segSum * 1000).toFixed(2), labelled, labCls: labelled ? 'lab-b' + size : '',
+        labBg: g.step === 0 ? 'var(--p-ffffff)' : 'transparent', labPad: g.step === 0 ? '2px 6px' : '0',
+        aria: ariaFor(g), expanded: more ? String(!!st.moreOpen) : undefined, controls: more && st.moreOpen ? 'mix-more' : undefined,
+        pick: more ? toggleMore : jump(g.k), enter: enter(g.k), leave: leave(g.k),
+        ring: hlOn(g.k) ? '2px solid var(--p-0e1013)' : '2px solid transparent' }, pt);
+    });
+    const legend = groups.map(g => {
+      const pt = paint(g), more = g.k === 'MORE', on = hlOn(g.k);
+      return { t: g.step === 0 ? 'Cash' : g.t, pct: pctW(g.v / total), fill: pt.fill, edge: pt.edge, isMore: more, chev: st.moreOpen ? 'rotate(180deg)' : 'none',
+        aria: ariaFor(g), expanded: more ? String(!!st.moreOpen) : undefined, controls: more && st.moreOpen ? 'mix-more' : undefined,
+        pick: more ? toggleMore : jump(g.k), enter: enter(g.k), leave: leave(g.k),
+        bg: on ? 'var(--p-f7f8f5)' : 'transparent', ring: on ? 'inset 0 0 0 1.5px var(--p-0e1013)' : 'none' };
+    });
+    const moreList = rest.map(p => ({ t: p.t, pct: pctW(p.v[2] / total), aria: p.t + ', ' + pctW(p.v[2] / total) + ', ' + money(p.v[2]),
+      pick: jump(p.t), enter: enter(p.t), leave: leave(p.t), bg: hl === p.t ? 'var(--p-ffffff)' : 'transparent', ring: hl === p.t ? 'inset 0 0 0 1.5px var(--p-0e1013)' : 'none' }));
+    const top3L = byVal.slice(0, 3), top3 = top3L.reduce((s, p) => s + p.v[2], 0);
+    const etf = list.filter(p => INS[p.t][2] === 'etf'), etfV = etf.reduce((s, p) => s + p.v[2], 0);
+    const nStocks = list.length - etf.length;
+    const andJoin = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1] : xs.join('');
+    const mixVals = {
+      segs, legend, moreList, moreOpen: !!st.moreOpen && rest.length > 0, moreAria: rest.length + ' more holdings',
+      barAria: 'Share of ' + money(total) + ' by holding',
+      brGaps: 2 * (groups.length - 1), brFrac: (top3 / segSum).toFixed(5), top3Pct: pctW(top3 / total),
+      top3Names: andJoin(top3L.map(p => p.t)),
+      usdPct: pctW(invested / (invested + Math.max(cash, 0))),
+      fxMove: hide ? '€ ••••••' : eur0.format(Math.round(invested / 100000) * 10), // 1% of the USD-priced value (cents), to the nearest €10
+      etfPct: pctW(etfV / total),
+      etfLine: etf.length ? 'in ' + andJoin(etf.map(p => p.t)) + ', a fund spread over 500 US companies; ' + nStocks + ' single stocks hold the rest' : 'in broad-market funds: everything here is single stocks',
+      cashNeg: cash < 0, holdSumPct: pctW(invested / total),
+    };
 
     // ---- table
     const KINDS = [['all', 'All'], ['stock', 'Stocks'], ['etf', 'ETFs']];
@@ -455,7 +573,7 @@ class Component extends DCLogic {
         qty: mq(qtyFmt(p.units)), price: usd.format(c2 / 100), pMove: arrow(mv) + pct(mv, true), pColor: tone(mv),
         value: money(p.v[2]), w: pctW(p.v[2] / total), wBar: Math.min(100, p.v[2] / total * 300).toFixed(1) + '%',
         day: arrow(d) + money(d, true), dColor: tone(d), since: arrow(s) + money(s, true), sincePct: arrow(s) + pct(s / p.v[0], true), sColor: tone(s),
-        bg: st.hl === p.t ? 'var(--p-f7f8f5)' : 'transparent',
+        rowId: 'row-' + p.t, bg: st.hl === p.t || (st.hl === 'MORE' && restSet.includes(p.t)) ? 'var(--p-f7f8f5)' : 'transparent',
         enter: () => this.setState({ hl: p.t }), leave: () => this.setState({ hl: null }),
         open, openStr: String(open), chev: open ? 'rotate(90deg)' : 'none', panelId: 'panel-' + p.t, panelLabel: INS[p.t][0] + ' details',
         toggle: () => this.setState({ open: open ? null : p.t, basis: null }),
@@ -469,7 +587,7 @@ class Component extends DCLogic {
     });
     const cashShown = st.kind === 'all' && (!q || 'cash eur euro'.includes(q));
     if (cashShown) rows.push({
-      t: 'EUR', n: 'Euro cash', isEtf: false, isCash: true, notCash: false, cursor: 'default',
+      t: 'EUR', rowId: 'row-EUR', n: 'Euro cash', isEtf: false, isCash: true, notCash: false, cursor: 'default',
       hasLogo: false, noLogo: true, logo: '', lpad: '0', fit: 'cover', mono: '€', chipBg: 'var(--p-f2f3ef)', chipFg: 'var(--p-0e1013)', tiles: ids.map(a => ({ mono: ACC[a].mono, name: ACC[a].name + ' ' + money(CASH[a]) })),
       qty: '', price: '', pMove: '', pColor: 'var(--p-5b616b)', value: money(cash), w: pctW(cash / total), wBar: Math.max(0, Math.min(100, cash / total * 300)).toFixed(1) + '%',
       day: money(0), dColor: 'var(--p-5b616b)', since: '—', sincePct: 'not a gain', sColor: 'var(--p-5b616b)',
@@ -492,7 +610,7 @@ class Component extends DCLogic {
       cashText: money(cash), cashNote: ids.length > 1 ? ids.map(a => ACC[a].mono + ' ' + money(CASH[a])).join(' · ') : (cash < 0 ? 'Below zero in this account' : 'Held in euros'),
       dayText: arrow(dayAll) + money(dayAll, true), dayColor: tone(dayAll), dayNote: 'Return ' + arrow(r2) + pct(r2, true) + (ids.includes('brokerage') ? ' · the deposit isn’t counted' : ' · no money moved'),
       sinceText: arrow(sinceAll) + money(sinceAll, true), sinceColor: tone(sinceAll), sinceNote: 'Return ' + arrow(twr) + pct(twr, true) + ' · time-weighted',
-      mix, mixKey, facts,
+      ...mixVals,
       kinds, onKindKey: this.radioKey(KINDS.map(k => k[0]), st.kind, pickKind, 'kind-'),
       q: st.q, onQ: e => this.setState({ q: e.target.value }),
       cols, rows, empty: rows.length === 0, rowCount: rows.length + 2,

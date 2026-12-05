@@ -90,3 +90,12 @@ test("the history scenario ends exactly on the real 30 Nov close", () => {
 
   assert.deepEqual(H.bench[last], plain(benchmarkCloses["2026-11-30"]));
 });
+
+test("the historical three closes reconcile for each scope", () => {
+  const dates = ["2026-11-30", "2026-12-01", "2026-12-02"];
+  for (const [scope, expected] of [
+    ["all", [7621420, 7650560, 7792840]],
+    ["brokerage", [4008555, 4056640, 4203400]],
+    ["retirement", [3612865, 3593920, 3589440]],
+  ]) assert.deepEqual(dates.map(day => worked("portfolio", scope, day).close.value), expected);
+});

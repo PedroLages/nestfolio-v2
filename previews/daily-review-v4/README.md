@@ -393,3 +393,18 @@ files, then checked by a render pass (light and dark at 1440, 1000, 860, 390, 33
 - Known, left as is: console noise from SVG `d`/`x1`/`points` and `<img src>` holes; header heights differ slightly on phones
   (111–181 px); SignIn's theme switch wraps at 390.
 
+## Where your money sits, improved (Sat 5 Dec)
+
+Holdings only: same card (one 100% stacked bar, legend, three facts), rebuilt so the bar and legend agree.
+- Groups: top 4 holdings, one "N more", then Cash (hatched in bar and legend); recomputed per scope. Brokerage has no cash
+  segment (cash −€82.47), with a line saying the holdings add up to 100.2%.
+- Colour: one ink ramp by rank as CSS variables, light #0E1013 #3D424A #5B616B #858B94, "N more" #C9CCC4 + #858B94 edge;
+  dark #F4F5F1 #D5D8DD #A9AEB6 #6B717B, #4A515C + #6B717B edge. 2 px gaps.
+- Direct labels inside segments ≥12% ("VOO 32.1%") only where they fit (container queries); legend always complete.
+- Bracket under the top 3: "Top 3 · 57.1%" (Brokerage 79.1%, Retirement 60.6%).
+- Legend: Geist 600 ticker, 450 tabular %, no mono. Geist link now loads the 400..700 range so 450 renders.
+- Facts in one row (stacked ≤860 px): 57.1% in the top three; 95.2% priced in US dollars, a 1% move in USD/EUR ≈ €740;
+  32.1% in VOO.
+- Segments and legend items are buttons (aria "VOO, 32.1%, €25,000.00", € masked by Hide); hover/focus syncs bar, legend
+  and table row; select scrolls to the row (clearing filters if needed) and opens it; "N more" expands its holdings.
+- Frame heights: Holdings and HoldingsDark 1730, HoldingsSample 1790 (wrappers' hint-size and $preview to match).

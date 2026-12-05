@@ -78,3 +78,25 @@ test('CSV previews, receipts and repeat uploads stay in their private workspace'
     await two.remove();
   }
 });
+
+test('profile image and typed deletion apply to the invited workspace', async ({ page, request }) => {
+  const investor = await pilotInvestor('Disposable settings workspace');
+  try {
+    await investor.login(page, request, '/settings');
+    await page.getByLabel('Profile picture').setInputFiles('public/holding-logos/apple.png');
+    await page.getByRole('button', { name: 'Save profile' }).click();
+    await expect(page.getByRole('status')).toHaveText('Profile saved.');
+    await expect(page.getByRole('img', { name: 'Profile' })).toBeVisible();
+    const confirmation = page.getByLabel(/to permanently delete this workspace/);
+    await confirmation.fill('wrong name');
+    await page.getByRole('button', { name: 'Delete workspace' }).click();
+    await expect(page.getByRole('status')).toContainText('confirm deletion');
+    await confirmation.fill('Disposable settings workspace');
+    await page.getByRole('button', { name: 'Delete workspace' }).click();
+    await expect(page).toHaveURL(/sign-in/);
+    await page.goto('/settings');
+    await expect(page).toHaveURL(/sign-in/);
+  } finally {
+    await investor.remove();
+  }
+});
