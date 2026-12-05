@@ -48,6 +48,9 @@ The period after an **opening boundary** through which the activity records for 
 **Statement checkpoint**\
 A comparison of an **account**’s recorded holdings and cash against a broker statement on its date.
 
+**Unclassified cash movement**\
+A cash movement in an **account** whose source does not show whether it is an **external cash flow** or one leg of a transfer between the investor's accounts. The investor classifies it; until then, gain that depends on it is withheld.
+
 **Trade-date cash**\
 The cash balance used for portfolio review, reflecting trades on their booked trade dates. The broker determines how much cash is available to withdraw.
 
