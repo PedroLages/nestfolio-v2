@@ -8,7 +8,7 @@ Open to the latest completed day and all tracked accounts. Show combined EUR por
 
 Fetch end-of-day prices and exchange rates automatically from built-in sources. Start with one read-only broker connection and one activity CSV import. Choose the sources around the actual accounts and holdings in the pilot, starting with stocks, ETFs, crypto, and cash.
 
-Keep month-end snapshots for historical review and comparison. See the [daily portfolio pilot](spec.md#daily-portfolio-pilot) and [month-end snapshot review](spec.md#activity-backed-month-end-review).
+Keep month-end snapshots for historical review and comparison. See the [daily portfolio pilot](spec.md#daily-portfolio-pilot) and [month-end snapshot review](spec.md#month-end-snapshot-review).
 
 ## Dashboard
 
@@ -16,8 +16,8 @@ Lead with the dated EUR value, daily gain or loss, and the holdings that drove i
 
 ## Before launch
 
-Identify the two pilot accounts and which one to sync first. Verify read-only access and CSV activity coverage, then qualify end-of-day prices and FX for the exact listings, crypto assets, and currencies those accounts hold. Use one worked day to reconcile holdings, cash, and portfolio results to the source records. See the [financial parity research requirements](spec.md#required-research-before-implementation).
+Identify the two pilot accounts and which one to sync first. Verify read-only access and CSV activity coverage, then qualify end-of-day prices and FX for the exact listings, crypto assets, and currencies those accounts hold. Use one worked day to reconcile holdings, cash, and portfolio results to the source records. The [financial data comparison](../research/financial-data-comparison.md) records the existing financial parity research.
 
 ## Longer-term scope
 
-Expand broker connections, CSV formats, and market data coverage as pilot needs emerge. The [activity-backed month-end review](spec.md#activity-backed-month-end-review) covers broader performance and CSV reporting. Use the [Parqet feature inventory](../../../Nestfolio/docs/research/parqet-research/04-feature-inventory.md) as the longer-term capability checklist. Expand analytics, market research, watchlists, alerts, sharing, and exports in stages. Consider calculators when they support a concrete investor task. Community, editorial, and an integration marketplace sit outside the initial roadmap. Revisit native apps once phone-specific needs are understood.
+Expand broker connections, CSV formats, and market data coverage as pilot needs emerge. The [later ledger review](spec.md#later-ledger-review) covers broader performance and CSV reporting. Use the [Parqet feature inventory](../research/parqet-research/04-feature-inventory.md) as the longer-term capability checklist. Expand analytics, market research, watchlists, alerts, sharing, and exports in stages. Consider calculators when they support a concrete investor task. Community, editorial, and an integration marketplace sit outside the initial roadmap. Revisit native apps once phone-specific needs are understood.

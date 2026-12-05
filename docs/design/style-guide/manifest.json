@@ -4,6 +4,7 @@
   "namespace": "Nestfolio",
   "files": [
     "assets/Icons/README.md",
+    "assets/Icons/Tabler-LICENSE.txt",
     "assets/Institutions/README.md",
     "assets/Instruments/README.md",
     "assets/Logos/README.md",
@@ -81,7 +82,7 @@
     {
       "name": "NavItem",
       "group": "Navigation",
-      "summary": "One sidebar row on the light surface sidebar, with a Nestfolio line icon, a label and an optional count."
+      "summary": "One sidebar row on the light surface sidebar, with a Tabler outline icon, a label and an optional count."
     },
     {
       "name": "PortfolioChart",
@@ -157,102 +158,87 @@
       "name": "Icons",
       "tile": "s",
       "order": [
-        "Nestfolio-Dashboard.svg",
-        "Nestfolio-Portfolio.svg",
-        "Nestfolio-Holdings.svg",
-        "Nestfolio-Holdings-Donut.svg",
-        "Nestfolio-Performance.svg",
-        "Nestfolio-Accounts.svg",
-        "Nestfolio-Transactions.svg",
-        "Nestfolio-Goals.svg",
-        "Nestfolio-Insights.svg",
-        "Nestfolio-Reports.svg",
-        "Nestfolio-Watchlist.svg",
-        "Nestfolio-Calendar.svg",
-        "Nestfolio-Settings.svg",
-        "Nestfolio-Date-Range.svg",
-        "Nestfolio-Eye.svg",
-        "Nestfolio-Eye-Off.svg",
-        "Nestfolio-Notifications.svg",
-        "Nestfolio-Notifications-Unread.svg",
-        "Nestfolio-Arrow-Right.svg"
+        "layout-dashboard.svg",
+        "briefcase.svg",
+        "stack-2.svg",
+        "chart-donut.svg",
+        "chart-line.svg",
+        "wallet.svg",
+        "arrows-exchange.svg",
+        "target.svg",
+        "bulb.svg",
+        "report-analytics.svg",
+        "star.svg",
+        "calendar.svg",
+        "settings.svg",
+        "calendar-week.svg",
+        "eye.svg",
+        "eye-off.svg",
+        "bell.svg",
+        "bell-ringing.svg",
+        "arrow-right.svg",
+        "check.svg"
       ],
       "files": [
         {
-          "path": "assets/Icons/Nestfolio-Dashboard.svg",
-          "id": "90c22ebfc5f3b4aa960a59a030dddeba"
+          "path": "assets/Icons/layout-dashboard.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Portfolio.svg",
-          "id": "9c8581a198f2318103db5afcdbd8c6ca"
+          "path": "assets/Icons/briefcase.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Holdings.svg",
-          "id": "190e82e307bf7f3aa8424ca659398ab1"
+          "path": "assets/Icons/stack-2.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Holdings-Donut.svg",
-          "id": "ea36f4e6618a09a48a92d58205632374"
+          "path": "assets/Icons/chart-donut.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Performance.svg",
-          "id": "2870a85ee9555a3b7ba7cf953eadb98b"
+          "path": "assets/Icons/chart-line.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Accounts.svg",
-          "id": "b38575c253bc55fd42d29261db3919df"
+          "path": "assets/Icons/wallet.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Transactions.svg",
-          "id": "7fdffea2aa3c164afa8fe964866ae045"
+          "path": "assets/Icons/arrows-exchange.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Goals.svg",
-          "id": "e7eeed27529cd67cf82028e59e34dc8e"
+          "path": "assets/Icons/target.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Insights.svg",
-          "id": "6a71c3ee2f53bae6a0c9f1d39133afc7"
+          "path": "assets/Icons/bulb.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Reports.svg",
-          "id": "e692e0be5ba859769b7f51b8be54594d"
+          "path": "assets/Icons/report-analytics.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Watchlist.svg",
-          "id": "e2f70dd0f92235ff14c3d47f4c017dfb"
+          "path": "assets/Icons/star.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Calendar.svg",
-          "id": "8343e664a5ab51b2d7189c0332fd4193"
+          "path": "assets/Icons/calendar.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Settings.svg",
-          "id": "95495d300c247fa730554c57ab522589"
+          "path": "assets/Icons/settings.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Date-Range.svg",
-          "id": "aaa96cfa6cc047fd35a7d531a47d08f6"
+          "path": "assets/Icons/calendar-week.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Eye.svg",
-          "id": "c866b6caeae9b3935a819695c6329252"
+          "path": "assets/Icons/eye.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Eye-Off.svg",
-          "id": "1e97ee860c467b85b2d69fc7f19c7b36"
+          "path": "assets/Icons/eye-off.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Notifications.svg",
-          "id": "a7deb9e4ca4d0a23961e97be20a5949b"
+          "path": "assets/Icons/bell.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Notifications-Unread.svg",
-          "id": "eded4b954bf3aa6edc64f4f2e852935f"
+          "path": "assets/Icons/bell-ringing.svg"
         },
         {
-          "path": "assets/Icons/Nestfolio-Arrow-Right.svg",
-          "id": "4a56855e2f7515e1c57c07cb3f2eec63"
+          "path": "assets/Icons/arrow-right.svg"
+        },
+        {
+          "path": "assets/Icons/check.svg"
         }
       ]
     },
@@ -645,120 +631,6 @@
   ],
   "storage": {
     "files": {
-      "assets/Icons/Nestfolio-Accounts.svg": {
-        "store": "blob",
-        "id": "b38575c253bc55fd42d29261db3919df",
-        "bytes": 500,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Arrow-Right.svg": {
-        "store": "blob",
-        "id": "4a56855e2f7515e1c57c07cb3f2eec63",
-        "bytes": 276,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Calendar.svg": {
-        "store": "blob",
-        "id": "8343e664a5ab51b2d7189c0332fd4193",
-        "bytes": 449,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Dashboard.svg": {
-        "store": "blob",
-        "id": "90c22ebfc5f3b4aa960a59a030dddeba",
-        "bytes": 335,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Date-Range.svg": {
-        "store": "blob",
-        "id": "aaa96cfa6cc047fd35a7d531a47d08f6",
-        "bytes": 544,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Eye-Off.svg": {
-        "store": "blob",
-        "id": "1e97ee860c467b85b2d69fc7f19c7b36",
-        "bytes": 589,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Eye.svg": {
-        "store": "blob",
-        "id": "c866b6caeae9b3935a819695c6329252",
-        "bytes": 406,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Goals.svg": {
-        "store": "blob",
-        "id": "e7eeed27529cd67cf82028e59e34dc8e",
-        "bytes": 340,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Holdings-Donut.svg": {
-        "store": "blob",
-        "id": "ea36f4e6618a09a48a92d58205632374",
-        "bytes": 404,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Holdings.svg": {
-        "store": "blob",
-        "id": "190e82e307bf7f3aa8424ca659398ab1",
-        "bytes": 485,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Insights.svg": {
-        "store": "blob",
-        "id": "6a71c3ee2f53bae6a0c9f1d39133afc7",
-        "bytes": 349,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Notifications-Unread.svg": {
-        "store": "blob",
-        "id": "eded4b954bf3aa6edc64f4f2e852935f",
-        "bytes": 544,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Notifications.svg": {
-        "store": "blob",
-        "id": "a7deb9e4ca4d0a23961e97be20a5949b",
-        "bytes": 469,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Performance.svg": {
-        "store": "blob",
-        "id": "2870a85ee9555a3b7ba7cf953eadb98b",
-        "bytes": 417,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Portfolio.svg": {
-        "store": "blob",
-        "id": "9c8581a198f2318103db5afcdbd8c6ca",
-        "bytes": 358,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Reports.svg": {
-        "store": "blob",
-        "id": "e692e0be5ba859769b7f51b8be54594d",
-        "bytes": 431,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Settings.svg": {
-        "store": "blob",
-        "id": "95495d300c247fa730554c57ab522589",
-        "bytes": 682,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Transactions.svg": {
-        "store": "blob",
-        "id": "7fdffea2aa3c164afa8fe964866ae045",
-        "bytes": 340,
-        "type": "image/svg+xml"
-      },
-      "assets/Icons/Nestfolio-Watchlist.svg": {
-        "store": "blob",
-        "id": "e2f70dd0f92235ff14c3d47f4c017dfb",
-        "bytes": 360,
-        "type": "image/svg+xml"
-      },
       "assets/Institutions/kraken.png": {
         "store": "blob",
         "id": "e608a01bf491b999c1e8208e42917fde",
@@ -1270,6 +1142,6 @@
         "type": "image/svg+xml"
       }
     },
-    "blobBytesUsed": 560895
+    "blobBytesUsed": 552617
   }
 }

@@ -108,7 +108,7 @@ export declare function SegmentedControl(props: SegmentedControlProps): React.Re
 
 export interface NavItemProps {
   label: string;
-  /** 20px Nestfolio line icon, inlined (stroke currentColor). */
+  /** 20px Tabler outline icon, inlined (stroke currentColor). */
   icon?: React.ReactNode;
   href?: string;
   onClick?: () => void;

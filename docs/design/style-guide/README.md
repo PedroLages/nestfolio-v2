@@ -85,8 +85,8 @@ Nestfolio's motion personality is **calm, precise, responsive, restrained and tr
 
 ## Iconography
 
-- Use the **Nestfolio line icons** (Icons group). They are 24px grids drawn with a 1.65px stroke, round caps and joins, and `stroke="currentColor"`. Inline the SVG so it takes its label's color (`nav-ink` in the sidebar, `muted` or `ink-soft` elsewhere). Shown through `<img>`, they render black.
-- Show them at 20px in the sidebar and 18px in buttons. Each sidebar icon pairs with a label, or with an accessible name and tooltip when compact.
+- Use [Tabler Icons](https://tabler.io/icons) in the outline style. Use the 24 × 24 viewBox, 2px stroke, and round caps and joins. Inline the SVG with `stroke="currentColor"` so it inherits the surrounding text color. See the [icon catalog](assets/Icons/README.md) for the standard mappings and local SVGs.
+- Render icons at 20px in the sidebar and 18px in buttons. Hide decorative SVGs from assistive technology. Icon-only controls need an accessible name and a tooltip.
 - **Instrument logos** (Instruments group) are the same files as `public/assets/instruments`, matched to holdings by `app/lib/asset-marks.ts`. Show them in a 36px white disc with a 1px `border` ring (`AssetRow`). Logos flagged `inset` render at 26px. When there is no logo or it fails to load, show the ticker's first three letters on `surface-alt`. Logos are decorative and never identify or merge an investment.
 - **Institution logos** (Institutions group) mark accounts and wallets, using the same disc.
 

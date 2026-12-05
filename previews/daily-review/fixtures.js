@@ -279,3 +279,133 @@ function observationFor(position, day) {
     sale: sample?.sold,
   };
 }
+
+// Sample history: the "history" scenario. Only the Performance board uses it; every other view still says nothing
+// is confirmed before 30 Nov. historyScenario() walks twelve months of generated closes, flows and dividends back
+// from the real 30 Nov close, quantities and cash. Performance.dc.html carries the same code (boards can't import);
+// fixtures.test.cjs checks the two copies are identical and give identical output.
+const performanceScenarios = { history: "Twelve months of sample history (Performance only)" };
+// Benchmarks the Performance page can compare with (2 to 4 at a time). VOO is held, so it uses the portfolio closes plus its
+// dividends; the others are not held and their closes are sample values, USD cents, like everything in the history scenario.
+const benchmarks = {
+  VOO: { name: "S&P 500", listing: "VOO" },
+  QQQ: { name: "Nasdaq-100", listing: "QQQ" },
+  URTH: { name: "MSCI World", listing: "URTH" },
+  SMH: { name: "Semiconductors", listing: "SMH" },
+  AGG: { name: "US bonds", listing: "AGG" },
+  GLD: { name: "Gold", listing: "GLD" },
+};
+const benchmarkCloses = {
+  [openingDay]: { QQQ: 61240, URTH: 18215, SMH: 33480, AGG: 9862, GLD: 37790 },
+  [firstReviewDay]: { QQQ: 61505, URTH: 18240, SMH: 33790, AGG: 9855, GLD: 37905 },
+  [latestDay]: { QQQ: 62180, URTH: 18310, SMH: 34460, AGG: 9849, GLD: 37620 },
+};
+function historyScenario(REAL = {
+  closes: usdCloses[openingDay],
+  qty: {
+    brokerage: { ...quantities.brokerage, ...extraQuantities.brokerage },
+    retirement: { ...quantities.retirement, ...extraQuantities.retirement },
+  },
+  cash: cashAtOpening,
+  bench: benchmarkCloses[openingDay],
+}) {
+    /* HISTORY-GEN:BEGIN · keep byte-identical in fixtures.js historyScenario() and Performance.dc.html genHistory() */
+    // Twelve months of SAMPLE history that ends exactly on the real Mon 30 Nov close (REAL = 30 Nov closes, quantities, cash).
+    // Seeded mulberry32, arithmetic only (no exp/log/sin), so every JS engine gives the same numbers.
+    let seed = 1130;
+    const rnd = () => {
+      seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const gauss = () => (rnd() + rnd() + rnd() + rnd() - 2) * 1.7320508075688772;
+    const iso = t => new Date(t).toISOString().slice(0, 10);
+    const HOLIDAYS = ['2025-12-25', '2026-01-01', '2026-01-19', '2026-02-16', '2026-04-03', '2026-05-25', '2026-06-19', '2026-07-03', '2026-09-07', '2026-11-26'];
+    const days = [];
+    for (let t = Date.UTC(2025, 11, 1); t <= Date.UTC(2026, 10, 30); t += 86400000) {
+      const wd = new Date(t).getUTCDay(), d = iso(t);
+      if (wd > 0 && wd < 6 && !HOLIDAYS.includes(d)) days.push(d);
+    }
+    const SYM = ['VOO', 'MSFT', 'AAPL', 'SPCX', 'TSLA', 'NVDA', 'TSM', 'AVGO', 'MU', 'PLTR', 'ALAB'];
+    // beta to the market factor, own daily volatility, own daily drift
+    const P = {
+      VOO: [1, .0015, 0], MSFT: [1.05, .011, .0002], AAPL: [.95, .012, -.0001], SPCX: [1.2, .022, .0006], TSLA: [1.6, .028, -.0003],
+      NVDA: [1.5, .022, .0011], TSM: [1.3, .017, .0007], AVGO: [1.4, .019, .0009], MU: [1.5, .024, .0004], PLTR: [1.7, .027, .0012], ALAB: [1.8, .03, .0008],
+    };
+    // market drift by stretch: a slide from mid-February to early April (about −10% for this portfolio), then a recovery by late May
+    const drift = d => d >= '2026-02-12' && d <= '2026-03-30' ? -.0027 : d >= '2026-04-06' && d <= '2026-05-29' ? .0028 : .00055;
+    // draw the noise, then remove its average so the year's shape comes from the drift, not from luck
+    const n = days.length - 1, noise = { M: [] };
+    SYM.forEach(s => { noise[s] = []; });
+    for (let i = 0; i < n; i++) { noise.M.push(gauss()); SYM.forEach(s => { noise[s].push(gauss()); }); }
+    Object.keys(noise).forEach(k => { const avg = noise[k].reduce((a, b) => a + b, 0) / n; noise[k] = noise[k].map(z => z - avg); });
+    const ret = {}, mkt = {};
+    days.forEach((d, i) => {
+      if (!i) return;
+      const m = drift(d) + .0068 * noise.M[i - 1];
+      mkt[d] = m;
+      ret[d] = {};
+      SYM.forEach(s => { ret[d][s] = P[s][2] + P[s][0] * m + P[s][1] * noise[s][i - 1]; });
+    });
+    // benchmarks to compare against (not held): the same market factor plus their own noise, drawn after everything above
+    const BM = { QQQ: [1.15, .0035, .0001], URTH: [.85, .003, -.0001], SMH: [1.55, .013, .0005], AGG: [.03, .0022, .00012], GLD: [-.05, .009, .0006] };
+    const bn = {};
+    Object.keys(BM).forEach(s => {
+      bn[s] = [];
+      for (let i = 0; i < n; i++) bn[s].push(gauss());
+      const avg = bn[s].reduce((a, b) => a + b, 0) / n;
+      bn[s] = bn[s].map(z => z - avg);
+    });
+    const valueC = (units, cents) => Math.sign(units * cents) * Math.floor((Math.abs(units * cents) * 4 + 250000) / 500000);
+    const firstOnOrAfter = target => days.find(d => d >= target);
+    // money moved: Brokerage deposit €1,000 around the 2nd, Retirement €400 around the 15th (each buys VOO the same day),
+    // one Brokerage withdrawal; VOO pays $1.78 a share each quarter into euro cash
+    const flows = [];
+    for (let k = 0; k < 12; k++) {
+      const y = 2025 + (k ? 1 : 0), m = k ? k : 12, mm = String(m).padStart(2, '0');
+      flows.push({ day: firstOnOrAfter(y + '-' + mm + '-02'), acc: 'brokerage', kind: 'Deposit', cents: 100000, buy: 'VOO' });
+      flows.push({ day: firstOnOrAfter(y + '-' + mm + '-15'), acc: 'retirement', kind: 'Contribution', cents: 40000, buy: 'VOO' });
+    }
+    flows.push({ day: '2026-08-14', acc: 'brokerage', kind: 'Withdrawal', cents: -250000 });
+    flows.sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : a.acc < b.acc ? -1 : 1);
+    let nb = 28, nr = 2;
+    flows.forEach(f => { f.ref = f.acc === 'brokerage' ? 'LINK-0' + nb++ : 'CSV-00' + nr++; if (f.ref.length > 7) f.ref = f.ref.replace('CSV-00', 'CSV-0'); });
+    const DIV_DAYS = ['2025-12-26', '2026-03-31', '2026-06-30', '2026-09-30'], DIV_USD = 178;
+    // walk backwards from the real 30 Nov close
+    const last = days[days.length - 1];
+    const closes = { [last]: Object.assign({}, REAL.closes) };
+    const qty = { [last]: JSON.parse(JSON.stringify(REAL.qty)) };
+    const cash = { [last]: Object.assign({}, REAL.cash) };
+    const bench = { [last]: Object.assign({}, REAL.bench) };
+    const trades = [], dividends = [];
+    for (let i = days.length - 1; i > 0; i--) {
+      const d = days[i], p = days[i - 1];
+      closes[p] = {};
+      SYM.forEach(s => { closes[p][s] = Math.round(closes[d][s] / (1 + ret[d][s])); });
+      bench[p] = {};
+      Object.keys(BM).forEach(s => { bench[p][s] = Math.round(bench[d][s] / (1 + BM[s][2] + BM[s][0] * mkt[d] + BM[s][1] * bn[s][i - 1])); });
+      const q = JSON.parse(JSON.stringify(qty[d])), c = Object.assign({}, cash[d]);
+      flows.filter(f => f.day === d).forEach(f => {
+        c[f.acc] -= f.cents;
+        if (f.buy) {
+          const price = closes[d][f.buy];
+          const units = Math.floor(f.cents * 500000 / (4 * price));
+          const cost = valueC(q[f.acc][f.buy], price) - valueC(q[f.acc][f.buy] - units, price);
+          q[f.acc][f.buy] -= units;
+          c[f.acc] += cost;
+          trades.push({ day: d, acc: f.acc, sym: f.buy, units, cents: cost, ref: f.ref });
+        }
+      });
+      if (DIV_DAYS.includes(d)) Object.keys(q).forEach(a => {
+        if (!q[a].VOO) return;
+        const cents = valueC(q[a].VOO, DIV_USD);
+        c[a] -= cents;
+        dividends.push({ day: d, acc: a, sym: 'VOO', cents, usd: DIV_USD });
+      });
+      qty[p] = q; cash[p] = c;
+    }
+    trades.reverse(); dividends.reverse();
+    return { days, holidays: HOLIDAYS, closes, bench, qty, cash, flows: flows.map(f => ({ day: f.day, acc: f.acc, kind: f.kind, cents: f.cents, ref: f.ref })), trades, dividends };
+    /* HISTORY-GEN:END */
+}

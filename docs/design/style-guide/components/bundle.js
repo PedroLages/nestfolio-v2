@@ -24,7 +24,7 @@
     rest.className = cx("nf-btn", "nf-btn-" + (p.variant || "secondary"), p.size === "sm" && "nf-btn-sm", p.className);
     if (!p.loadingLabel && !p.successLabel) return h("button", rest, p.icon || null, p.children);
     if (state === "loading") rest["aria-busy"] = "true";
-    var check = h("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, h("path", { d: "M5 12.5l4.2 4.2L19 7" }));
+    var check = h("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, h("path", { d: "M5 12l5 5l10 -10" }));
     function layer(key, show, kids) { return h("span", { key: key, "aria-hidden": show ? undefined : "true" }, kids); }
     return h("button", rest, h("span", { className: "nf-btn-states" },
       layer("idle", state === "idle", [p.icon ? h(R.Fragment, { key: "i" }, p.icon) : null, h("span", { key: "t" }, p.children)]),

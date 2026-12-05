@@ -1,8 +1,8 @@
 # NavItem
 
-One sidebar row on the light `surface` sidebar, with a Nestfolio line icon, a label and an optional count. In the compact sidebar it shows the icon only.
+One sidebar row on the light `surface` sidebar, with a Tabler outline icon, a label and an optional count. In the compact sidebar it shows the icon only.
 
-**Consumer provides:** `label`, a 20px Nestfolio line icon from the Icons group (inlined so it inherits `currentColor`), `href` or `onClick`, `current`, an optional `count`, and `compact`.
+**Consumer provides:** `label`, a 20px Tabler outline icon from the Icons group (inlined so it inherits `currentColor`), `href` or `onClick`, `current`, an optional `count`, and `compact`.
 
 - Rows are 36px tall with `radius-sm` (6px) corners. Rest is `muted`; hover is `surface-hover` with `ink` (hover-capable pointers only).
 - The current item has an `info-subtle` ground, a `link` label and a 3px `primary` marker on the left edge. It sets `aria-current="page"`.

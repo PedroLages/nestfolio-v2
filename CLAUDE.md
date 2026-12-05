@@ -1,0 +1,44 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Start with [AGENTS.md](AGENTS.md): its rules apply here too (glossary terms, reading the spec, issue tracker, triage labels).
+
+## Where the project is
+
+Nestfolio v2 is pre-implementation. There is no app, `package.json`, build, or lint yet. The repository holds:
+
+- `GLOSSARY.md` — the domain language. Use these terms in code, tests, docs and issues (e.g. **ledger event**, **portfolio scope**, **external cash flow**, **net investment gain**, **partial subtotal**), and respect the _Avoid_ notes.
+- `docs/design/spec.md` — the product spec. The **Daily portfolio pilot** and its **Daily pilot acceptance** criteria define the first release; month-end review is secondary. Read it before planning or verifying any user-facing or financial behaviour, and follow its "required research before implementation" section.
+- `docs/adr/` — accepted decisions. If a proposal contradicts one, name the ADR and say which decision it reopens.
+- `docs/backlog.md` — ordered pilot work (research done; next: qualify the two pilot accounts, qualify market data, prove one daily review).
+- `docs/research/` — evidence behind the decisions, notably `financial-data-comparison.md` (what to reuse from the original Nestfolio, which lives outside this repo at `/Volumes/SSD/Dev/Desktop Apps/Nestfolio`).
+- `docs/design/` — style guide (`style-guide/`), `component-css.md` (tokens, spacing, sizing rules that override the style-guide export), `product-direction.md`, and mockup PNGs.
+- `previews/` — static, fixture-driven prototypes of the dashboard and daily review.
+
+## Planned architecture (from the ADRs)
+
+One deployable TypeScript app: React Router Framework Mode on Node.js 24 LTS, Supabase (PostgreSQL + invite-only passwordless email sign-in; local Supabase and its test inbox for development; Frankfurt region). Loaders/actions validate requests and call server workflows; workflows load authorized evidence, call the financial core, and pass results to React. The financial core must stay independent of UI, storage and runtime so the dashboard and CSV export share one calculation result. Ownership is checked in the app and again by row-level security with workspace-scoped constraints. Import posting, linked transfers and corrections run in database transactions. Ledger events keep **source event identity** across imports and corrections create **ledger revisions** (ADR 0002). Closed market sessions use the eligible prior close; expected missing quotes are marked unavailable (ADR 0003). Reuse the original Nestfolio's decimal arithmetic and parity fixtures rather than floats.
+
+Financial rules that are easy to get wrong:
+- Daily gain = closing value − opening value − net external cash flow, for the same portfolio scope. A transfer is internal when both accounts are in scope and external when only one is. Withhold gain when the flow evidence is missing.
+- Value and gain are evaluated separately; with incomplete evidence show the supported amount with its coverage (e.g. "−€200 across 1 of 2 accounts") and name the account and missing input. Reporting day boundaries use Europe/Amsterdam; reporting currency is EUR.
+
+## Previews and their checks
+
+Fixture numbers are in integer cents. Run the fixture tests with Node's built-in runner:
+
+```sh
+node --test previews/daily-review/fixtures.test.cjs
+node --test previews/dark-ledger/fixtures.test.mjs
+node --test --test-name-pattern "transfer boundary" previews/daily-review/fixtures.test.cjs   # one test
+```
+
+Serve plain-HTML previews from the repo root: `python3 -m http.server 4173 --bind 127.0.0.1`, then open e.g. `/previews/dark-ledger/` or `/previews/dashboard/`.
+
+`previews/daily-review-v4/` is the current design ("Porcelain ledger"), a snapshot of a Claude Design canvas. Its `*.dc.html` files only render inside the canvas runtime, not in a browser. All its figures come from `previews/daily-review/fixtures.js`. Light boards are the source; dark values come from `tools/todark.py` (and `tools/themeify.py` for the runtime theme switch). `tools/contrast.py` checks WCAG AA pairs. `tools/run*.js FILE [stateJSON…]` execute a board's script headlessly and report unresolved template holes (`runauth.js` exits non-zero on any). See its README for palette and interaction decisions.
+
+## Tooling notes
+
+- `graft/` is a gitignored, regenerable repo map (`graft build`); `.ignore` re-admits it to ripgrep. Grep it or use `graft ask "<task>"` to locate code once source exists.
+- Issues live in GitHub `PedroLages/nestfolio-v2`; PRs are not a request surface. The only configured triage label is `ready-for-agent`.
