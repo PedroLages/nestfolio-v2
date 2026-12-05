@@ -25,8 +25,9 @@ test('resolving the tokens reproduces every light and dark value of the v4 Today
     const board = boardVariables(selector);
     assert.ok(board.size >= 25, `expected the full ${theme} block, parsed ${board.size} variables`);
     const resolved = resolveColors(theme);
-    const byBoardVar = new Map(
-      Object.entries(colorTokens).flatMap(([name, t]) => ('board' in t && t.board ? [[t.board, resolved[name]]] : [])),
+    const byBoardVar = new Map<string, string>(
+      Object.entries(colorTokens).flatMap(([name, t]) =>
+        'board' in t && t.board ? [[t.board as string, resolved[name as keyof typeof resolved]] as const] : []),
     );
     for (const [boardVar, value] of board) {
       assert.equal(byBoardVar.get(boardVar), value, `${theme} ${boardVar}`);

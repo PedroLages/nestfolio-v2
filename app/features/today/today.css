@@ -1,0 +1,160 @@
+/*
+ * Today's statement panel (v4 Main board, #nf-hero). Fluid: sizes follow the panel's own width
+ * (container queries), so the hero row never scrolls sideways at 390 or 330 px.
+ */
+
+.today { min-width: 0; }
+
+.statement {
+  container-type: inline-size;
+  min-width: 0;
+  background: var(--color-panel);
+  color: var(--color-on-ink);
+  box-shadow: var(--color-panel-edge);
+  border-radius: var(--radius-card);
+  padding: var(--space-8) 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.statement :focus-visible { outline-color: var(--color-on-ink); }
+
+.statement__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.statement__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-on-ink-muted);
+}
+
+.statement__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(62, 207, 142, .12);
+  color: var(--color-on-ink-gain-badge);
+  font-size: var(--text-label);
+  font-weight: var(--weight-emphasis);
+}
+.statement__badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-on-ink-gain); }
+
+.statement__figures {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4) var(--space-7);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.statement__title {
+  margin-bottom: 6px;
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-on-ink-muted);
+}
+
+.num, .statement__gain, .statement__return-value, .statement__closing-value, .sum__value {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: var(--font-numeric-features);
+}
+
+.statement__gain {
+  font-size: clamp(2.5rem, 16cqi, var(--text-figure-hero));
+  line-height: var(--leading-hero);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-hero);
+  white-space: nowrap;
+}
+
+[data-tone='gain'] { color: var(--color-on-ink-gain); }
+[data-tone='loss'] { color: var(--color-on-ink-loss); }
+[data-tone='moved'] { color: var(--color-on-ink-moved); }
+[data-tone='neutral'] { color: var(--color-on-ink); }
+[data-tone='total'] { color: #FFFFFF; font-weight: var(--weight-strong); }
+
+.statement__return { display: grid; gap: 6px; padding-bottom: var(--space-2); }
+.statement__return-value {
+  font-size: var(--text-figure-lg);
+  font-weight: var(--weight-emphasis);
+  letter-spacing: var(--tracking-figure);
+}
+.statement__return-label { font-size: var(--text-label); color: var(--color-on-ink-muted); max-width: 22ch; }
+
+.statement__closing { display: grid; gap: 6px; padding-bottom: var(--space-2); }
+.statement__closing-label { font-size: var(--text-label); color: var(--color-on-ink-muted); }
+.statement__closing-value {
+  font-size: var(--text-figure-lg);
+  font-weight: var(--weight-emphasis);
+  letter-spacing: var(--tracking-figure);
+  white-space: nowrap;
+}
+
+.statement__coverage { font-size: var(--text-small); color: var(--color-on-ink-body); }
+
+.statement__story {
+  font-size: var(--text-title);
+  line-height: 1.5;
+  color: var(--color-on-ink-body);
+  max-width: 60ch;
+  letter-spacing: var(--tracking-title);
+}
+
+.sum {
+  border-top: 1px solid var(--color-panel-divider);
+  padding-top: var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+}
+.sum__heading { font-size: var(--text-caption); color: var(--color-on-ink-muted); }
+
+/* Two terms a row on narrow panels, the whole sum on one row when it fits. */
+.sum__terms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+@container (min-width: 40rem) {
+  .sum__terms { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.sum__term {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'op label' 'op value';
+  column-gap: var(--space-2);
+  min-width: 0;
+}
+.sum__op {
+  grid-area: op;
+  align-self: end;
+  font-size: var(--text-figure);
+  line-height: 1.45;
+  color: var(--color-on-ink-muted);
+}
+.sum__label { grid-area: label; font-size: var(--text-caption); color: var(--color-on-ink-muted); }
+.sum__value {
+  grid-area: value;
+  margin-top: 2px;
+  font-size: var(--text-figure);
+  font-weight: var(--weight-emphasis);
+  white-space: nowrap;
+}
+
+@container (max-width: 24rem) {
+  .sum__value, .statement__closing-value, .statement__return-value { font-size: var(--text-title-sm); }
+}
+
+@media (max-width: 640px) {
+  .statement { padding: var(--space-6) var(--space-5); border-radius: 20px; }
+  .statement__story { font-size: var(--text-title-sm); }
+}
