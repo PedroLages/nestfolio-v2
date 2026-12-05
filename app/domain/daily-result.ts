@@ -55,7 +55,7 @@ export type DailyResultInput = {
 
 export type MissingInput = {
   accountId: string;
-  input: 'opening_boundary' | 'previous_close' | 'closing_price' | 'fx_rate';
+  input: 'opening_boundary' | 'previous_close' | 'closing_price' | 'fx_rate' | 'transfer_counterpart';
   day: Iso;
   instrumentId?: string;
   currency?: string;
@@ -96,7 +96,7 @@ export type ActivityRow = {
   day: Iso;
   amount: string;
   currency: string;
-  treatment: 'external_cash_flow' | 'internal_transfer';
+  treatment: 'external_cash_flow' | 'internal_transfer' | 'pending';
 };
 
 export type ScopedDailyResult = {
@@ -140,11 +140,10 @@ const single = (accountId: string, value: Dec | null, missing: MissingInput[]): 
 export function scopedDailyResult(input: DailyResultInput): ScopedDailyResult {
   const { day, previousDay, scope } = input;
   const inScope = new Set(scope);
-  const currencyOf = new Map(input.instruments.map(i => [i.id, i.currency]));
   const closes = new Map(input.marketData.closes.map(c => [`${c.instrumentId}|${c.day}`, c]));
   const rates = new Map(input.marketData.fxRates.map(r => [`${r.base}|${r.quote}|${r.day}`, r]));
   const observations = new Set<string>();
-  const accountOf = new Map(input.ledger.map(e => [e.eventId, e.accountId]));
+  const events = new Map(input.ledger.map(e => [e.eventId, e]));
 
   function rate(currency: string, onDay: Iso): Dec | null {
     if (currency === input.reportingCurrency) return new D(1);
@@ -198,17 +197,36 @@ export function scopedDailyResult(input: DailyResultInput): ScopedDailyResult {
     if (missing.length) return { ok: false, missing };
 
     let total = sum([...positions.values()].map(p => p.value));
-    for (const [currency, amount] of cash) total = add(total, mul(amount, rate(currency, onDay)!));
+    for (const [currency, amount] of cash) {
+      if (!amount.isZero()) total = add(total, mul(amount, rate(currency, onDay)!));
+    }
     return { ok: true, value: total, positions, cash };
   }
 
   const dayRevisions = input.ledger.filter(e => e.day === day && inScope.has(e.accountId));
-  const isInternal = (e: LedgerRevisionInput) =>
-    e.kind === 'transfer' && e.counterpartEventId !== null && inScope.has(accountOf.get(e.counterpartEventId) ?? '');
+  const matchedAccounts = new Map<string, string>();
+  const euroFlows = new Map<string, Dec>();
+  const flowGaps = new Map<string, MissingInput[]>();
+  for (const event of dayRevisions) {
+    const gaps = flowGaps.get(event.accountId) ?? [];
+    if (event.kind === 'transfer') {
+      const other = events.get(event.counterpartEventId ?? '');
+      if (other?.kind === 'transfer' && other.counterpartEventId === event.eventId
+        && other.accountId !== event.accountId && other.day === event.day
+        && other.currency === event.currency && decimal(event.cashAmount).negated().eq(other.cashAmount)) {
+        matchedAccounts.set(event.eventId, other.accountId);
+      } else {
+        gaps.push({ accountId: event.accountId, day, input: 'transfer_counterpart' });
+      }
+    }
+    const fx = rate(event.currency, day);
+    if (fx) euroFlows.set(event.eventId, mul(decimal(event.cashAmount), fx));
+    else gaps.push({ accountId: event.accountId, day, input: 'fx_rate', currency: event.currency });
+    flowGaps.set(event.accountId, gaps);
+  }
 
   const opening = new Map<string, Dec>();
   const closing = new Map<string, Dec>();
-  const flows = new Map<string, Dec>();
   const gains = new Map<string, Dec>();
   const openingMissing: MissingInput[] = [];
   const closingMissing: MissingInput[] = [];
@@ -225,17 +243,17 @@ export function scopedDailyResult(input: DailyResultInput): ScopedDailyResult {
     closeValuations.set(accountId, close);
     openValuations.set(accountId, open);
     // Relative to the account alone, every cash movement on the day crosses its boundary.
-    const accountFlow = sum(dayRevisions.filter(e => e.accountId === accountId).map(e => decimal(e.cashAmount)));
+    const gaps = flowGaps.get(accountId) ?? [];
+    const accountFlow = gaps.length ? null : sum(dayRevisions.filter(e => e.accountId === accountId).map(e => euroFlows.get(e.eventId)!));
 
     if (close.ok) closing.set(accountId, close.value);
     else closingMissing.push(...close.missing);
     if (open.ok) opening.set(accountId, open.value);
     else openingMissing.push(...open.missing);
-    if (close.ok && open.ok) {
-      flows.set(accountId, accountFlow);
+    if (close.ok && open.ok && accountFlow !== null) {
       gains.set(accountId, sub(sub(close.value, open.value), accountFlow));
     } else {
-      gainMissing.push(...(open.ok ? [] : open.missing), ...(close.ok ? [] : close.missing));
+      gainMissing.push(...gaps, ...(open.ok ? [] : open.missing), ...(close.ok ? [] : close.missing));
     }
 
     const currencies = new Set([...(close.ok ? close.cash.keys() : []), ...(open.ok ? open.cash.keys() : [])]);
@@ -243,7 +261,7 @@ export function scopedDailyResult(input: DailyResultInput): ScopedDailyResult {
       accountId,
       openingValue: single(accountId, open.ok ? open.value : null, open.ok ? [] : open.missing),
       closingValue: single(accountId, close.ok ? close.value : null, close.ok ? [] : close.missing),
-      netExternalCashFlow: single(accountId, open.ok && close.ok ? accountFlow : null, []),
+      netExternalCashFlow: single(accountId, open.ok && close.ok ? accountFlow : null, gaps),
       netInvestmentGain: single(accountId, gains.get(accountId) ?? null, gains.has(accountId) ? [] : gainMissing.filter(m => m.accountId === accountId)),
       cash: [...currencies].sort().map(currency => ({
         currency,
@@ -255,18 +273,18 @@ export function scopedDailyResult(input: DailyResultInput): ScopedDailyResult {
 
   // Scope flows: only movements that cross the boundary of the accounts supporting the gain.
   const gainAccounts = new Set(gains.keys());
-  const crossing = dayRevisions.filter(e => gainAccounts.has(e.accountId) && !(isInternal(e) && gainAccounts.has(accountOf.get(e.counterpartEventId!) ?? '')));
+  const crossing = dayRevisions.filter(e => gainAccounts.has(e.accountId) && !gainAccounts.has(matchedAccounts.get(e.eventId) ?? ''));
   const scopeFlows = new Map<string, Dec>();
   for (const id of gainAccounts) {
-    scopeFlows.set(id, sum(crossing.filter(e => e.accountId === id).map(e => decimal(e.cashAmount))));
+    scopeFlows.set(id, sum(crossing.filter(e => e.accountId === id).map(e => euroFlows.get(e.eventId)!)));
   }
   const gainMetric = metric(gains, gainMissing, scope);
   const changes = new Map([...gainAccounts].map(id => [id, sub(closing.get(id)!, opening.get(id)!)]));
 
   let twr: ScopedDailyResult['timeWeightedReturn'] = { status: 'unavailable', value: null, coverage: gainMetric.coverage };
   if (gainAccounts.size) {
-    const inflows = sum(crossing.map(e => decimal(e.cashAmount)).filter(a => a.gt(0)));
-    const outflows = sum(crossing.map(e => decimal(e.cashAmount)).filter(a => a.lt(0)).map(a => a.negated()));
+    const inflows = sum(crossing.map(e => euroFlows.get(e.eventId)!).filter(a => a.gt(0)));
+    const outflows = sum(crossing.map(e => euroFlows.get(e.eventId)!).filter(a => a.lt(0)).map(a => a.negated()));
     const startValue = add(sum([...gainAccounts].map(id => opening.get(id)!)), inflows);
     const endValue = add(sum([...gainAccounts].map(id => closing.get(id)!)), outflows);
     if (startValue.gt(0)) {
@@ -290,7 +308,18 @@ export function scopedDailyResult(input: DailyResultInput): ScopedDailyResult {
     }
   }
 
-  const ledgerRevisionIds = dayRevisions.map(e => e.revisionId);
+  function activityTreatment(event: LedgerRevisionInput): ActivityRow['treatment'] {
+    if (event.kind !== 'transfer') return 'external_cash_flow';
+    const counterpart = matchedAccounts.get(event.eventId);
+    if (!counterpart) return 'pending';
+    const coveredScope = gainAccounts.has(event.accountId) ? gainAccounts : inScope;
+    return coveredScope.has(counterpart) ? 'internal_transfer' : 'external_cash_flow';
+  }
+
+  const ledgerRevisionIds = new Set(dayRevisions.map(e => e.revisionId));
+  for (const event of dayRevisions) {
+    if (matchedAccounts.has(event.eventId)) ledgerRevisionIds.add(events.get(event.counterpartEventId!)!.revisionId);
+  }
   return {
     day,
     previousDay,
@@ -313,8 +342,8 @@ export function scopedDailyResult(input: DailyResultInput): ScopedDailyResult {
       day: e.day,
       amount: str(decimal(e.cashAmount)),
       currency: e.currency,
-      treatment: isInternal(e) ? 'internal_transfer' : 'external_cash_flow',
+      treatment: activityTreatment(e),
     })),
-    evidence: { ledgerRevisionIds, marketObservationIds: [...observations].sort() },
+    evidence: { ledgerRevisionIds: [...ledgerRevisionIds], marketObservationIds: [...observations].sort() },
   };
 }

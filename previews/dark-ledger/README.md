@@ -6,4 +6,4 @@ The read-only workspace defaults to all accounts and the 2 December 2026 close. 
 
 All balances, observations, source events, and receipts are synthetic. USD reporting uses the sample's fixed rate of 1 USD = 0.80 EUR. Ledger evidence retains the original booked EUR amount.
 
-Run the reconciliation checks with `node --test previews/dark-ledger/fixtures.test.mjs`.
+Run the reconciliation checks with `node --test tests/parity/dark-ledger/fixtures.test.mjs`.

@@ -107,3 +107,29 @@ test('evidence lists the ledger revisions and market observations behind the res
   assert.ok(r.evidence.marketObservationIds.includes('close:NVDA:2026-12-02'));
   assert.ok(r.evidence.marketObservationIds.includes('fx:USD:EUR:2026-12-01'));
 });
+
+test('foreign deposits use their EUR value for external flows and investment gain', () => {
+  const input = dailyResultInput(sample, '2026-12-02', ['brokerage', 'retirement']);
+  const deposit = input.ledger.find(event => event.kind === 'deposit' && event.day === input.day)!;
+  deposit.cashAmount = '1250';
+  deposit.currency = 'USD';
+  const review = scopedDailyResult(input);
+  assert.equal(review.netExternalCashFlow.amount, '1000');
+  assert.equal(review.netInvestmentGain.amount, '422.8');
+  assert.equal(review.timeWeightedReturn.value, result(input.day).timeWeightedReturn.value);
+});
+
+test('confirmed zero cash needs no exchange rate', () => {
+  const input = dailyResultInput(sample, '2026-12-02', ['brokerage', 'retirement']);
+  input.accounts[0].openingBoundary!.cash.push({ currency: 'JPY', amount: '0' });
+  assert.equal(scopedDailyResult(input).closingValue.amount, '77928.4');
+});
+
+test('a transfer without its other leg leaves the affected gain pending', () => {
+  const input = dailyResultInput(sample, '2026-12-01', ['retirement']);
+  input.ledger = input.ledger.filter(event => event.accountId === 'retirement');
+  const review = scopedDailyResult(input);
+  assert.equal(cents(review.closingValue.amount), '35939.20');
+  assert.equal(review.netInvestmentGain.amount, null);
+  assert.equal(review.activity[0].treatment, 'pending');
+});

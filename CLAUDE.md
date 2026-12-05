@@ -58,7 +58,7 @@ Serve plain-HTML previews from the repo root: `python3 -m http.server 4173 --bin
 
 ## Design tokens
 
-`app/styles/tokens.ts` is the single source of the v4 colour, type and spacing tokens (light and dark). `npm run tokens` regenerates `app/styles/tokens.css`, which the app imports globally; `npm test` fails if the CSS drifts, if a token stops reproducing the Today board's variable blocks, or if a contrast pair in `contrastPairs` misses WCAG AA (text) or 3:1 (marks). Conventions and colour roles: `docs/design/component-css.md`.
+`app/styles/tokens.ts` is the single source of the v4 colour, type and spacing tokens (light and dark). `npm run tokens` regenerates `app/styles/tokens.css`, which the app imports globally; `npm test` fails if the CSS drifts, if a token stops reproducing the captured Today palette in `app/styles/v4-reference.json`, or if a contrast pair in `contrastPairs` misses WCAG AA (text) or 3:1 (marks). Conventions and colour roles: `docs/design/component-css.md`.
 
 ## Tooling notes
 

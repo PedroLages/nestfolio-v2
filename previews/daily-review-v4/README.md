@@ -169,7 +169,7 @@ render inside the canvas, not when opened straight in a browser. Every figure co
   (CSV-002…013), each buys VOO the same day at the close (cost = change in rounded value, so a buy never shows as gain); one
   Brokerage withdrawal of €2,500 on 14 Aug; VOO pays $1.78 a share quarterly into cash (counts as market result, credited to VOO).
   USD/EUR stays 0.80 throughout. Market drift slides mid-Feb → early Apr, recovers by late May; noise is demeaned so the shape is
-  set, not luck. The board carries the same code between `HISTORY-GEN:BEGIN/END`; `fixtures.test.cjs` checks the text is
+  set, not luck. The board carries the same code between `HISTORY-GEN:BEGIN/END`; `previews/daily-review/performance-board.test.cjs` checks the text is
   identical, the outputs are deep-equal, 30 Nov lands exactly on the fixtures, quantities never fall going forward, and the
   real-day figures below. 5 of 5 tests pass. Today, Holdings, Activity and Accounts are unchanged and still claim nothing before 30 Nov.
 - Figures (all accounts). Since 30 Nov: +0.93% time-weighted, +0.93% money-weighted, +€1,000.00 moved, ▲ +€714.20 market;

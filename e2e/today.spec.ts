@@ -75,16 +75,14 @@ test.describe('without JavaScript', () => {
 });
 
 test('the browser receives finished figures, not inputs to calculate them', async ({ page }) => {
-  const payloads: string[] = [];
-  page.on('response', async response => {
-    if (response.request().resourceType() === 'document' || response.url().includes('.data')) {
-      payloads.push(await response.text());
-    }
-  });
-  await page.goto('/sample/today?day=2026-12-02');
-  await page.getByRole('link', { name: 'Today' }).click();
+  const document = await page.goto('/sample/today?day=2026-12-02');
+  const html = await document!.text();
+  const [navigation] = await Promise.all([
+    page.waitForResponse(response => new URL(response.url()).pathname.endsWith('.data')),
+    page.getByRole('link', { name: 'Today' }).click(),
+  ]);
+  const sent = html + await navigation.text();
   await expect(hero(page).getByTestId('gain')).toHaveText('+€422.80');
-  const sent = payloads.join('\n');
   expect(sent).toContain('+€422.80');
   // No prices, quantities or exact amounts reach the browser.
   expect(sent).not.toContain('625.00');

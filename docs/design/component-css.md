@@ -1,6 +1,6 @@
 # Component CSS conventions
 
-Use component-scoped CSS and one shared set of CSS custom properties: the Daily Review v4 "Porcelain ledger" tokens. The [v4 boards](../../previews/daily-review-v4/README.md) are the visual reference; the Today board (`Main.dc.html`) is the source of the palette.
+Use component-scoped CSS and one shared set of CSS custom properties: the Daily Review v4 "Porcelain ledger" tokens. The [captured v4 boards](../../README.md#design-recovery) are the visual reference. The light and dark palette from the captured Today board is in `app/styles/v4-reference.json`.
 
 The [Nestfolio style guide](style-guide/README.md) and [UI polish notes](style-guide/ui-polish.md) still apply to icons, motion and component states. Their colour themes, sidebar layout and the export's `style-guide/tokens.css` and `tokens.json` are retired for v2: use the tokens below wherever they differ.
 
