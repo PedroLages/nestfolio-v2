@@ -33,6 +33,8 @@ export type HoldingRow = HoldingMark & {
   priceMove: string;
   priceTone: Tone;
   value: string;
+  /** Set when only some of the holding's accounts can be valued: which ones the value covers. */
+  valueSub: string;
   weight: string;
   weightBar: number;
   day: string;
@@ -69,7 +71,32 @@ export function holdingsView(review: DailyReview) {
   const isAll = scope.length === accounts.length;
   const scopeName = isAll ? 'All accounts' : scope.length === 1 ? scope[0].name : scope.map((a) => a.name).join(' and ');
   const total = r.closingValue.amount === null ? null : new D(r.closingValue.amount);
+  const complete = r.closingValue.status === 'complete';
   const short = dayShort(review.day);
+  const nameOf = (accountId: string) => scope.find((a) => a.id === accountId)?.name ?? 'An account';
+  const instrumentName = (id?: string) => inputs.instruments.find((i) => i.id === id)?.name ?? 'a holding';
+  /** Why an account has no closing value on the review day, in words. */
+  const waitsFor = (accountId: string) => {
+    const reasons = r.closingValue.missing
+      .filter((m) => m.accountId === accountId)
+      .map((m) =>
+        m.input === 'closing_price'
+          ? `${instrumentName(m.instrumentId)}'s close`
+          : m.input === 'fx_rate'
+            ? `the ${m.currency ?? 'USD'}/EUR rate`
+            : m.input === 'activity_coverage' || m.input === 'previous_close'
+              ? `activity confirmed through ${short}`
+              : m.input.replaceAll('_', ' '),
+      );
+    return andJoin([...new Set(reasons)]);
+  };
+  const uncovered = scope.filter((a) => !r.closingValue.coverage.accountIds.includes(a.id));
+  const coverage = complete
+    ? null
+    : {
+        across: `across ${r.closingValue.coverage.accountIds.length} of ${r.closingValue.coverage.of} accounts`,
+        waiting: uncovered.map((a) => `${a.name} waits for ${waitsFor(a.id)} on ${short}`).join(' · '),
+      };
 
   // ---- positions in scope
   const contributions = r.contributions.filter((c) => c.accounts.some((a) => scope.some((s) => s.id === a.accountId)));
@@ -79,27 +106,37 @@ export function holdingsView(review: DailyReview) {
     currency === 'EUR' ? null : inputs.marketData.fxRates.find((f) => f.base === currency && f.quote === 'EUR' && f.day === day) ?? null;
 
   type Raw = { row: Omit<HoldingRow, 'rank'>; keys: Record<HoldingsSortKey, string | number> };
-  const raws: Raw[] = contributions.map((c) => {
+  const unvalued = r.unvalued.filter((u) => scope.some((s) => s.id === u.accountId));
+  const instrumentIds = [...new Set([...contributions.map((c) => c.instrumentId), ...unvalued.map((u) => u.instrumentId)])];
+  const raws: Raw[] = instrumentIds.map((instrumentId) => {
+    const c = contributions.find((x) => x.instrumentId === instrumentId) ?? { instrumentId, gain: null, closingValue: null, accounts: [] };
+    const waiting = unvalued.filter((u) => u.instrumentId === instrumentId);
+    const partial = waiting.length > 0;
     const instrument = inputs.instruments.find((i) => i.id === c.instrumentId)!;
     const symbol = instrument.symbol ?? '?';
     const name = instrument.name ?? symbol;
     const kind: Kind = instrument.kind === 'etf' ? 'etf' : 'stock';
-    const value = c.closingValue === null ? null : new D(c.closingValue);
-    const gain = c.gain === null ? null : new D(c.gain);
-    const qty = c.accounts.reduce((n, a) => n.plus(a.quantity), new D(0));
+    // The supported value: the accounts that can be valued. Gain is withheld unless every account is.
+    const value = c.closingValue === null || !c.accounts.length ? null : new D(c.closingValue);
+    const gain = c.gain === null || partial ? null : new D(c.gain);
+    const qty = [...c.accounts, ...waiting].reduce((n, a) => n.plus(a.quantity), new D(0));
     const closes = closesOf(c.instrumentId);
     const close = closes.find((x) => x.day === review.day) ?? null;
     const prior = r.previousDay ? closes.find((x) => x.day === r.previousDay) ?? null : null;
     const move = close && prior && !new D(prior.price).isZero() ? new D(close.price).div(prior.price).minus(1) : null;
     const fx = fxFor(instrument.currency, review.day);
     const daily = history.slice(1).map((h) => h.contributions.find((x) => x.instrumentId === c.instrumentId)?.gain);
-    const since = daily.some((g) => g === null) ? null : daily.reduce<Dec>((n, g) => n.plus(g ?? 0), new D(0));
+    const since = partial || daily.some((g) => g === null) ? null : daily.reduce<Dec>((n, g) => n.plus(g ?? 0), new D(0));
     const startValue = base.contributions.find((x) => x.instrumentId === c.instrumentId)?.closingValue;
     const sinceRatio = since && startValue && !new D(startValue).isZero() ? since.div(startValue) : null;
-    const held = c.accounts
+    type Held = { account: (typeof scope)[number]; a: { accountId: string; quantity: string; gain: string | null; closingValue: string | null } };
+    const held = [...c.accounts, ...waiting.map((u) => ({ ...u, gain: null, closingValue: null }))]
       .map((a) => ({ account: scope.find((s) => s.id === a.accountId), a }))
-      .filter((x): x is { account: NonNullable<typeof x.account>; a: (typeof c.accounts)[number] } => Boolean(x.account));
+      .filter((x): x is Held => Boolean(x.account));
     const missing = r.closingValue.missing.find((m) => m.instrumentId === c.instrumentId) ?? r.netInvestmentGain.missing.find((m) => m.instrumentId === c.instrumentId);
+    const accountWait = partial && !missing
+      ? `${andJoin(waiting.map((u) => nameOf(u.accountId)))} can't be valued for ${short} until ${andJoin(waiting.map((u) => waitsFor(u.accountId)))} arrives, so ${symbol} there waits. Nothing is estimated.`
+      : null;
     const rate = fx ? trimRate(new D(fx.rate)) : null;
     const listing = `${instrument.listing ?? instrument.currency}${kind === 'etf' ? ' · exchange-traded fund' : ' · stock'}`;
     const evidence = [
@@ -139,8 +176,9 @@ export function holdingsView(review: DailyReview) {
       priceMove: move ? signedPct(move) : '—',
       priceTone: toneOf(move),
       value: value ? money(value) : '—',
-      weight: value && total ? share(value, total) : '—',
-      weightBar: value && total && !total.isZero() ? Math.min(100, Number(value.div(total).times(300).toFixed(1))) : 0,
+      valueSub: value && partial ? `${andJoin(c.accounts.map((a) => nameOf(a.accountId)))} only` : '',
+      weight: complete && value && total ? share(value, total) : '—',
+      weightBar: complete && value && total && !total.isZero() ? Math.min(100, Number(value.div(total).times(300).toFixed(1))) : 0,
       day: gain ? signedMoney(gain) : '—',
       dayTone: toneOf(gain),
       since: since ? signedMoney(since) : '—',
@@ -153,18 +191,18 @@ export function holdingsView(review: DailyReview) {
           mono: account.monogram,
           name: account.name,
           qty: `${quantity(new D(a.quantity))} sh`,
-          value: a.closingValue === null ? '—' : money(a.closingValue),
+          value: a.closingValue === null ? 'waits' : money(a.closingValue),
         })),
         contribution: held.length > 1 && gain ? `Together ${signedMoney(gain)} on ${short}: ${held.map(({ account, a }) => `${account.name} ${a.gain === null ? '—' : money(a.gain, true)}`).join(', ')}` : null,
-        formula: close && value ? `${qtyText} × ${priceText}${rate ? ` × ${rate}` : ''} = ${money(value)}` : `${qtyText} × no close`,
+        formula: partial ? '' : close && value ? `${qtyText} × ${priceText}${rate ? ` × ${rate}` : ''} = ${money(value)}` : `${qtyText} × no close`,
         formulaHidden: `quantity × ${priceText}${rate ? ` × ${rate}` : ''}`,
         listing,
         evidence,
-        missing: missing
+        missing: accountWait ?? (missing
           ? missing.input === 'fx_rate'
             ? `No ${instrument.currency}/EUR rate for ${short} yet, so ${symbol}'s value and market result wait. Nothing is estimated.`
             : `No closing price for ${symbol} on ${short}: the market data hasn't published it, so its value and market result wait. Nothing is estimated.`
-          : null,
+          : null),
         spark: dots.length > 1 ? { points: dots.map((d) => `${d.x},${d.y}`).join(' '), dots, aria: `${symbol} closed at ${dots.map((d) => `${d.price} on ${d.label}`).join(', ')}` } : null,
       },
     };
@@ -188,6 +226,7 @@ export function holdingsView(review: DailyReview) {
     : null;
   const cash = total && invested ? total.minus(invested) : null;
   const accountCash = scope.map((account) => {
+    if (uncovered.includes(account)) return { account, eur: null };
     const own = r.accounts.find((a) => a.accountId === account.id);
     const eur = own?.cash.filter((c) => c.currency === 'EUR').reduce((n, c) => n.plus(c.closing), new D(0)) ?? new D(0);
     return { account, eur };
@@ -212,14 +251,15 @@ export function holdingsView(review: DailyReview) {
         name: 'Euro cash',
         kind: 'stock',
         isCash: true,
-        tiles: accountCash.filter((c) => !c.eur.isZero()).map(({ account }) => ({ mono: account.monogram, name: account.name })),
+        tiles: accountCash.filter((c) => c.eur && !c.eur.isZero()).map(({ account }) => ({ mono: account.monogram, name: account.name })),
         qty: '',
         price: '',
         priceMove: '',
         priceTone: 'neutral',
         value: money(cash),
-        weight: total ? share(cash, total) : '—',
-        weightBar: total && !total.isZero() ? Math.max(0, Math.min(100, Number(cash.div(total).times(300).toFixed(1)))) : 0,
+        valueSub: complete ? '' : `${andJoin(accountCash.filter((c) => c.eur).map((c) => c.account.name))} only`,
+        weight: complete && total ? share(cash, total) : '—',
+        weightBar: complete && total && !total.isZero() ? Math.max(0, Math.min(100, Number(cash.div(total).times(300).toFixed(1)))) : 0,
         day: money('0'),
         dayTone: 'neutral',
         since: '—',
@@ -244,22 +284,23 @@ export function holdingsView(review: DailyReview) {
   const footer = (kind: 'all' | Kind) => {
     if (kind === 'all')
       return {
-        label: 'Total',
+        label: complete ? 'Total' : `Total ${coverage!.across}`,
         value: total ? money(total) : '—',
-        weight: total ? '100.0%' : '—',
+        weight: complete && total ? '100.0%' : '—',
         day: dayAll ? signedMoney(dayAll) : '—',
         dayTone: toneOf(dayAll),
         since: sinceAll ? signedMoney(sinceAll) : '—',
         sinceTone: toneOf(sinceAll),
       };
+    if (!complete) return { label: 'Shown', value: '—', weight: '—', day: '—', dayTone: 'neutral' as Tone, since: '—', sinceTone: 'neutral' as Tone };
     const list = raws.filter((x) => x.row.kind === kind);
     const value = sumOf(list, (x) => (x.row.value === '—' ? -Infinity : contributions.find((c) => c.instrumentId === x.row.id)!.closingValue!));
-    const day = sumOf(list, (x) => contributions.find((c) => c.instrumentId === x.row.id)!.gain ?? -Infinity);
+    const day = sumOf(list, (x) => x.keys.day);
     const since = sumOf(list, (x) => x.keys.since);
     return {
       label: 'Shown',
       value: value ? money(value) : '—',
-      weight: value && total ? share(value, total) : '—',
+      weight: complete && value && total ? share(value, total) : '—',
       day: day ? signedMoney(day) : '—',
       dayTone: toneOf(day),
       since: since ? signedMoney(since) : '—',
@@ -270,8 +311,8 @@ export function holdingsView(review: DailyReview) {
   // ---- where your money sits
   const ranked = rows.filter((p) => p.value !== '—').map((p) => ({ p, v: new D(contributions.find((c) => c.instrumentId === p.id)!.closingValue!) }));
   const allocation = (() => {
-    if (!total || !invested || total.lte(0) || !ranked.length) return null;
-    const segs = ranked.slice(0, 4).map(({ p, v }) => ({ key: p.symbol, label: p.symbol, pct: share(v, total), flex: Number(v.div(total).times(100).toFixed(3)), ids: [p.id], kind: 'holding' as const }));
+    if (!complete || !total || !invested || total.lte(0) || !ranked.length) return null;
+    const segs = ranked.slice(0, 4).map(({ p, v }) => ({ key: p.id, label: p.symbol, pct: share(v, total), flex: Number(v.div(total).times(100).toFixed(3)), ids: [p.id], kind: 'holding' as const }));
     const rest = ranked.slice(4);
     if (rest.length) {
       const v = rest.reduce((n, x) => n.plus(x.v), new D(0));
@@ -289,7 +330,7 @@ export function holdingsView(review: DailyReview) {
     // The bar width (px) at which a segment's label fits inside it; the CSS hides it below that.
     const SIZES = [260, 300, 340, 420, 520, 640, 760, 900, 1100, 1160];
     const valueOf = (g: (typeof groups)[number]) =>
-      g.kind === 'cash' ? cash! : g.key === 'MORE' ? rest.reduce((n, x) => n.plus(x.v), new D(0)) : ranked.find((x) => x.p.symbol === g.key)!.v;
+      g.kind === 'cash' ? cash! : g.key === 'MORE' ? rest.reduce((n, x) => n.plus(x.v), new D(0)) : ranked.find((x) => x.p.id === g.key)!.v;
     return {
       aria: `Share of ${money(total)} by holding`,
       segments: groups.map((s, i) => {
@@ -311,7 +352,7 @@ export function holdingsView(review: DailyReview) {
       topPct: share(topValue, total),
       facts: [
         { figure: share(topValue, total), text: `in your top ${top.length === 3 ? 'three' : top.length}: ${andJoin(top.map((x) => x.p.symbol))}` },
-        { figure: share(usdValue, total), text: `priced in US dollars · a 1% move in USD/EUR ≈ ${money(usdValue.times('0.01').toDecimalPlaces(0))}`.replace(/\.00$/, '') },
+        { figure: share(usdValue, total), text: `priced in US dollars · a 1% move in USD/EUR ≈ ${money(usdValue.times('0.001').toDecimalPlaces(0).times(10)).replace(/\.00$/, '')}` },
         {
           figure: share(etfValue, total),
           text: etfs.length
@@ -339,17 +380,20 @@ export function holdingsView(review: DailyReview) {
       day: short,
       fx: fxToday ? `USD/EUR ${trimRate(new D(fxToday.rate))}` : null,
     },
+    /** With incomplete evidence: the total is the supported amount, and this says what it covers and what waits. */
+    coverage,
+    allocationWaiting: complete ? null : `Shares wait until every account has a closing value: ${coverage!.waiting}.`,
     scopes: [
       { slug: 'all', mono: 'ALL', label: 'All accounts', selected: isAll, ...scopeHref('all') },
       ...accounts.map((a) => ({ slug: a.slug, mono: a.monogram, label: a.name, selected: !isAll && scope.length === 1 && scope[0].id === a.id, ...scopeHref(a.slug) })),
     ],
     cards: [
-      { label: 'Invested', value: invested ? money(invested) : '—', tone: 'neutral' as Tone, note: invested && total ? `${share(invested, total)} of the portfolio` : '' },
+      { label: 'Invested', value: invested ? money(invested) : '—', tone: 'neutral' as Tone, note: !complete ? (invested ? coverage!.across : '') : invested && total ? `${share(invested, total)} of the portfolio` : '' },
       {
         label: 'Cash',
         value: cash ? money(cash) : '—',
         tone: 'neutral' as Tone,
-        note: scope.length > 1 ? accountCash.map(({ account, eur }) => `${account.monogram} ${money(eur)}`).join(' · ') : cash?.isNegative() ? 'Below zero in this account' : 'Held in euros',
+        note: scope.length > 1 ? accountCash.map(({ account, eur }) => `${account.monogram} ${eur ? money(eur) : 'waits'}`).join(' · ') : cash?.isNegative() ? 'Below zero in this account' : 'Held in euros',
       },
       {
         label: `Market result · ${short}`,

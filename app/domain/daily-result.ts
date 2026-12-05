@@ -139,13 +139,18 @@ export type ScopedDailyResult = {
   timeWeightedReturn: { status: MetricStatus; value: string | null; coverage: Coverage };
   accounts: AccountResult[];
   contributions: Contribution[];
+  /**
+   * Positions in scope accounts whose closing value is unavailable because a price or rate is
+   * missing: the quantity is known, the value is not. Never part of any amount above.
+   */
+  unvalued: { accountId: string; instrumentId: string; quantity: string }[];
   activity: ActivityRow[];
   evidence: { ledgerRevisionIds: string[]; marketObservationIds: string[] };
 };
 
 type Valuation =
   | { ok: true; value: Dec; positions: Map<string, { quantity: Dec; value: Dec }>; cash: Map<string, Dec> }
-  | { ok: false; missing: MissingInput[] };
+  | { ok: false; missing: MissingInput[]; quantities?: Map<string, Dec> };
 
 const ZERO = new D(0);
 
@@ -235,7 +240,7 @@ export function scopedDailyResult(input: DailyResultInput): ScopedDailyResult {
       if (!fx) missingRates.add(currency);
     }
     for (const currency of missingRates) missing.push({ accountId, input: 'fx_rate', currency, day: onDay });
-    if (missing.length) return { ok: false, missing };
+    if (missing.length) return { ok: false, missing, quantities };
 
     let total = sum([...positions.values()].map((p) => p.value));
     for (const [currency, amount] of cash) {
@@ -440,6 +445,13 @@ export function scopedDailyResult(input: DailyResultInput): ScopedDailyResult {
     contributions: [...contributions.values()].sort((a, b) =>
       a.gain === null || b.gain === null ? 0 : decimal(b.gain).abs().cmp(decimal(a.gain).abs()),
     ),
+    unvalued: scope.flatMap((accountId) => {
+      const close = closeValuations.get(accountId)!;
+      if (close.ok || !close.quantities) return [];
+      return [...close.quantities]
+        .filter(([, quantity]) => !quantity.isZero())
+        .map(([instrumentId, quantity]) => ({ accountId, instrumentId, quantity: str(quantity) }));
+    }),
     activity: dayRevisions.map((e) => ({
       eventId: e.eventId,
       revisionId: e.revisionId,

@@ -87,6 +87,15 @@ test('a missing close withholds the account and labels the supported subtotal wi
   ]);
   assert.equal(cents(r.netInvestmentGain.amount), '467.60');
   assert.equal(r.timeWeightedReturn.status, 'partial');
+  // The withheld account's positions keep their quantities but get no value.
+  assert.ok(r.contributions.every((c) => c.accounts.every((a) => a.accountId === 'brokerage')));
+  assert.deepEqual(
+    r.unvalued.map((u) => u.instrumentId).sort(),
+    ['AAPL', 'AVGO', 'MU', 'PLTR', 'TSM', 'VOO'],
+  );
+  assert.ok(r.unvalued.every((u) => u.accountId === 'retirement'));
+  assert.equal(r.unvalued.find((u) => u.instrumentId === 'AAPL')?.quantity, '50');
+  assert.deepEqual(result('2026-12-02').unvalued, []);
 });
 
 test('a missing exchange rate names the currency and withholds every account holding it', () => {

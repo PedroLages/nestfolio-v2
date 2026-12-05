@@ -82,6 +82,11 @@ export function HoldingsPage({ view }: { view: HoldingsView }) {
             {view.subtitle.count} · closing prices <b>{view.subtitle.day}</b>
             {view.subtitle.fx && ` · ${view.subtitle.fx}`}
           </p>
+          {view.coverage && (
+            <p className="num holdings__coverage" role="note">
+              <b>{view.coverage.across}</b> · {view.coverage.waiting}
+            </p>
+          )}
         </div>
         <nav aria-label="Accounts" className="holdings__scopes">
           {view.scopes.map((s) => (
@@ -103,6 +108,12 @@ export function HoldingsPage({ view }: { view: HoldingsView }) {
         ))}
       </section>
 
+      {view.allocationWaiting && (
+        <section aria-labelledby="mix-h" className="card mix">
+          <h2 id="mix-h">Where your money sits</h2>
+          <p className="mix__note">{view.allocationWaiting}</p>
+        </section>
+      )}
       {view.allocation && (
         <section aria-labelledby="mix-h" className="card mix">
           <div className="mix__head">
@@ -248,7 +259,7 @@ export function HoldingsPage({ view }: { view: HoldingsView }) {
           </div>
           <div role="rowgroup">
             <div role="row" className="hrow hrow--foot num">
-              <span role="cell" className="c-hold">{filtered ? (footer ? 'Shown' : `${shown.length + (cashShown ? 1 : 0)} shown`) : 'Total'}</span>
+              <span role="cell" className="c-hold">{filtered ? (footer ? 'Shown' : `${shown.length + (cashShown ? 1 : 0)} shown`) : (footer?.label ?? 'Total')}</span>
               <span role="cell" className="c-qty" />
               <span role="cell" className="c-price" />
               <span role="cell" className="c-value">{footer ? balance(footer.value) : ''}</span>
@@ -314,11 +325,16 @@ function Row({ row, open, lit, onToggle }: { row: HoldingRow; open: boolean; lit
         <span>{row.price}</span>
         <small data-tone={row.priceTone}>{row.priceMove}</small>
       </span>
-      <span role="cell" className="c-value">{balance(row.value)}</span>
+      <span role="cell" className="c-value">
+        <span>{balance(row.value)}</span>
+        {row.valueSub && <small>{row.valueSub}</small>}
+      </span>
       <span role="cell" className="c-weight">
-        <span aria-hidden="true" className="hrow__wbar">
-          <span style={{ width: row.weightBar + '%' }} />
-        </span>
+        {row.weight !== '—' && (
+          <span aria-hidden="true" className="hrow__wbar">
+            <span style={{ width: row.weightBar + '%' }} />
+          </span>
+        )}
         <span>{row.weight}</span>
       </span>
       <span role="cell" className="c-day" data-tone={row.dayTone}>{balance(row.day)}</span>
@@ -347,7 +363,7 @@ function Panel({ row, hidden, costBasis }: { row: HoldingRow; hidden: boolean; c
           </div>
         ))}
         {p.contribution && <p className="num hpanel__line">{balance(p.contribution)}</p>}
-        <p className="num hpanel__line">{hidden ? p.formulaHidden : p.formula}</p>
+        {p.formula && <p className="num hpanel__line">{hidden ? p.formulaHidden : p.formula}</p>}
         <p className="hpanel__muted">{p.listing}</p>
       </div>
       <div className="hpanel__col">

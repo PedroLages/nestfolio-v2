@@ -1,6 +1,8 @@
 /* Holdings, as drawn on the v4 Holdings board (Holdings.dc.html). Colours and type come from tokens.css. */
 
 .holdings { display: grid; gap: var(--space-5); min-width: 0; }
+:where(.holdings) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+:where(.holdings) button:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-control); }
 
 /* ---- head: eyebrow, total, account scopes */
 .holdings__head { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); align-items: flex-end; justify-content: space-between; }
@@ -16,6 +18,8 @@
 .holdings__total { margin: 0; font-size: 2.75rem; font-weight: var(--weight-emphasis); letter-spacing: -0.035em; line-height: 1.05; }
 .holdings__sub { margin: var(--space-2) 0 0; font-size: var(--text-body); color: var(--color-text-body); }
 .holdings__sub b { font-weight: var(--weight-strong); color: var(--color-ink); }
+.holdings__coverage { margin: 6px 0 0; font-size: var(--text-small); color: var(--color-text-body); }
+.holdings__coverage b { font-weight: var(--weight-strong); color: var(--color-ink); }
 
 .holdings__scopes { display: flex; gap: 2px; padding: 4px; border-radius: var(--radius-field); background: var(--color-surface); box-shadow: 0 0 0 1px var(--color-border); }
 .holdings__scopes a {
@@ -216,7 +220,8 @@
 .c-price { display: grid; justify-items: end; }
 .c-price small, .c-since small { font-size: var(--text-caption); }
 .c-since small { color: var(--color-text-muted); }
-.c-value { font-weight: var(--weight-strong); }
+.c-value { font-weight: var(--weight-strong); display: grid; justify-items: end; }
+.c-value small { font-size: var(--text-caption); font-weight: var(--weight-regular); color: var(--color-text-muted); }
 .c-day { font-weight: var(--weight-emphasis); }
 .c-since { display: grid; justify-items: end; }
 .c-since > span { font-weight: var(--weight-emphasis); }

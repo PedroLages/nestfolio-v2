@@ -27,7 +27,7 @@ async function shoot(page: Page, board: string, target: string, width: number, t
   await page.goto(target);
   await expect(page.locator('h1').first()).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: path.join(out, `${board}-${width}-${theme}.jpg`), fullPage: true, type: 'jpeg', quality: 82 });
+  await page.screenshot({ path: path.join(out, `${board}-${width}-${theme}.jpg`), fullPage: true, type: 'jpeg', quality: 82, animations: 'disabled' });
 }
 
 test('pilot screens fit desktop and phone in both palettes', async ({ page, request }) => {
