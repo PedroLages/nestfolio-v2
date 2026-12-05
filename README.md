@@ -43,6 +43,8 @@ Use `npm run invite -- investor@example.test "Pilot workspace"` against the loca
 | Classification and ingestion | Synthetic tests post an append-only classification, inspect a CSV receipt, re-upload it and reconcile a read-only Flex report. |
 | Screen comparisons | The browser suite captures Today, Holdings, Activity, Accounts, Settings and sign-in in both themes at three widths. See the [light comparison](docs/design/verification/pilot-light.jpg) and [dark comparison](docs/design/verification/pilot-dark.jpg). The left column uses a local static rendering of the historical canvas. The right uses the running app with a synthetic private workspace. |
 
+On 5 December 2026 a clean archive of retirement commit `f4b96b8` installed from the lockfile, started a fresh local stack, applied the migrations, seeded the sample and passed type checking. All 48 unit and parity tests and 39 Chromium tests passed against the production build. The two-source test independently reconciled €100 of synthetic broker cash and €70 in the synthetic CSV account, including a €50 deposit, to a €170 closing value and €0 gain. Restoring the final prototype ZIP reproduced all 105 source files byte for byte, including the two fixture links stored as portable files.
+
 Real-account cutoff, final availability and live market-data qualification are separate launch checks. The local workflows use illustrative inputs.
 
 [Cutover issue #33](https://github.com/PedroLages/nestfolio-v2/issues/33) and [pilot spec #15](https://github.com/PedroLages/nestfolio-v2/issues/15).
