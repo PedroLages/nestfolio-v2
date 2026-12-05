@@ -6,10 +6,39 @@
     "node": ">=24"
   },
   "scripts": {
+    "dev": "react-router dev --host 127.0.0.1",
+    "build": "react-router build",
+    "start": "react-router-serve ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc",
     "test": "node --test",
-    "tokens": "node app/styles/write-tokens-css.ts"
+    "test:e2e": "playwright test",
+    "tokens": "node app/styles/write-tokens-css.ts",
+    "stack:start": "node scripts/stack.ts start",
+    "stack:stop": "node scripts/stack.ts stop",
+    "stack:status": "node scripts/stack.ts status",
+    "db:reset": "node scripts/stack.ts reset && node scripts/seed.ts",
+    "db:seed": "node scripts/seed.ts"
   },
   "dependencies": {
-    "decimal.js": "10.6.0"
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "@react-router/node": "8.5.3",
+    "@react-router/serve": "8.5.3",
+    "decimal.js": "10.6.0",
+    "isbot": "5.2.5",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@react-router/dev": "8.5.3",
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
   }
 }

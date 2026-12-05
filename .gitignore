@@ -5,3 +5,14 @@
 /graft/
 
 /node_modules/
+
+# App
+/build/
+/.react-router/
+# Per-worktree local Supabase stack (scripts/stack.ts)
+/.stack/
+.env.local
+supabase/.temp/
+# Playwright
+/test-results/
+/playwright-report/
