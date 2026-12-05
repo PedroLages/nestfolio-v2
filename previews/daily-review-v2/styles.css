@@ -556,3 +556,21 @@ body.collapsed .dev-pill > :not(.dev-dot) { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
+
+#compact-identity { display: none; }
+@media (max-width: 860px) {
+  .gain-first .topbar { flex-direction: column; align-items: stretch; }
+  .gain-first .topbar-left { display: flex; align-items: baseline; gap: 10px; }
+  .gain-first .topbar h1 { display: block; }
+  .gain-first #compact-identity { display: inline; color: var(--muted); font-size: 13px; }
+}
+.gain-first.collapsed #compact-identity { display: inline; color: var(--muted); font-size: 13px; }
+
+.money-inline, .calculation-terms dd { white-space: nowrap; }
+.gain-calculation { margin-block-start: 14px; }
+.gain-calculation summary { color: var(--accent); cursor: pointer; padding-block: 10px; width: fit-content; font-weight: 600; }
+.gain-calculation .sub { font-size: 13px; color: var(--muted); }
+.calculation-terms { max-width: 32rem; margin: 10px 0 0; }
+.calculation-terms div { display: flex; justify-content: space-between; gap: 12px; padding-block: 5px; }
+.calculation-terms dd { margin: 0; }
+.calculation-terms div:last-child { padding-block-start: 8px; border-block-start: 1px solid var(--line); font-weight: 600; }

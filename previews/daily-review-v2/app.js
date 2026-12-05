@@ -100,7 +100,8 @@ function readURL() {
   const valid = /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d))
     && new Date(d).toISOString().slice(0, 10) === d && d <= dateBounds(scenario).now;
   const view = p.get("view") === "holdings" ? "holdings" : "review";
-  return { scenario, scope, day: valid ? d : dateBounds(scenario).complete, view };
+  const hierarchy = p.get("hierarchy") ?? document.documentElement.dataset.hierarchy;
+  return { gainFirst: hierarchy === "gain", scenario, scope, day: valid ? d : dateBounds(scenario).complete, view };
 }
 function writeURL(method = "pushState") {
   const u = new URL(location.href);
@@ -259,7 +260,10 @@ function renderChrome() {
   const ready = S.phase === "ready" && S.data?.state === "completed";
   document.body.classList.toggle("private", S.hidden);
   document.body.classList.toggle("collapsed", S.collapsed);
-  $("#identity").textContent = privateStates.includes(S.scenario) ? "Private workspace" : "Sample workspace";
+  document.body.classList.toggle("gain-first", S.gainFirst);
+  const workspace = privateStates.includes(S.scenario) ? "Private workspace" : "Sample workspace";
+  $("#identity").textContent = workspace;
+  $("#compact-identity").textContent = workspace;
   $("#date-label").innerHTML = `<span class="d-long">${fullDate(S.day)}</span><span class="d-short">${shortDate(S.day)}</span>`;
   $("#prev-day").disabled = S.day <= days[0];
   $("#next-day").disabled = S.day >= now;
@@ -377,7 +381,7 @@ function renderResults() {
   const pendingBanner = m.requested ? `<div class="banner" role="status"><span>${ICON.hourglass.replace("<svg", '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"')}
     <strong>${shortDate(m.requested)} hasn't closed yet.</strong> <span class="muted">Showing ${shortDate(m.day)}, the latest verified close. Nestfolio publishes a day once every price and FX rate is in.</span></span></div>` : "";
   review.innerHTML = pendingBanner + `<div class="grid review-grid">
-    <div class="stack">${hero(m)}${attention(m)}${bridge(m)}</div>
+    <div class="stack">${hero(m)}${attention(m)}${S.gainFirst ? "" : bridge(m)}</div>
     <div class="stack">${movers(m)}${accountsCard(m)}</div>
   </div><div class="full">${historyCard(m)}</div>`;
   mountChart();
@@ -464,6 +468,33 @@ function exclusionActions(row) {
   return `<button class="btn sm" data-source="${row.id}">Review source</button>${extra}`;
 }
 
+function balanceChangeSentence(m) {
+  const b = m.bridge;
+  if (!b?.external || m.basis.join() !== m.gain.ids.join()) return "";
+  const change = b.close - b.opening;
+  const amount = cents => `<span class="num money-inline">${money(Math.abs(cents))}</span>`;
+  const movement = change ? `${change > 0 ? "rose" : "fell"} by ${amount(change)}` : "stayed the same";
+  const flow = flowLabel(m).toLowerCase();
+  const kind = flow.startsWith("money") ? (b.external > 0 ? "inflow" : "outflow") : flow;
+  const scope = m.basis.length < m.ids.length ? listNames(m.basis) + " balance" : "balance";
+  return `<p class="story">Your ${scope} ${movement}, including a ${amount(b.external)} ${kind}.</p>`;
+}
+
+function gainCalculation(m) {
+  const b = m.bridge;
+  let content = `<p class="sub">${reconciliationReason(m)}</p>`;
+  if (b) {
+    const rows = [
+      ["Opening value", b.opening, false], ["External cash flow", b.external, true],
+      ["Investment gain", b.gain, true], ["Closing value", b.close, false],
+    ];
+    content = `<p class="sub">${fullDate(m.day)} · ${listNames(m.basis)}</p>
+      <dl class="calculation-terms">${rows.map(([label, cents, signed]) =>
+        `<div><dt>${label}</dt><dd class="num">${money(cents, { signed })}</dd></div>`).join("")}</dl>`;
+  }
+  return `<details class="gain-calculation"><summary>How this adds up</summary>${content}</details>`;
+}
+
 function hero(m) {
   const warnings = m.issues.filter(i => warnIssue(i.issue));
   const health = warnings.length
@@ -482,6 +513,15 @@ function hero(m) {
       <div class="ex-text"><strong>${accounts[e.id].name} is left out</strong> because ${exclusionReason(e.row, m)}.
         ${e.last ? `<span class="muted">Last confirmed at <span class="num">${money(e.last.value)}</span> on ${dm(e.last.day)}.</span>` : ""}</div>
       <div class="ex-actions">${exclusionActions(e.row)}</div></div>`).join("");
+  if (S.gainFirst) return `<section class="card hero" aria-labelledby="hero-title">
+    <div class="hero-top"><h2 class="eyebrow" id="hero-title" tabindex="-1">${fullDate(m.day)} · ${scopeName(m.scope)}</h2>${health}</div>
+    <div class="figures">
+      <div><div class="figure-label">Investment gain ${gainCoverage}</div>
+        <div class="big num ${tone(gain)}">${gain === null ? "Gain pending" : (gain > 0 && !S.hidden ? "+" : "") + bigMoney(gain)}</div></div>
+      <div><div class="figure-label">${closeLabel}</div><div class="change"><span class="amt num">${money(m.close.value)}</span></div></div>
+    </div>
+    ${balanceChangeSentence(m)}${excluded}${gainCalculation(m)}
+  </section>`;
   const story = storyHTML(m);
   return `<section class="card hero" aria-labelledby="hero-title">
     <div class="hero-top"><h2 class="eyebrow" id="hero-title" tabindex="-1">${fullDate(m.day)} · ${scopeName(m.scope)}</h2>${health}</div>
@@ -548,13 +588,17 @@ function barRows(rows) {
   }).join("")}</div>`;
 }
 
+function reconciliationReason(m) {
+  if (m.issues.some(i => i.issue === "flows")) return "Confirm today's cash movements to see how the day reconciles.";
+  if (m.close.value === null) return "A closing value is needed to reconcile this day.";
+  return "Needs the previous day's close, which isn't available for this day.";
+}
+
 function bridge(m) {
   const b = m.bridge;
   const prev = plusDays(m.day, -1);
   if (!b) {
-    const why = m.issues.some(i => i.issue === "flows") ? "Confirm today's cash movements to see how the day reconciles."
-      : m.close.value === null ? "A closing value is needed to reconcile this day."
-      : "Needs the previous day's close, which isn't available for this day.";
+    const why = reconciliationReason(m);
     return `<section class="card" aria-labelledby="bridge-title"><div class="card-head"><div><h2 id="bridge-title">From open to close</h2>
       <div class="sub">${why}</div></div></div></section>`;
   }
@@ -1343,7 +1387,7 @@ for (const d of [cal, drawer, $("#help"), $("#scope-sheet")]) {
 /* ── Boot ──────────────────────────────────────────────── */
 function enter() {
   const u = readURL();
-  Object.assign(S, { day: u.day, scope: u.scope, scenario: u.scenario, view: u.view });
+  Object.assign(S, u);
   if (ranges.includes(history.state?.range)) S.range = history.state.range;
   if (["value", "gain"].includes(history.state?.mode)) S.mode = history.state.mode;
   if (S.scenario === "revoked") setRevoked(true);
