@@ -28,6 +28,7 @@ const dateFmt = opts => { const f = new Intl.DateTimeFormat("en-GB", { ...opts, 
 const fullDate = dateFmt({ weekday: "short", day: "numeric", month: "short", year: "numeric" });
 const shortDate = dateFmt({ weekday: "short", day: "numeric", month: "short" });
 const dm = dateFmt({ day: "numeric", month: "short" });
+const evidenceDate = dateFmt({ day: "numeric", month: "short", year: "numeric" });
 const weekday = dateFmt({ weekday: "long" });
 const monthTitle = dateFmt({ month: "long", year: "numeric" });
 
@@ -657,20 +658,28 @@ function moverRow(g, max) {
 }
 
 function movers(m) {
-  const list = m.drivers;
-  const max = Math.max(1, ...list.map(g => Math.abs(g.gain.value || 0)));
+  const list = m.drivers.filter(g => g.gain.value !== null && g.gain.value !== 0);
+  const max = Math.max(1, ...list.map(g => Math.abs(g.gain.value)));
   const shown = list.slice(0, 4);
-  const missing = list.filter(g => g.gain.value === null).length;
+  const remaining = list.slice(4);
+  const remainderGain = remaining.reduce((sum, group) => sum + group.gain.value, 0);
+  const missing = m.drivers.filter(g => g.gain.value === null).length;
   const empty = !m.gainScope ? "Contributors will appear when the investment gain is available."
     : m.day < firstReviewDay && m.scenario !== "year"
     ? "Holding-level detail starts on " + dm(firstReviewDay) + "."
-    : m.scenario === "year" ? "This synthetic period only has account-level data." : "Only cash was held, so no holdings moved.";
+    : m.scenario === "year" ? "This synthetic period only has account-level data."
+    : m.drivers.length ? "No holdings contributed to the investment gain."
+    : "Only cash was held, so no holdings moved.";
   const arrow = ICON.arrow.replace("<svg", '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"');
   const summary = shown.length < list.length ? `${shown.length} largest contributions by amount` : "Contribution to investment gain";
   return `<section class="card" aria-labelledby="movers-title">
     <div class="card-head"><div><h2 id="movers-title">What moved</h2><div class="sub">${summary}${m.gainScope && m.gainScope !== m.scope ? ` · ${scopeName(m.gainScope)} only` : ""}</div></div></div>
     ${list.length ? `<div class="movers">${shown.map(g => moverRow(g, max)).join("")}</div>` : `<p class="muted">${empty}</p>`}
-    ${m.movers.length ? `<div class="card-foot">${missing ? `<span class="chip warn">${list.length - missing} of ${list.length} holdings with contribution</span>` : "<span></span>"}
+    ${remaining.length ? `<details class="mover-remainder">
+      <summary>${remaining.length} other ${remaining.length === 1 ? "holding" : "holdings"} · <span class="num ${tone(remainderGain)}">${money(remainderGain, { signed: true })}</span></summary>
+      <div class="movers">${remaining.map(g => moverRow(g, max)).join("")}</div>
+    </details>` : ""}
+    ${m.movers.length ? `<div class="card-foot">${missing ? `<span class="chip warn">${m.drivers.length - missing} of ${m.drivers.length} holdings with contribution</span>` : "<span></span>"}
       <button class="link" data-nav="holdings">See all ${m.movers.length} holdings ${arrow}</button></div>` : ""}
   </section>`;
 }
@@ -1030,15 +1039,16 @@ function showHolding(value, trigger) {
       <div class="kpi"><div class="term-label">Price</div><div class="term-val num">${priceTxt}</div><div class="num ${tone(g.priceChg)}" style="font-size:12.5px">${pct(g.priceChg)}</div></div>
     </div>
     ${callouts.join("")}
-    ${parts ? `<section><div class="section-title">Why it moved</div><div class="split">
-      <div class="split-row"><span>Price change</span>${bar(parts.price)}<b class="num ${tone(parts.price)}" style="text-align:end">${money(parts.price, { signed: true })}</b></div>
-      <div class="split-row"><span>Currency</span>${bar(parts.fx)}<b class="num ${tone(parts.fx)}" style="text-align:end">${cur === "EUR" ? '<span class="muted">n/a</span>' : money(parts.fx, { signed: true })}</b></div>
-      </div><p class="note">${ICON.info}<span>${cur === "EUR" ? "Priced in euros, so there's no currency effect." : `USD/EUR went from ${o.previousFx.toFixed(4)} to ${o.fx.toFixed(4)}${o.fx === o.previousFx ? ", unchanged, so the whole move came from the share price" : ""}.`}</span></p></section>` : ""}
-    <section><div class="section-title">By account</div><div class="acct-break">
+    <section><h3 class="section-title">By account</h3><div class="acct-break">
       ${g.positions.map(p => `<div class="acct-row"><span><b>${accounts[p.account].name}</b><br><span class="muted num">${p.quantity === null ? "Quantity unverified" : fmtQty.format(p.quantity) + " shares"} · ${money(p.value)}</span></span>
         <b class="num ${tone(p.gain)}">${p.gain === null ? '<span class="warn">—</span>' : money(p.gain, { signed: true })}</b></div>`).join("")}
     </div></section>
-    <section id="evidence"><div class="section-title">Evidence <button class="link" data-act="toggle-evidence" aria-expanded="false" style="font-size:12.5px">Show</button></div><div id="evidence-body" hidden></div></section>
+    ${parts ? `<section><h3 class="section-title">Why it moved</h3><div class="split">
+      <div class="split-row"><span>Price change</span>${bar(parts.price)}<b class="num ${tone(parts.price)}" style="text-align:end">${money(parts.price, { signed: true })}</b></div>
+      <div class="split-row"><span>Currency</span>${bar(parts.fx)}<b class="num ${tone(parts.fx)}" style="text-align:end">${cur === "EUR" ? '<span class="muted">n/a</span>' : money(parts.fx, { signed: true })}</b></div>
+      </div><p class="note">${ICON.info}<span>${cur === "EUR" ? "Priced in euros, so there's no currency effect." : `USD/EUR went from ${o.previousFx.toFixed(4)} to ${o.fx.toFixed(4)}${o.fx === o.previousFx ? ", unchanged, so the whole move came from the share price" : ""}.`}</span></p></section>` : ""}
+    <section><button class="btn evidence-toggle" data-act="toggle-evidence" aria-expanded="false" aria-controls="evidence-body">View evidence</button>
+      <div id="evidence-body" hidden></div></section>
   </div>`;
   openDrawer(html, trigger);
   drawerHolding = g;
@@ -1051,7 +1061,7 @@ function toggleEvidence(open) {
   if (!btn || !body) return;
   const show = open ?? btn.getAttribute("aria-expanded") !== "true";
   btn.setAttribute("aria-expanded", String(show));
-  btn.textContent = show ? "Hide" : "Show";
+  btn.textContent = show ? "Hide evidence" : "View evidence";
   body.hidden = !show;
   if (show) fillEvidence();
 }
@@ -1070,11 +1080,11 @@ function fillEvidence(retry = false) {
     const cur = o?.currency || "USD";
     if (!o) return `<div class="section-title muted" style="margin-top:6px">${accounts[p.account].name}</div><div class="callout">Activity confirmed through ${fullDate(firstReviewDay)}. A source update covering ${fullDate(m.day)} is needed to verify quantity, value and gain.</div>`;
     const facts = [
-      ["Closing price", o.price === null ? `<span class="warn">Missing · ${dm(m.day)}</span>` : `${fmtNative.format(o.price)} ${cur} · ${dm(o.day)}`],
+      ["Closing price", o.price === null ? `<span class="warn">Missing · ${evidenceDate(m.day)}</span>` : `${fmtNative.format(o.price)} ${cur} · ${evidenceDate(o.day)}`],
       ["Price source", o.closed ? "Exchange calendar · last session carried" : "Regular-session close (sample)"],
-      ...(cur === "EUR" ? [] : [["USD/EUR", o.fx === null ? `<span class="warn">Missing · ${dm(m.day)}</span>` : `${o.fx.toFixed(4)} · ${dm(m.day)} 16:00 fixing`]]),
-      ["Opening price", `${fmtNative.format(o.previousPrice)} ${cur} · ${dm(o.previousDay)}`],
-      ...(cur === "EUR" ? [] : [["Opening USD/EUR", `${o.previousFx.toFixed(4)} · ${dm(o.previousDay)}`]]),
+      ...(cur === "EUR" ? [] : [["USD/EUR", o.fx === null ? `<span class="warn">Missing · ${evidenceDate(m.day)}</span>` : `${o.fx.toFixed(4)} · ${evidenceDate(m.day)}`]]),
+      ["Opening price", `${fmtNative.format(o.previousPrice)} ${cur} · ${evidenceDate(o.previousDay)}`],
+      ...(cur === "EUR" ? [] : [["Opening USD/EUR", `${o.previousFx.toFixed(4)} · ${evidenceDate(o.previousDay)}`], ["FX source", "Sample USD/EUR rate"]]),
       ["Quantity", p.quantity === null ? "—" : fmtQty.format(p.quantity)],
       ["Native value", o.price === null || cur === "EUR" ? (cur === "EUR" ? money(p.value) : "—") : `${fmt2.format(p.quantity * o.price)} ${cur}`],
       ["EUR value", money(p.value)],

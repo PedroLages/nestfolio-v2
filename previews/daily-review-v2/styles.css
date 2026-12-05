@@ -292,6 +292,9 @@ main { max-width: 1320px; margin-inline: auto; padding: clamp(18px, 2.6vw, 32px)
 .mover-val { text-align: end; }
 .mover-val b { display: block; font-weight: 620; white-space: nowrap; }
 .mover-val small { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.mover-remainder { border-block: 1px solid var(--line); }
+.mover-remainder summary { cursor: pointer; min-height: 44px; padding-block: 12px; font-size: 13px; font-weight: 600; }
+.mover-remainder summary .num { white-space: nowrap; }
 .card-foot { margin-block-start: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 /* ── Chart ──────────────────────────────────────────────── */
@@ -446,6 +449,8 @@ dialog::backdrop { background: rgba(3, 8, 16, .55); backdrop-filter: blur(3px); 
 .split-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) 96px; align-items: center; gap: 12px; font-size: 13px; }
 .split-row .diverge { height: 18px; }
 .split-row .diverge i { top: 4px; }
+.evidence-toggle { min-height: 44px; }
+#evidence-body { margin-block-start: 10px; }
 .facts { display: grid; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; }
 .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 14px; font-size: 13px; }
 .facts div + div { border-block-start: 1px solid var(--line); }
