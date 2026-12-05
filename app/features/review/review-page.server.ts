@@ -12,6 +12,7 @@ import { portfolioView } from './portfolio-view.server.ts';
 import { selectionView } from './selection-view.server.ts';
 import { todayView } from '../today/today-view.server.ts';
 import { holdingsView } from '../holdings/holdings-view.server.ts';
+import { activityView } from '../activity/activity-view.server.ts';
 
 export async function reviewPage(request: Request) {
   const url = new URL(request.url);
@@ -62,6 +63,7 @@ export async function reviewPage(request: Request) {
           selection: selectionView(review),
           today: todayView(review),
           holdings: page === 'holdings' ? holdingsView(review) : null,
+          activity: page === 'activity' ? activityView(review, { sample: !access, receipts }) : null,
           detail,
           portfolio: {
             ...portfolio,

@@ -4,6 +4,7 @@ import type { reviewPage } from './review-page.server.ts';
 import { useBalanceText } from './display.tsx';
 import { TodayPage } from '../today/TodayPage.tsx';
 import { HoldingsPage } from '../holdings/HoldingsPage.tsx';
+import { ActivityPage } from '../activity/ActivityPage.tsx';
 
 type View = Awaited<ReturnType<typeof reviewPage>>;
 type Position = View['portfolio']['positions'][number];
@@ -103,84 +104,7 @@ export function PortfolioPage({ view }: { view: View }) {
     <>
       {page === 'today' && <TodayPage view={view.today} />}
       {page === 'holdings' && view.holdings && <HoldingsPage view={view.holdings} />}
-      {page === 'activity' && (
-        <>
-          <section className="page-intro">
-            <h1>Activity</h1>
-            <p>
-              {p.first} – {p.day}
-            </p>
-            <h2 className="page-story">
-              {balance(
-                (p.moved.startsWith('−') ? 'You withdrew ' : 'You added ') +
-                  p.moved.replace(/^[+−]/, '') +
-                  '. The market ' +
-                  (p.market.startsWith('−') ? 'lost ' : 'added ') +
-                  p.market.replace(/^[+−]/, '') +
-                  '.',
-              )}
-            </h2>
-            <p>{balance(p.opening + ' → ' + p.closing)}</p>
-          </section>
-          <section className="review-card">
-            <h2>Where the change came from</h2>
-            <div className="activity-bridge">
-              {p.bridge.map((row) => (
-                <div className="bridge-row" key={row.day}>
-                  <span>{row.day}</span>
-                  <div className="bridge-axis">
-                    {row.segments.map((seg) => (
-                      <i key={seg.role} data-role={seg.role} style={{ left: seg.left, width: seg.width }} />
-                    ))}
-                  </div>
-                  <b>
-                    {balance(row.moved)} · {balance(row.market)}
-                  </b>
-                </div>
-              ))}
-            </div>
-            <p>Money moved · Market gain ▲ · Market loss ▼</p>
-          </section>
-          <section className="review-card">
-            <h2>Everything that happened</h2>
-            <label>
-              Show{' '}
-              <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-                {['All', 'Money moved', 'Day results'].map((v) => (
-                  <option key={v}>{v}</option>
-                ))}
-              </select>
-            </label>
-            {p.activity
-              .filter((row) => filter === 'All' || row.type === filter)
-              .map((row) =>
-                row.pending ? (
-                  <p key={row.id}>{row.date} · Gain pending</p>
-                ) : (
-                  <details key={row.id} id={'event-' + row.id}>
-                    <summary>
-                      {row.date} · {row.label} <b>{balance(row.value)}</b>
-                    </summary>
-                    <p>
-                      {row.account} · {row.source} · {row.reference}
-                    </p>
-                    <p>
-                      {row.treatment} · {balance(row.cash)} · {balance(row.equation)}
-                    </p>
-                    {row.type === 'Money moved' && !loc.pathname.startsWith('/sample/') && (
-                      <Link to={'/activity/' + row.id + '/classify?' + query}>
-                        Review classification and revisions
-                      </Link>
-                    )}
-                    {view.receipts[row.id] && (
-                      <Link to={'/add-account?receipt=' + view.receipts[row.id]}>Import receipt</Link>
-                    )}
-                  </details>
-                ),
-              )}
-          </section>
-        </>
-      )}
+      {page === 'activity' && view.activity && <ActivityPage view={view.activity} />}
       {page === 'accounts' && (
         <>
           <section className="statement account-hero">

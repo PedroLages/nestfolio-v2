@@ -54,6 +54,7 @@ export const colorTokens = {
   'moved-text': { light: '#5436E8', dark: '#B3A6FF', role: 'Money moved as text on page surfaces.' },
   'moved-soft': { light: '#EEEBFF', dark: '#221D3A', role: 'Background of money-moved tags.' },
   'moved-edge': { light: '#D9D2FF', dark: '#3A3266', role: 'Edge of money-moved tags.' },
+  'moved-stripe': { light: 'rgba(255,255,255,.28)', dark: 'rgba(14,16,19,.30)', role: 'Diagonal stripes over money-moved bars and swatches, so violet never relies on colour alone (v4 Activity board).' },
   'waiting': { light: '#5B616B', dark: '#A9AEB6', role: 'Waiting/pending (graphite). Always paired with a dashed edge.' },
 
   // Statement panel (the ink hero); light theme uses ink, dark theme lifts it off the page.

@@ -45,6 +45,7 @@ Use the v4 tokens below for component states, surfaces, type and spacing. The hi
 | `--color-moved-text` | `#5436E8` | `#B3A6FF` | Money moved as text on page surfaces. |
 | `--color-moved-soft` | `#EEEBFF` | `#221D3A` | Background of money-moved tags. |
 | `--color-moved-edge` | `#D9D2FF` | `#3A3266` | Edge of money-moved tags. |
+| `--color-moved-stripe` | `rgba(255,255,255,.28)` | `rgba(14,16,19,.30)` | Diagonal stripes over money-moved bars and swatches, so violet never relies on colour alone (v4 Activity board). |
 | `--color-waiting` | `#5B616B` | `#A9AEB6` | Waiting/pending (graphite). Always paired with a dashed edge. |
 | `--color-panel` | `#0E1013` | `#20242A` | Statement panel background. |
 | `--color-panel-edge` | `none` | `inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px #343A43` | Statement panel edge (box-shadow); only needed on dark. |

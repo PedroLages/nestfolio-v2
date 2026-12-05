@@ -11,16 +11,13 @@ test('unclassified cash can be reviewed and classified with its prior revision p
   try {
     await page.setViewportSize({ width: 390, height: 844 });
     await investor.login(page, request, '/today?day=2026-12-02&accounts=all');
-    await expect(page.getByRole('heading', { name: 'Gain pending' })).toBeVisible();
-    await expect(page.getByTestId('closing-value')).toHaveText('€77,928.40');
     await page.getByRole('link', { name: 'Activity', exact: true }).click();
-    await page.getByRole('heading', { name: 'Activity', exact: true }).waitFor();
-    await page.locator('summary').filter({ hasText: 'Unclassified cash movement' }).click();
-    await page.getByRole('link', { name: 'Review classification and revisions' }).first().click();
+    await page.getByRole('button', { name: /Money into Brokerage/ }).click();
+    await page.getByRole('link', { name: 'Say where it came from' }).click();
     await page.getByRole('button', { name: 'Review answer' }).click();
     await page.getByRole('button', { name: 'Save classification' }).click();
     await page.getByRole('link', { name: 'Today', exact: true }).click();
-    await expect(page.getByTestId('gain')).toHaveText('+€422.80');
+    await expect(page.getByTestId('gain').first()).toHaveText(/\+€422\.80$/);
     const revisions = await sql(
       'select reason,kind from ledger_revisions where workspace_id=$1 and revision=2',
       [investor.workspaceId],

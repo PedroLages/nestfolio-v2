@@ -23,6 +23,7 @@
   --color-moved-text: #5436E8;
   --color-moved-soft: #EEEBFF;
   --color-moved-edge: #D9D2FF;
+  --color-moved-stripe: rgba(255,255,255,.28);
   --color-waiting: #5B616B;
   --color-panel: #0E1013;
   --color-panel-edge: none;
@@ -132,6 +133,7 @@
   --color-moved-text: #B3A6FF;
   --color-moved-soft: #221D3A;
   --color-moved-edge: #3A3266;
+  --color-moved-stripe: rgba(14,16,19,.30);
   --color-waiting: #A9AEB6;
   --color-panel: #20242A;
   --color-panel-edge: inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px #343A43;
@@ -189,6 +191,7 @@
     --color-moved-text: #B3A6FF;
     --color-moved-soft: #221D3A;
     --color-moved-edge: #3A3266;
+    --color-moved-stripe: rgba(14,16,19,.30);
     --color-waiting: #A9AEB6;
     --color-panel: #20242A;
     --color-panel-edge: inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px #343A43;

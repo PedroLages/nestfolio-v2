@@ -86,7 +86,7 @@ test('every text pair the tokens produce passes WCAG AA, and every non-text mark
 
 test('the contrast pairs cover every foreground colour role on every surface it is used on', () => {
   const covered = new Set(contrastPairs.flatMap(({ fg, bg }) => [fg, bg]));
-  const decorative = new Set(['page-glass', 'chart-area-opacity', 'panel-edge', 'stripe-unavailable', 'surface-sunken', 'border', 'gain-mark', 'moved-edge', 'panel-divider', 'panel-border', 'panel-rule', 'text-faint']);
+  const decorative = new Set(['page-glass', 'chart-area-opacity', 'panel-edge', 'stripe-unavailable', 'surface-sunken', 'border', 'gain-mark', 'moved-edge', 'moved-stripe', 'panel-divider', 'panel-border', 'panel-rule', 'text-faint']);
   for (const name of Object.keys(colorTokens)) {
     if (!decorative.has(name)) assert.ok(covered.has(name as never), `${name} has no contrast pair`);
   }
