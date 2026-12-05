@@ -2,7 +2,7 @@
 
 Use component-scoped CSS and one shared set of CSS custom properties: the Daily Review v4 "Porcelain ledger" tokens. The [captured v4 boards](../../README.md#design-recovery) are the visual reference. The light and dark palette from the captured Today board is in `app/styles/v4-reference.json`.
 
-The [Nestfolio style guide](style-guide/README.md) and [UI polish notes](style-guide/ui-polish.md) still apply to icons, motion and component states. Their colour themes, sidebar layout and the export's `style-guide/tokens.css` and `tokens.json` are retired for v2: use the tokens below wherever they differ.
+Use the v4 tokens below for component states, surfaces, type and spacing. The historical component examples are in the [design guide backup](../../backups/superseded-design-guides.zip).
 
 ## Design tokens
 

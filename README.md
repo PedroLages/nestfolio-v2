@@ -27,6 +27,8 @@ The captured v4 tree is `cee2b45d67af9a24e3d3e862a010e6101a9c0be6`. The extracte
 
 The portable ZIP in `backups/nestfolio-prototypes-with-holdings-revisions.zip` also includes the subsequent Holdings edits and sibling assets. All 112 entries passed the ZIP integrity check and file contents were compared with the source. Its SHA-256 is `5134526536221c9aab0aa3ca982c66ae5197a763dd41e31c9d5c5b561e43f6d6`. Extract into an empty directory with `unzip backups/nestfolio-prototypes-with-holdings-revisions.zip -d /path/to/recovery`.
 
+The final canvas is also available in commit `30582b4`. Superseded style-guide files are in `backups/superseded-design-guides.zip`.
+
 ## Private pilot
 
 Use `npm run invite -- investor@example.test "Pilot workspace"` against the local stack. Open Sign in and enter the code from the local Supabase test inbox. An empty workspace can add an account from Settings. For local broker testing set the server environment variable `NESTFOLIO_IBKR_CONFIG` to a private JSON file. The synthetic example in `e2e/broker.spec.ts` binds a workspace to an XML report and independently specified balances and dates. CSV imports accept Trading 212 activity headers and preview each row before posting. For a first synthetic EUR cash-only CSV close, run `node scripts/confirm-csv-close.ts /path/to/controls.json`. Supply the private workspace and account UUIDs, the independent opening and closing statements (each contains `day`, `readyAt` with timezone, and `cashEUR`), and the complete `sourceReferences` list. The operator command reconciles posted rows and commits the opening boundary and close in one transaction. See the worked input in `e2e/broker.spec.ts`. Unqualified activity or incomplete evidence stays visible as such.

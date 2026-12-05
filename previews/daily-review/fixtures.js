@@ -1,1 +1,0 @@
-../../tests/parity/daily-review/fixtures.js

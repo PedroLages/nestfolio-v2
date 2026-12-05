@@ -1,1 +1,0 @@
-../../tests/parity/dark-ledger/fixtures.js

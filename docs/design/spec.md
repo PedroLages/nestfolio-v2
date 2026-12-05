@@ -23,7 +23,7 @@ Reuse the original Nestfolio’s verified decimal arithmetic and applicable valu
 
 ### Pilot design and pages
 
-- Use the [Daily Review v4 "Porcelain ledger" design](../../previews/daily-review-v4/README.md) for the pilot, with light and dark themes and a theme switch. It replaces the deep navy theme and dashboard reference layout for the daily pilot.
+- Use the [Daily Review v4 "Porcelain ledger" design](../../README.md#design-recovery) for the pilot, with light and dark themes and a theme switch. It replaces the deep navy theme and dashboard reference layout for the daily pilot.
 - The pilot ships Today, Holdings, Activity, Accounts and sign-in. Settings covers profile, sign-in method, connected accounts, theme and workspace deletion. Performance, notifications, exports, a time zone setting and alternative number formats are deferred. The reporting calendar stays Europe/Amsterdam.
 - Adding an account offers the read-only broker connection and the pilot's one CSV format, with preview and confirmation. Column mapping comes with the documented Nestfolio CSV format.
 - When a cash movement is an **unclassified cash movement**, withhold the affected gain until the investor classifies it. Record the answer as a ledger revision with its reason.
@@ -169,7 +169,7 @@ Use November 2026 for the broader ledger review's worked month. Use controlled f
 
 ### Dashboard and financial states
 
-Use the [dashboard reference image](dashboard-reference.png) for layout, the [interactive preview](../../previews/dashboard/index.html) for the selected treatment and interactions, and the [component CSS conventions](component-css.md) for implementation.
+Use the [dashboard reference image](dashboard-reference.png) for layout, the [archived prototypes](../../README.md#design-recovery) for historical interactions, and the [component CSS conventions](component-css.md) for implementation.
 
 ![Primary Nestfolio v2 dashboard reference](dashboard-reference.png)
 
