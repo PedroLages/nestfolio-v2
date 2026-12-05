@@ -6,15 +6,15 @@ Start with [AGENTS.md](AGENTS.md): its rules apply here too (glossary terms, rea
 
 ## Where the project is
 
-Nestfolio v2 has static previews and the exact decimal arithmetic module in `app/domain/`. The deployable pilot app is still planned. The repository also holds:
+Nestfolio v2 has a React Router app (`app/`) on local Supabase that serves the read-only sample and invited investors’ private review. The financial core lives in `app/domain/`. The repository also holds:
 
 - `GLOSSARY.md` — the domain language. Use these terms in code, tests, docs and issues (e.g. **ledger event**, **portfolio scope**, **external cash flow**, **net investment gain**, **partial subtotal**), and respect the _Avoid_ notes.
 - `docs/design/spec.md` — the product spec. The **Daily portfolio pilot** and its **Daily pilot acceptance** criteria define the first release; month-end review is secondary. Read it before planning or verifying any user-facing or financial behaviour, and follow its "required research before implementation" section.
 - `docs/adr/` — accepted decisions. If a proposal contradicts one, name the ADR and say which decision it reopens.
 - `docs/backlog.md` — ordered pilot work (research done; next: qualify the two pilot accounts, qualify market data, prove one daily review).
 - `docs/research/` — evidence behind the decisions, notably `financial-data-comparison.md` (what to reuse from the original Nestfolio, which lives outside this repo at `/Volumes/SSD/Dev/Desktop Apps/Nestfolio`).
-- `docs/design/` — style guide (`style-guide/`), `component-css.md` (tokens, spacing, sizing rules that override the style-guide export), `product-direction.md`, and mockup PNGs.
-- `previews/` — static, fixture-driven prototypes of the dashboard and daily review.
+- `docs/design/` — component conventions, product direction, screen comparisons and historical research.
+- `backups/` — verified prototype and guide ZIPs. See README.md for recovery.
 
 ## Planned architecture (from the ADRs)
 
@@ -24,19 +24,31 @@ Financial rules that are easy to get wrong:
 - Daily gain = closing value − opening value − net external cash flow, for the same portfolio scope. A transfer is internal when both accounts are in scope and external when only one is. Withhold gain when the flow evidence is missing.
 - Value and gain are evaluated separately; with incomplete evidence show the supported amount with its coverage (e.g. "−€200 across 1 of 2 accounts") and name the account and missing input. Reporting day boundaries use Europe/Amsterdam; reporting currency is EUR.
 
-## Previews and their checks
-
-Fixture numbers are in integer cents. Run `npm test` for the decimal and preview fixture tests. To run individual fixture suites:
+## The app
 
 ```sh
-node --test previews/daily-review/fixtures.test.cjs
-node --test previews/dark-ledger/fixtures.test.mjs
-node --test --test-name-pattern "transfer boundary" previews/daily-review/fixtures.test.cjs   # one test
+npm run stack:start   # this worktree's local Supabase (own ports and Docker project), writes .env.local
+npm run db:reset      # reapply supabase/migrations and seed the read-only sample
+npm run dev           # app on 127.0.0.1:$PORT from .env.local (npm run build && npm start for production)
+npm test              # unit tests for the financial core, formatting, tokens and fixture parity
+npm run test:e2e      # Playwright against the built app and this worktree's stack (reseeds the sample)
+npm run typecheck
+npm run stack:stop
 ```
 
-Serve plain-HTML previews from the repo root: `python3 -m http.server 4173 --bind 127.0.0.1`, then open e.g. `/previews/dark-ledger/` or `/previews/dashboard/`.
+- `app/domain/` — the financial core: pure, no UI, storage or runtime dependencies (ADR 0001). `daily-result.ts` (`scopedDailyResult`), `reporting-day.ts` (Europe/Amsterdam days, latest completed day), `format.ts` (display rounding, run on the server).
+- `app/server/` — workflows (`review.server.ts`) and database access (`db.server.ts`: every request-scoped read runs in `withReader`, which switches to the `anon`/`authenticated` role so row-level security applies).
+- `app/routes/` — thin route modules: loader validates the selection, calls a workflow, builds a view model (`app/features/<page>/*-view.server.ts`) of finished strings; components render only those strings.
+- `app/sample/` — the read-only sample built from `app/sample/portfolio-inputs.json` (`portfolio.ts`, `scenarios.ts`); `scripts/seed.ts` writes it. Clock override for dev: `NESTFOLIO_NOW=<ISO instant>`.
+- Several worktrees can run stacks at once: `scripts/stack.ts` gives each a slot (`.stack/slot`, or `NESTFOLIO_STACK_SLOT=0–49`) with ports `56000 + 20 × slot + offset` and project id `nestfolio-v2-s<slot>`.
 
-`previews/daily-review-v4/` is the current design ("Porcelain ledger"), a snapshot of a Claude Design canvas. Its `*.dc.html` files only render inside the canvas runtime, not in a browser. All its figures come from `previews/daily-review/fixtures.js`. Light boards are the source; dark values come from `tools/todark.py` (and `tools/themeify.py` for the runtime theme switch). `tools/contrast.py` checks WCAG AA pairs. `tools/run*.js FILE [stateJSON…]` execute a board's script headlessly and report unresolved template holes (`runauth.js` exits non-zero on any). See its README for palette and interaction decisions.
+## Financial parity
+
+Run `npm test` to exercise the exact decimal calculations and retained parity cases in `tests/parity/`. Use the running app and `npm run test:e2e` to check the review on desktop and phone. Local sign-in and recovery instructions are in [README.md](README.md).
+
+## Design tokens
+
+`app/styles/tokens.ts` is the single source of the v4 colour, type and spacing tokens (light and dark). `npm run tokens` regenerates `app/styles/tokens.css`, which the app imports globally; `npm test` fails if the CSS drifts, if a token stops reproducing the captured Today palette in `app/styles/v4-reference.json`, or if a contrast pair in `contrastPairs` misses WCAG AA (text) or 3:1 (marks). Conventions and colour roles: `docs/design/component-css.md`.
 
 ## Tooling notes
 

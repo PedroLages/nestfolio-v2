@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nestfolio · What moved · contribution field</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.8}
+.cf button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+.cf button:disabled{cursor:default}
+.cf button:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:10px}
+.cf .seg:focus-visible{outline:none}
+.cf .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum","ss01"}
+@media (prefers-reduced-motion: reduce){.cf *{transition-duration:1ms !important;transition-delay:0ms !important}}
+</style>
+</helmet>
+<div class="cf" style="isolation: isolate; width: {{root.w}}; height: {{root.h}}; box-sizing: border-box; padding: {{root.pad}}; overflow: {{root.ov}}; background: {{root.bg}}; color: {{t.ink}}; font-family: Geist, Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45; display: flex; flex-direction: column; gap: 16px">
+  <sc-if value="{{chrome}}" hint-placeholder-val="{{ true }}">
+  <p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: {{t.sec}}">Today · What moved · interactive</p>
+  </sc-if>
+
+  <section aria-labelledby="cf-h" style="flex: 1; background: {{t.card}}; border-radius: {{secRad}}; box-shadow: 0 0 0 1px {{t.hair}}; padding: {{secPad}}; display: flex; flex-direction: column; gap: 18px">
+    <div>
+      <sc-if value="{{chrome}}" hint-placeholder-val="{{ true }}"><h1 id="cf-h" style="margin: 0; font-size: 20px; font-weight: 620; letter-spacing: -0.015em">What moved the <span class="num" style="white-space: nowrap">{{netText}}</span></h1></sc-if>
+      <sc-if value="{{embedded}}" hint-placeholder-val="{{ false }}"><h2 id="cf-h" style="margin: 0; font-size: 18px; font-weight: 620; letter-spacing: -0.015em">What moved the <span class="num" style="white-space: nowrap">{{netText}}</span></h2></sc-if>
+      <p style="margin: 4px 0 0; font-size: 13px; color: {{t.sec}}">{{subtitle}}</p>
+    </div>
+
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+      <div role="radiogroup" aria-label="Show" style="display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: {{t.ctrl}}; box-shadow: 0 0 0 1px {{t.hair}}">
+        <sc-for list="{{views}}" as="v" hint-placeholder-count="2">
+          <button role="radio" aria-checked="{{v.on}}" onClick="{{v.pick}}" style="height: 32px; padding: 0 12px; border-radius: 8px; font-weight: 560; background: {{v.bg}}; color: {{v.fg}}">{{v.label}}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{chrome}}" hint-placeholder-val="{{ true }}">
+      <div role="radiogroup" aria-label="Accounts" style="display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: {{t.ctrl}}; box-shadow: 0 0 0 1px {{t.hair}}">
+        <sc-for list="{{scopes}}" as="s" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{s.on}}" onClick="{{s.pick}}" style="height: 32px; padding: 0 12px; border-radius: 8px; font-weight: 560; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button>
+        </sc-for>
+      </div>
+      <button onClick="{{togglePrivacy}}" aria-label="{{privacyAria}}" style="height: 40px; padding: 0 14px; border-radius: 12px; background: {{t.ctrl}}; box-shadow: 0 0 0 1px {{t.hair}}; font-weight: 540; display: flex; align-items: center; gap: 8px">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z" fill="none" stroke="currentColor" stroke-width="1.6"></path><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle></svg><span>{{privacyLabel}}</span>
+      </button>
+      </sc-if>
+      <span style="flex: 1"></span>
+      <sc-if value="{{zoomed}}" hint-placeholder-val="{{ false }}">
+        <span class="num" style="font-size: 13px; color: {{t.body}}">{{zoomText}}</span>
+        <button onClick="{{unzoom}}" style="height: 40px; padding: 0 14px; border-radius: 12px; background: {{t.sel}}; color: {{t.selFg}}; font-weight: 600; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>All holdings</button>
+      </sc-if>
+    </div>
+
+    <div style="padding-top: {{trackPad}}">
+      <sc-if value="{{cmpTotals}}" hint-placeholder-val="{{ false }}">
+        <div class="num" style="display: grid; gap: 6px; margin: 0 0 14px; font-size: 13px; color: {{t.sec}}; opacity: {{totalsOp}}; transition: opacity 300ms">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; white-space: nowrap">
+            <span>Losses <b style="font-weight: 620; color: {{t.lossText}}">{{lossTotal.text}}</b></span>
+            <span>Gains <b style="font-weight: 620; color: {{t.gainText}}">{{gainTotal.text}}</b></span>
+          </div>
+          <div style="display: flex; justify-content: center; min-height: 20px">
+            <button onMouseEnter="{{cancel.enter}}" onMouseLeave="{{cancel.leave}}" onFocus="{{cancel.enter}}" onBlur="{{cancel.leave}}" onClick="{{cancel.enter}}" aria-label="{{cancel.aria}}" class="num" style="max-width: 100%; white-space: normal; text-align: center; font-size: 13px; color: {{t.sec}}; opacity: {{cancel.op}}; transition: {{cancel.trans}}; padding: 0 2px"><span style="display: inline-flex; align-items: center; gap: 7px; border-bottom: 1px dotted {{t.sec}}"><span aria-hidden="true" style="width: 14px; height: 10px; border-radius: 3px; box-shadow: inset 0 0 0 1px {{hEdge}}; background: repeating-linear-gradient(135deg, {{hEdge}} 0 1.5px, transparent 1.5px 4.5px)"></span>{{cancel.text}}</span></button>
+          </div>
+        </div>
+      </sc-if>
+      <div ref="{{trackRef}}" role="group" aria-label="{{trackLabel}}" onKeyDown="{{onKey}}" style="position: relative; height: {{trackH}}; transition: height 320ms cubic-bezier(.2,.8,.2,1)">
+        <sc-if value="{{absTotals}}" hint-placeholder-val="{{ true }}">
+          <span class="num" style="position: absolute; bottom: calc(100% + 8px); left: {{lossTotal.left}}; font-size: 13px; color: {{t.sec}}; white-space: nowrap; opacity: {{totalsOp}}; transition: left 300ms cubic-bezier(.2,.8,.2,1), opacity 300ms">Losses <b style="font-weight: 620; color: {{t.lossText}}">{{lossTotal.text}}</b></span>
+          <span class="num" style="position: absolute; bottom: calc(100% + 8px); left: {{gainTotal.left}}; transform: translateX(-100%); font-size: 13px; color: {{t.sec}}; white-space: nowrap; opacity: {{totalsOp}}; transition: left 300ms cubic-bezier(.2,.8,.2,1), opacity 300ms">Gains <b style="font-weight: 620; color: {{t.gainText}}">{{gainTotal.text}}</b></span>
+        </sc-if>
+        <span aria-hidden="true" style="position: absolute; left: calc(50% - 1px); top: -6px; bottom: -6px; width: 2px; border-radius: 1px; background: {{t.ink}}; opacity: {{spineOp}}; transition: opacity 200ms; z-index: 7"></span>
+        <sc-for list="{{segs}}" as="s" hint-placeholder-count="13">
+          <button class="seg" data-k="{{s.id}}" tabIndex="{{s.tab}}" disabled="{{s.off}}" aria-label="{{s.aria}}" onMouseEnter="{{s.enter}}" onMouseLeave="{{s.leave}}" onFocus="{{s.focus}}" onBlur="{{s.blur}}" onClick="{{s.click}}" style="position: absolute; bottom: 0; left: {{s.left}}; width: {{s.width}}; height: {{s.h}}; opacity: {{s.op}}; transform: {{s.lift}}; transition: {{s.trans}}; z-index: {{s.z}}">
+            <span style="position: absolute; top: 0; bottom: 0; left: 1.5px; right: 1.5px; border-radius: 8px; background: {{s.fill}}; color: {{s.ink}}; box-shadow: {{s.ring}}; transition: background-color 140ms, box-shadow 140ms, color 140ms; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: {{s.pad}}; box-sizing: border-box; overflow: hidden; text-align: left; white-space: nowrap">
+              <sc-if value="{{s.showT}}" hint-placeholder-val="{{ true }}"><span style="font-family: 'Geist Mono', monospace; font-size: 11.5px; font-weight: 600; line-height: 1.2">{{s.label}}</span></sc-if>
+              <sc-if value="{{s.showA}}" hint-placeholder-val="{{ false }}"><span class="num" style="font-size: 11.5px; font-weight: 560; line-height: 1.3">{{s.line2}}</span></sc-if>
+            </span>
+            <sc-if value="{{s.showOut}}" hint-placeholder-val="{{ false }}"><span class="num" style="position: absolute; left: 3px; bottom: calc(100% + 5px); white-space: nowrap; font-size: 11.5px; line-height: 1.2; color: {{t.body}}"><b style="font-family: 'Geist Mono', monospace; font-weight: 600; color: {{t.ink}}">{{s.label}}</b> {{s.line2}}</span></sc-if>
+          </button>
+        </sc-for>
+        <sc-if value="{{card.show}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; bottom: calc(100% + 14px); left: {{card.x}}; transform: translateX(-50%); width: 280px; z-index: 20; pointer-events: {{card.pe}}; background: {{t.cardBg}}; color: {{t.cardInk}}; border-radius: 16px; box-shadow: 0 0 0 1px {{t.cardHair}}, 0 18px 40px rgba(0,0,0,.22); padding: 14px 16px; display: grid; gap: 6px; text-align: left">
+            <div style="display: flex; gap: 8px; align-items: center"><sc-if value="{{card.logoShow}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 22px; height: 22px; flex: none; border-radius: 50%; overflow: hidden; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px {{t.cardHair}}; display: grid; place-items: center; font-size: 11px; font-weight: 620"><sc-if value="{{card.hasLogo}}" hint-placeholder-val="{{ false }}"><img src="{{card.logo}}" alt="" style="width: 100%; height: 100%; box-sizing: border-box; padding: {{card.lpad}}; object-fit: {{card.fit}}; background: #FFFFFF"></sc-if><sc-if value="{{card.noLogo}}" hint-placeholder-val="{{ true }}"><span>{{card.mono}}</span></sc-if></span></sc-if><b style="font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 600">{{card.tk}}</b><span style="font-size: 13px; color: {{t.cardSec}}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{card.name}}</span></div>
+            <p class="num" style="margin: 0; font-size: 26px; font-weight: 520; letter-spacing: -0.03em; line-height: 1.1; color: {{card.color}}">{{card.amt}}</p>
+            <p class="num" style="margin: 0; font-size: 13px; color: {{t.cardInk}}">{{card.l1}}</p>
+            <p class="num" style="margin: 0; font-size: 12.5px; color: {{t.cardSec}}">{{card.l2}}</p>
+            <p style="margin: 0; font-size: 12.5px; color: {{t.cardSec}}">{{card.l3}}</p>
+            <sc-if value="{{card.pinned}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; padding-top: 8px; border-top: 1px solid {{t.cardHair}}; font-size: 12.5px"><span style="color: {{t.cardSec}}">Pinned · Esc to close</span></div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+      <div style="position: relative; height: {{brH}}; transition: height 320ms cubic-bezier(.2,.8,.2,1)">
+        <span aria-hidden="true" style="position: absolute; top: 12px; left: {{ghost.left}}; width: {{ghost.width}}; height: 10px; box-sizing: border-box; transform: {{ghost.tf}}; transform-origin: {{ghost.origin}}; opacity: {{ghost.op}}; transition: {{ghost.trans}}; pointer-events: none; border-radius: 3px; box-shadow: inset 0 0 0 1px {{ghost.c}}; background: repeating-linear-gradient(135deg, {{ghost.c}} 0 1.5px, transparent 1.5px 5px)"></span>
+        <sc-if value="{{absCancel}}" hint-placeholder-val="{{ true }}">
+          <button onMouseEnter="{{cancel.enter}}" onMouseLeave="{{cancel.leave}}" onFocus="{{cancel.enter}}" onBlur="{{cancel.leave}}" onClick="{{cancel.enter}}" aria-label="{{cancel.aria}}" class="num" style="position: absolute; top: 26px; left: {{cancel.mid}}; transform: translateX(-50%); white-space: nowrap; font-size: 13px; color: {{t.sec}}; opacity: {{cancel.op}}; transition: {{cancel.trans}}; padding: 2px 6px"><span style="border-bottom: 1px dotted {{t.sec}}">{{cancel.text}}</span></button>
+        </sc-if>
+        <span aria-hidden="true" style="position: absolute; top: 12px; left: {{br.left}}; width: {{br.width}}; height: 10px; box-sizing: border-box; border: 1.5px solid {{t.ink}}; border-top: 0; border-radius: 0 0 4px 4px; transform: {{br.tf}}; transform-origin: {{br.origin}}; opacity: {{br.op}}; transition: {{br.trans}}"></span>
+        <button onMouseEnter="{{replay}}" onFocus="{{replay}}" onClick="{{replay}}" aria-label="{{br.aria}}" class="num" style="position: absolute; top: 26px; left: {{br.mid}}; transform: translateX(-50%); white-space: nowrap; font-size: 13px; color: {{t.sec}}; opacity: {{br.labelOp}}; transition: {{br.labelTrans}}; padding: 2px 6px">Net <b style="font-weight: 650; color: {{t.ink}}">{{netText}}</b></button>
+      </div>
+    </div>
+
+    <div style="margin: -4px 0 0; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; font-size: 12.5px; color: {{t.sec}}">
+      <sc-if value="{{showKey}}" hint-placeholder-val="{{ true }}">
+        <span style="display: inline-flex; align-items: center; gap: 7px; color: {{t.body}}"><span aria-hidden="true" style="width: 18px; height: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px {{hEdge}}; background: repeating-linear-gradient(135deg, {{hEdge}} 0 1.5px, transparent 1.5px 4.5px)"></span>{{keyCancel}}</span>
+        <span style="display: inline-flex; align-items: center; gap: 7px; color: {{t.body}}"><span aria-hidden="true" style="width: 18px; height: 7px; box-sizing: border-box; border: 1.5px solid {{t.ink}}; border-top: 0; border-radius: 0 0 3px 3px"></span>Net: what's left uncovered</span>
+      </sc-if>
+      <span>{{hint}}</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, {{listMin}}); gap: 8px 40px; margin-top: 4px">
+      <div>
+        <h2 class="num" style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: {{t.body}}">Losses <span style="color: {{t.lossText}}">{{lossTotal.plain}}</span></h2>
+        <sc-for list="{{lossRows}}" as="r" hint-placeholder-count="4">
+          <button onMouseEnter="{{r.enter}}" onMouseLeave="{{r.leave}}" onFocus="{{r.enter}}" onBlur="{{r.leave}}" onClick="{{r.click}}" class="num" style="width: 100%; display: grid; grid-template-columns: {{rowCols}}; gap: 12px; align-items: center; padding: 9px 8px; border-top: 1px solid {{t.row}}; border-radius: 8px; background: {{r.bg}}; transition: background-color 140ms; font-size: 13.5px; text-align: left">
+            <span style="display: flex; align-items: center; gap: 8px; min-width: 0"><span aria-hidden="true" style="width: 22px; height: 22px; flex: none; border-radius: 50%; overflow: hidden; background: {{t.raised}}; box-shadow: inset 0 0 0 1px {{t.hair}}; display: grid; place-items: center; font-size: 11px; font-weight: 620; color: {{t.ink}}"><sc-if value="{{r.hasLogo}}" hint-placeholder-val="{{ false }}"><img src="{{r.logo}}" alt="" style="width: 100%; height: 100%; box-sizing: border-box; padding: {{r.lpad}}; object-fit: {{r.fit}}; background: #FFFFFF"></sc-if><sc-if value="{{r.noLogo}}" hint-placeholder-val="{{ true }}"><span>{{r.mono}}</span></sc-if></span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 600">{{r.t}}</span></span><span style="color: {{t.body}}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{r.n}}</span><span style="display: {{moveDisp}}; color: {{t.sec}}; font-size: 12.5px">{{r.move}}</span><b style="color: {{t.lossText}}; font-weight: 600; text-align: right; white-space: nowrap">{{r.amt}}</b>
+          </button>
+        </sc-for>
+      </div>
+      <div>
+        <h2 class="num" style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: {{t.body}}">Gains <span style="color: {{t.gainText}}">{{gainTotal.plain}}</span></h2>
+        <sc-for list="{{gainRows}}" as="r" hint-placeholder-count="7">
+          <button onMouseEnter="{{r.enter}}" onMouseLeave="{{r.leave}}" onFocus="{{r.enter}}" onBlur="{{r.leave}}" onClick="{{r.click}}" class="num" style="width: 100%; display: grid; grid-template-columns: {{rowCols}}; gap: 12px; align-items: center; padding: 9px 8px; border-top: 1px solid {{t.row}}; border-radius: 8px; background: {{r.bg}}; transition: background-color 140ms; font-size: 13.5px; text-align: left">
+            <span style="display: flex; align-items: center; gap: 8px; min-width: 0"><span aria-hidden="true" style="width: 22px; height: 22px; flex: none; border-radius: 50%; overflow: hidden; background: {{t.raised}}; box-shadow: inset 0 0 0 1px {{t.hair}}; display: grid; place-items: center; font-size: 11px; font-weight: 620; color: {{t.ink}}"><sc-if value="{{r.hasLogo}}" hint-placeholder-val="{{ false }}"><img src="{{r.logo}}" alt="" style="width: 100%; height: 100%; box-sizing: border-box; padding: {{r.lpad}}; object-fit: {{r.fit}}; background: #FFFFFF"></sc-if><sc-if value="{{r.noLogo}}" hint-placeholder-val="{{ true }}"><span>{{r.mono}}</span></sc-if></span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 600">{{r.t}}</span></span><span style="color: {{t.body}}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{r.n}}</span><span style="display: {{moveDisp}}; color: {{t.sec}}; font-size: 12.5px">{{r.move}}</span><b style="color: {{t.gainText}}; font-weight: 600; text-align: right; white-space: nowrap">{{r.amt}}</b>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"embedded":{"editor":null},"account":{"editor":null},"masked":{"editor":null},"compact":{"editor":null},"$preview":{"width":1280,"height":940}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { scope: 'all', view: 'contrib', hidden: false, active: null, pinned: null, zoom: null, entered: false, settled: false, fold: 'pre', tw: 1144 };
+    this.timers = [];
+    this.trackRef = el => { this.track = el; };
+  }
+  later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+  componentDidMount() {
+    this.rm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (this.track && typeof ResizeObserver !== 'undefined') {
+      this.ro = new ResizeObserver(es => {
+        const w = Math.round(es[0].contentRect.width);
+        if (w > 0 && Math.abs(w - this.state.tw) > 1) this.setState({ tw: w });
+      });
+      this.ro.observe(this.track);
+    }
+    if (this.rm) { this.setState({ entered: true, settled: true, fold: 'rest' }); return; }
+    this.later(() => this.setState({ entered: true }), 80);
+    this.later(() => this.replay(), 860);
+    this.later(() => this.setState({ settled: true }), 1000);
+  }
+  componentDidUpdate(pp) {
+    if (pp.account !== this.props.account) this.setState({ zoom: null, active: null, pinned: null });
+  }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); if (this.ro) this.ro.disconnect(); }
+  replay() {
+    if (this.rm || this.folding) return;
+    this.folding = true;
+    this.setState({ fold: 'open' });
+    this.later(() => this.setState({ fold: 'fold' }), 50);
+    this.later(() => { this.folding = false; this.setState({ fold: 'rest' }); }, 1300);
+  }
+  focusSeg(id) {
+    if (!this.track) return;
+    const el = this.track.querySelector('[data-k="' + id + '"]');
+    if (el) el.focus();
+  }
+  renderVals() {
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    const T = theme === 'dark' ? {
+      page: '#0E1013', card: '#16191E', ink: '#F4F5F1', body: '#D5D8DD', sec: '#A9AEB6', hair: '#2A2E35', row: '#23272E', raised: '#1C1F25', ctrl: '#1C1F25',
+      gainText: '#3ECF8E', lossText: '#FF5E45', gFill: '#33A673', gInk: '#021009', gAct: '#3ECF8E', gActInk: '#062A1B', lFill: '#9E4A2C', lInk: '#FFE3D8', lAct: '#E8704A', lActInk: '#1F0801',
+      strip: '#A9AEB6', stripOn: '#F4F5F1', cardBg: '#1C1F25', cardInk: '#F4F5F1', cardSec: '#A9AEB6', cardHair: '#343A43', cardGain: '#3ECF8E', cardLoss: '#FF5E45', sel: '#F4F5F1', selFg: '#0E1013'
+    } : {
+      page: '#F2F3EF', card: '#FFFFFF', ink: '#0E1013', body: '#3D424A', sec: '#5B616B', hair: '#E3E5DF', row: '#EEF0EA', raised: '#F2F3EF', ctrl: '#FFFFFF',
+      gainText: '#0A7A52', lossText: '#B8300A', gFill: '#9ADBBB', gInk: '#064D34', gAct: '#4FBF8A', gActInk: '#05301F', lFill: '#EC9A7B', lInk: '#4A1503', lAct: '#E0683D', lActInk: '#2A0A01',
+      strip: '#5B616B', stripOn: '#0E1013', cardBg: '#0E1013', cardInk: '#F4F5F1', cardSec: '#A9AEB6', cardHair: '#2A2E35', cardGain: '#3ECF8E', cardLoss: '#FF5E45', sel: '#0E1013', selFg: '#F4F5F1'
+    };
+    const emb = !!this.props.embedded;
+    const st = this.state, sc = this.props.account || st.scope, view = st.view, hide = this.props.masked != null ? !!this.props.masked : st.hidden, tw = st.tw;
+    const trackPx = view === 'cause' ? 148 : 96;
+    const eur = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
+    const money = (v, signed) => hide ? '€ ••••••' : (v < 0 ? '−' : signed && v > 0 ? '+' : '') + eur.format(Math.abs(v));
+    const result = v => (v < 0 ? '▼ ' : '▲ ') + money(v, true);
+    const pct = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 100).toFixed(2) + '%';
+    const ALL = ['VOO', 'MSFT', 'SPCX', 'TSLA', 'NVDA', 'ALAB', 'AAPL', 'TSM', 'AVGO', 'MU', 'PLTR'];
+    const N = { VOO: 'Vanguard S&P 500 ETF', MSFT: 'Microsoft', SPCX: 'SpaceX', TSLA: 'Tesla', NVDA: 'Nvidia', ALAB: 'Astera Labs', AAPL: 'Apple', TSM: 'Taiwan Semiconductor', AVGO: 'Broadcom', MU: 'Micron Technology', PLTR: 'Palantir' };
+    // Logo images by ticker (same map as the Today board). pad: inset for marks that aren't full-bleed. Missing = letter monogram.
+    const LOGO = {
+      AAPL: { src: '/_blob/2fa0c8e6b77e5241953af3ab885aa4c4', pad: '20%' },
+      MSFT: { src: '/_blob/d691d96b41dcd2a7255c0ddb912facb4', pad: '22%' },
+      SPCX: { src: '/_blob/07371af54b6d52d684295b8f3ec4ed33', pad: '0' },
+      TSLA: { src: '/_blob/7566e0dbad889ede8f0f6e7dce418058', pad: '16%' },
+      VOO: { src: '/_blob/97d30736cd0ecaa19be05d2cc05ec22d', pad: '0' },
+    };
+    const lg = t => LOGO[t] ? { logo: LOGO[t].src, lpad: LOGO[t].pad, fit: LOGO[t].pad === '0' ? 'cover' : 'contain' } : { logo: '', lpad: '0', fit: 'cover' };
+    const cmp = !!this.props.compact;
+    const P = { VOO: .0062, MSFT: .0101, SPCX: .0197, TSLA: -.0377, NVDA: .0702, ALAB: .0655, AAPL: -.0028, TSM: .0082, AVGO: -.0143, MU: -.0231, PLTR: .0217 };
+    const H = {
+      brokerage: [['VOO', 17532.47, 108], ['MSFT', 11000, 110], ['SPCX', 2980.8, 57.6], ['TSLA', 4720.8, -184.8], ['NVDA', 3657.6, 240], ['ALAB', 2224.8, 136.8]],
+      retirement: [['VOO', 7467.53, 46], ['AAPL', 8500, -24], ['TSM', 3948.8, 32], ['AVGO', 5770.8, -84], ['MU', 3348, -79.2], ['PLTR', 3026.8, 64.4]],
+    };
+    const NAMES = { all: 'All accounts', brokerage: 'Brokerage', retirement: 'Retirement' };
+    const ids = sc === 'all' ? ['brokerage', 'retirement'] : [sc];
+    const m = {};
+    ids.forEach(id => H[id].forEach(([t, v, g]) => {
+      m[t] = m[t] || { t, v: 0, g: 0, accts: [] };
+      m[t].v += v; m[t].g = Math.round((m[t].g + g) * 100) / 100; m[t].accts.push(NAMES[id]);
+    }));
+    const gains = Object.values(m).filter(h => h.g > 0).sort((a, b) => b.g - a.g);
+    const losses = Object.values(m).filter(h => h.g < 0).sort((a, b) => a.g - b.g);
+    const G = Math.round(gains.reduce((a, h) => a + h.g, 0) * 100) / 100;
+    const Ls = Math.round(-losses.reduce((a, h) => a + h.g, 0) * 100) / 100;
+    const net = Math.round((G - Ls) * 100) / 100;
+    const side = Math.max(G, Ls) || 1;
+    const sideOf = t => (m[t] && m[t].g < 0) ? 'loss' : 'gain';
+
+    // ---- geometry, in % of the track ----
+    const geo = {};
+    ALL.forEach(t => { geo[t] = { l: 50, w: 0, h: 100, op: 0 }; });
+    const groups = { gain: { l: 50, w: 0, op: 0, items: [], sum: 0 }, loss: { l: 50, w: 0, op: 0, items: [], sum: 0 } };
+    const rank = {};
+    if (view === 'contrib') {
+      const unit = 50 / side;
+      const lay = (items, dir, key) => {
+        let tail = [];
+        for (let i = items.length - 1; i >= 0; i--) {
+          const a = Math.abs(items[i].g);
+          if (a / side < 0.06 || a * unit / 100 * tw < 56) tail.unshift(items[i]); else break;
+        }
+        if (tail.length < 2) tail = [];
+        let cum = 0;
+        items.forEach((it, i) => {
+          const w = Math.abs(it.g) * unit;
+          geo[it.t] = { l: dir > 0 ? 50 + cum : 50 - cum - w, w, h: 100, op: tail.indexOf(it) >= 0 ? 0 : 1 };
+          rank[it.t] = i; cum += w;
+        });
+        if (tail.length) {
+          const tw2 = tail.reduce((a, it) => a + Math.abs(it.g), 0) * unit;
+          const start = cum - tw2;
+          groups[key] = { l: dir > 0 ? 50 + start : 50 - start - tw2, w: tw2, op: 1, items: tail, sum: Math.round(tail.reduce((a, it) => a + it.g, 0) * 100) / 100 };
+          rank['g:' + key] = items.length - tail.length;
+        }
+      };
+      lay(gains, 1, 'gain'); lay(losses, -1, 'loss');
+      if (st.zoom && groups[st.zoom].items.length) {
+        const z = groups[st.zoom];
+        ALL.forEach(t => { geo[t] = Object.assign({}, geo[t], { op: 0 }); });
+        groups.gain = Object.assign({}, groups.gain, { op: 0 }); groups.loss = Object.assign({}, groups.loss, { op: 0 });
+        const sumT = z.items.reduce((a, it) => a + Math.abs(it.g), 0);
+        let cum = 4;
+        z.items.forEach(it => { const w = Math.abs(it.g) / sumT * 92; geo[it.t] = { l: cum, w, h: 100, op: 1 }; cum += w; });
+      }
+    } else {
+      const og = gains.reduce((a, h) => a + h.v - h.g, 0), ol = losses.reduce((a, h) => a + h.v - h.g, 0);
+      const unit = 50 / (Math.max(og, ol) || 1);
+      const maxMove = Math.max(...Object.values(m).map(h => Math.abs(P[h.t])), 0.0001);
+      const lay = (items, dir) => {
+        let cum = 0;
+        items.forEach((it, i) => {
+          const w = (it.v - it.g) * unit;
+          geo[it.t] = { l: dir > 0 ? 50 + cum : 50 - cum - w, w, h: Math.max(6, Math.abs(P[it.t]) / maxMove * 100), op: 1 };
+          rank[it.t] = i; cum += w;
+        });
+      };
+      lay(gains, 1); lay(losses, -1);
+    }
+    if (!st.entered) {
+      ALL.forEach(t => { geo[t] = Object.assign({}, geo[t], { l: 50, w: 0 }); });
+      groups.gain = Object.assign({}, groups.gain, { l: 50, w: 0 }); groups.loss = Object.assign({}, groups.loss, { l: 50, w: 0 });
+    }
+
+    // ---- what is active, and where it is anchored ----
+    const groupOf = t => ['gain', 'loss'].find(k => groups[k].op > 0 && groups[k].items.some(it => it.t === t));
+    let anchor = st.active;
+    if (anchor && anchor.indexOf('g:') !== 0 && geo[anchor] && geo[anchor].op === 0) { const k = groupOf(anchor); anchor = k ? 'g:' + k : null; }
+    const geoOf = id => id.indexOf('g:') === 0 ? groups[id.slice(2)] : geo[id];
+
+    const ease = 'cubic-bezier(.2,.8,.2,1)';
+    const transFor = id => {
+      if (this.rm) return 'none';
+      if (!st.settled) { const d = (rank[id] || 0) * 35; return `left 560ms ${ease} ${d}ms, width 560ms ${ease} ${d}ms, height 300ms ${ease}, opacity 200ms, transform 140ms`; }
+      return `left 320ms ${ease}, width 320ms ${ease}, height 320ms ${ease}, opacity 200ms, transform 140ms`;
+    };
+    const visibleOrder = ALL.map(t => ({ id: t, g: geo[t] })).concat(['gain', 'loss'].map(k => ({ id: 'g:' + k, g: groups[k] })))
+      .filter(x => x.g.op > 0 && x.g.w > 0).sort((a, b) => a.g.l - b.g.l).map(x => x.id);
+    const tabId = anchor && visibleOrder.indexOf(anchor) >= 0 ? anchor : (view === 'contrib' && gains[0] && !st.zoom ? gains[0].t : visibleOrder[0]);
+
+    const setActive = id => this.setState({ active: id });
+    const clearActive = () => this.setState(s => ({ active: s.pinned }));
+    const segFor = (id, isGroup) => {
+      const g = geoOf(id);
+      const key = isGroup ? id.slice(2) : sideOf(id);
+      const pos = key === 'gain';
+      const on = anchor === id;
+      const pxW = g.w / 100 * tw;
+      let label, line2, aria;
+      if (isGroup) {
+        label = '+' + g.items.length; line2 = 'more';
+        aria = `${g.items.length} smaller ${pos ? 'gains' : 'losses'}, ${money(g.sum, true)} together. Press Enter to zoom in.`;
+      } else {
+        const h = m[id];
+        label = id;
+        line2 = h ? (view === 'contrib' ? money(h.g, true) : pct(P[id])) : '';
+        aria = h ? `${N[id]}, ${money(h.g, true)}, ${(Math.abs(h.g) / (pos ? G : Ls) * 100).toFixed(1)}% of the day's ${pos ? 'gains' : 'losses'}` : N[id];
+      }
+      const pxH = (g.h || 100) / 100 * trackPx;
+      const tall = pxH >= 40;
+      const showT = tall && pxW >= label.length * 7.4 + 20;
+      const showA = showT && pxW >= line2.length * 7 + 20 && pxH >= 52;
+      const showOut = !tall && g.op > 0 && pxW >= (label.length + line2.length + 1) * 7.2 + 8;
+      const dim = anchor && !on && g.op > 0;
+      return {
+        id, tab: id === tabId ? 0 : -1, off: !(g.op > 0 && g.w > 0), aria,
+        left: g.l.toFixed(3) + '%', width: g.w.toFixed(3) + '%', h: (g.h || 100).toFixed(1) + '%',
+        op: g.op > 0 ? (dim ? .38 : 1) : 0, lift: on ? 'translateY(-3px)' : 'none', z: on ? 5 : 1, trans: transFor(id),
+        fill: on ? (pos ? T.gAct : T.lAct) : (pos ? T.gFill : T.lFill),
+        ink: on ? (pos ? T.gActInk : T.lActInk) : (pos ? T.gInk : T.lInk),
+        ring: on ? `0 0 0 2px ${T.card}, 0 0 0 3.5px ${T.ink}` : 'none',
+        label, line2, showT, showA, showOut, pad: tall ? '8px 9px' : '0',
+        enter: () => setActive(id), leave: clearActive, focus: () => setActive(id), blur: clearActive,
+        click: isGroup ? () => this.setState({ zoom: key, active: null, pinned: null }) : () => this.setState(s => ({ pinned: s.pinned === id ? null : id, active: id })),
+      };
+    };
+    const segs = ALL.map(t => segFor(t, false)).concat([segFor('g:gain', true), segFor('g:loss', true)]);
+
+    const onKey = e => {
+      const k = e.key;
+      const order = visibleOrder;
+      if (!order.length) return;
+      let i = order.indexOf(anchor);
+      let next = null;
+      if (k === 'ArrowRight') next = order[Math.min(order.length - 1, i < 0 ? 0 : i + 1)];
+      else if (k === 'ArrowLeft') next = order[Math.max(0, i < 0 ? 0 : i - 1)];
+      else if (k === 'Home') next = order[0];
+      else if (k === 'End') next = order[order.length - 1];
+      else if (k === 'Escape') {
+        e.preventDefault();
+        if (this.state.pinned) this.setState({ pinned: null });
+        else if (this.state.zoom) { const z = this.state.zoom; this.setState({ zoom: null, active: null }); this.later(() => this.focusSeg('g:' + z), 340); }
+        return;
+      }
+      if (next) { e.preventDefault(); this.setState({ active: next }); this.focusSeg(next); }
+    };
+
+    // ---- info card ----
+    let card = { show: false, x: '50%', pe: 'none', tk: '', name: '', amt: '', color: T.cardInk, l1: '', l2: '', l3: '', pinned: false };
+    if (anchor && st.entered) {
+      const g = geoOf(anchor);
+      if (g && g.op > 0 && g.w > 0) {
+        const cx = Math.min(87, Math.max(13, g.l + g.w / 2));
+        if (anchor.indexOf('g:') === 0) {
+          const key = anchor.slice(2), pos = key === 'gain';
+          card = { show: true, x: cx + '%', pe: 'none', tk: '+' + g.items.length, name: `smaller ${pos ? 'gains' : 'losses'}`, amt: money(g.sum, true), color: pos ? T.cardGain : T.cardLoss,
+            l1: g.items.map(it => it.t).join(' · '), l2: `${(Math.abs(g.sum) / (pos ? G : Ls) * 100).toFixed(1)}% of the day's ${pos ? 'gains' : 'losses'} together`, l3: 'Click or press Enter to zoom in', pinned: false };
+        } else {
+          const h = m[anchor], pos = h.g > 0;
+          card = { show: true, x: cx + '%', pe: st.pinned === anchor ? 'auto' : 'none', tk: anchor, name: N[anchor], amt: money(h.g, true), color: pos ? T.cardGain : T.cardLoss,
+            l1: `${(Math.abs(h.g) / (pos ? G : Ls) * 100).toFixed(1)}% of the day's ${pos ? 'gains' : 'losses'}`,
+            l2: `${money(h.v - h.g)} at the open × ${pct(P[anchor])} price`,
+            l3: 'Held in ' + h.accts.join(' and '), pinned: st.pinned === anchor };
+        }
+      }
+    }
+
+    // ---- fold (losses cancel gains) and net bracket ----
+    const unitC = 50 / side;
+    const smallLoss = net >= 0;
+    const S = smallLoss ? Ls : G;
+    const wS = S * unitC;
+    const showFold = view === 'contrib' && !st.zoom && S > 0;
+    const f = st.fold;
+    const ghost = {
+      left: (smallLoss ? 50 - wS : 50).toFixed(3) + '%', width: wS.toFixed(3) + '%',
+      origin: smallLoss ? 'right center' : 'left center',
+      tf: (f === 'pre' || f === 'open') ? 'scaleX(1)' : 'scaleX(-1)',
+      op: showFold && f !== 'pre' ? 1 : 0,
+      c: st.active === 'cancel' ? T.stripOn : T.strip,
+      trans: this.rm ? 'none' : f === 'open' ? 'none' : f === 'fold' ? 'transform 560ms cubic-bezier(.65,0,.25,1)' : `left 320ms ${ease}, width 320ms ${ease}, opacity 200ms`,
+    };
+    const bw = Math.abs(net) * unitC;
+    const bl = smallLoss ? 50 + Ls * unitC : 50 - Ls * unitC;
+    const showBr = view === 'contrib' && !st.zoom && Math.abs(net) > 0;
+    const br = {
+      left: bl.toFixed(3) + '%', width: bw.toFixed(3) + '%', mid: (smallLoss ? bl + bw / 2 : bl + bw / 2).toFixed(3) + '%',
+      origin: smallLoss ? 'left center' : 'right center',
+      tf: (f === 'pre' || f === 'open') ? 'scaleX(0)' : 'scaleX(1)',
+      op: showBr ? 1 : 0,
+      trans: this.rm ? 'none' : f === 'open' ? 'none' : f === 'fold' ? `transform 360ms ${ease} 520ms` : `left 320ms ${ease}, width 320ms ${ease}, opacity 200ms`,
+      labelOp: showBr && f !== 'pre' && f !== 'open' ? 1 : 0,
+      labelTrans: this.rm ? 'none' : f === 'fold' ? 'opacity 240ms ease 760ms' : `left 320ms ${ease}, opacity 200ms`,
+      aria: `Net ${result(net)}. Replay how the losses offset part of the gains.`,
+    };
+    if (!smallLoss) br.left = (50 - Ls * unitC).toFixed(3) + '%';
+    // keep the Net label inside the track (it is ~110px wide)
+    { const px = parseFloat(br.mid) / 100 * tw; br.mid = Math.min(Math.max(px, 64), Math.max(64, tw - 64)).toFixed(1) + 'px'; }
+
+    const cancelText = `${hide ? '€ ••••••' : eur.format(S)} of ${smallLoss ? 'gains offset by losses' : 'losses offset by gains'}`;
+    const cancel = {
+      text: cancelText,
+      left: smallLoss ? 'calc(50% + 8px)' : 'calc(50% - 8px)', tf: smallLoss ? 'none' : 'translateX(-100%)',
+      op: showFold && f !== 'pre' && f !== 'open' ? 1 : 0,
+      trans: this.rm ? 'none' : f === 'fold' ? 'opacity 240ms ease 640ms' : 'opacity 200ms',
+      mid: Math.min(Math.max((smallLoss ? 50 + wS / 2 : 50 - wS / 2) / 100 * tw, 130), Math.max(130, tw - 130)).toFixed(1) + 'px',
+      aria: `${cancelText}, not any one holding. What's left uncovered is the day's net.`,
+      enter: () => this.setState({ active: 'cancel' }), leave: clearActive,
+    };
+    if (st.active === 'cancel' && showFold && st.entered) {
+      const cx = Math.min(87, Math.max(13, smallLoss ? 50 + wS / 2 : 50 - wS / 2));
+      card = { show: true, x: cx + '%', pe: 'none', tk: 'Offset', name: smallLoss ? 'gains offset by losses' : 'losses offset by gains', amt: hide ? '€ ••••••' : eur.format(S), color: T.cardInk,
+        l1: smallLoss ? `Your losses of ${money(-Ls, true)} offset this much of the ${money(G, true)} in gains.` : `Your gains of ${money(G, true)} offset this much of the ${money(-Ls, true)} in losses.`,
+        l2: `Not any one holding: it's the total. What's left uncovered, ${result(net)}, is the day's net.`,
+        l3: cmp ? 'Tap Net to watch them fold again.' : 'Hover Net to watch them fold again.', pinned: false };
+    }
+    const isHold = !!(card.show && N[card.tk]);
+    card.logoShow = isHold; card.mono = isHold ? card.tk[0] : ''; Object.assign(card, lg(card.tk)); card.hasLogo = isHold && !!LOGO[card.tk]; card.noLogo = isHold && !LOGO[card.tk];
+    // keep the 280px card inside the track at narrow widths
+    { const px = parseFloat(card.x) / 100 * tw; if (!isNaN(px)) card.x = Math.min(Math.max(px, 140), Math.max(140, tw - 140)).toFixed(1) + 'px'; }
+    const z = st.zoom ? groups[st.zoom] : null;
+    const rowsFor = list => list.map(h => ({
+      ...lg(h.t), t: h.t, n: N[h.t], mono: h.t[0], hasLogo: !!LOGO[h.t], noLogo: !LOGO[h.t], move: 'price ' + pct(P[h.t]), amt: money(h.g, true),
+      bg: anchor === h.t || (anchor && anchor.indexOf('g:') === 0 && groups[anchor.slice(2)].items.some(it => it.t === h.t)) || st.active === h.t ? T.raised : 'transparent',
+      enter: () => setActive(h.t), leave: clearActive,
+      click: () => this.setState(s => ({ pinned: s.pinned === h.t ? null : h.t, active: h.t })),
+    }));
+
+    return {
+      t: T,
+      chrome: !emb, embedded: emb,
+      root: emb ? { w: '100%', h: 'auto', pad: '0', ov: 'visible', bg: 'transparent' } : { w: '1280px', h: '940px', pad: '40px', ov: 'hidden', bg: T.page },
+      secPad: cmp ? '20px 16px 14px' : '26px 28px', secRad: cmp ? '22px' : '24px', listMin: cmp ? 'minmax(100%, 1fr)' : 'minmax(320px, 1fr)',
+      rowCols: cmp ? '78px minmax(0, 1fr) auto' : '92px minmax(0, 1fr) auto 92px', moveDisp: cmp ? 'none' : 'inline',
+      trackH: (view === 'cause' ? 148 : 96) + 'px', brH: view === 'cause' ? '0px' : '52px',
+      netText: result(net),
+      subtitle: view === 'contrib'
+        ? 'Every holding, sized by what it added or took away. The hatched strip at the zero line is where gains and losses offset each other as totals; what is left uncovered is the day’s net.'
+        : 'Why each holding moved: width is the position at the open, height is the price move, so the area is the contribution.',
+      views: [['contrib', 'By contribution'], ['cause', 'By cause']].map(([id, label]) => ({ label, on: String(view === id), bg: view === id ? T.sel : 'transparent', fg: view === id ? T.selFg : T.body,
+        pick: () => { this.setState({ view: id, zoom: null, active: null, pinned: null }); if (id === 'contrib') this.later(() => this.replay(), 340); } })),
+      scopes: ['all', 'brokerage', 'retirement'].map(id => ({ label: NAMES[id], on: String(sc === id), bg: sc === id ? T.sel : 'transparent', fg: sc === id ? T.selFg : T.body,
+        pick: () => this.setState({ scope: id, zoom: null, active: null, pinned: null }) })),
+      hiddenStr: String(hide), privacyLabel: hide ? 'Show' : 'Hide', privacyAria: hide ? 'Show balances' : 'Hide balances', togglePrivacy: () => this.setState({ hidden: !hide }),
+      zoomed: !!z, zoomText: z ? `The ${z.items.length} smallest ${st.zoom === 'gain' ? 'gains' : 'losses'}, ${money(z.sum, true)} together` : '',
+      unzoom: () => { const k = st.zoom; this.setState({ zoom: null, active: null }); this.later(() => this.focusSeg('g:' + k), 340); },
+      trackRef: this.trackRef, onKey,
+      trackLabel: 'Contribution by holding. Left and right arrows move between holdings, Enter pins the details, Escape closes.',
+      absTotals: view === 'contrib' && !z && !cmp, cmpTotals: view === 'contrib' && !z && cmp, absCancel: !cmp, trackPad: cmp ? '0px' : '30px', totalsOp: st.entered ? 1 : 0,
+      lossTotal: { left: (50 - Ls * unitC).toFixed(3) + '%', text: result(-Ls), plain: money(-Ls, true) },
+      gainTotal: { left: (50 + G * unitC).toFixed(3) + '%', text: result(G), plain: money(G, true) },
+      spineOp: z ? 0 : 1,
+      segs, ghost, br, card, cancel, hEdge: T.strip,
+      showKey: view === 'contrib' && !z && S > 0, keyCancel: `${hide ? '€ ••••••' : eur.format(S)} of ${smallLoss ? 'gains offset by losses' : 'losses offset by gains'} (not any one holding)`,
+      replay: () => this.replay(),
+      hint: z ? 'Zoomed in so the small holdings can be read. Esc or “All holdings” goes back.'
+        : cmp ? (view === 'contrib' ? 'Tap a block or a row for details; tap Net to replay the fold.' : 'Wide and flat: a big position that barely moved. Narrow and tall: a small one that moved a lot.')
+        : view === 'contrib' ? '← → move between holdings · Enter pins the details · Esc closes · hover Net to replay how the losses offset the gains'
+        : 'Wide and flat: a big position that barely moved. Narrow and tall: a small position that moved a lot.',
+      lossRows: rowsFor(losses), gainRows: rowsFor(gains),
+    };
+  }
+}
+</script>
+</body>
+</html>

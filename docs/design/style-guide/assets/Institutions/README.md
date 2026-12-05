@@ -1,1 +1,0 @@
-Institution logos for accounts and wallets (Kraken, Phantom, Tangem) — from Nestfolio's `public/assets/institutions`. Show them in the same 36px white disc as instrument logos, beside the account name.

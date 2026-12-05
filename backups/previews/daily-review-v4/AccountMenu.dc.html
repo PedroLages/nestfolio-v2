@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nestfolio · Account menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.am{--a-bg:#FFFFFF;--a-raise:#F7F8F5;--a-fg:#0E1013;--a-body:#3D424A;--a-mut:#5B616B;--a-line:#E3E5DF;--a-row:#EEF0EA;--a-ink:#0E1013;--a-on-ink:#F2F3EF;--a-gain:#0A7A52;--a-wait:#5B616B}
+.am[data-theme="dark"]{--a-bg:#16191E;--a-raise:#1C1F25;--a-fg:#F4F5F1;--a-body:#D5D8DD;--a-mut:#A9AEB6;--a-line:#2A2E35;--a-row:#23272E;--a-ink:#F4F5F1;--a-on-ink:#0E1013;--a-gain:#3ECF8E;--a-wait:#A9AEB6}
+.am button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.am button:focus-visible,.am a:focus-visible{outline:2px solid var(--a-fg);outline-offset:2px}
+.am .trig{transition:background-color 120ms}.am .trig:hover{background:var(--a-raise)}
+.am .mi{transition:background-color 120ms}.am .mi:hover{background:var(--a-raise)}
+.am .ntf{transition:background-color 120ms}.am .ntf:hover{background:var(--a-raise)}
+.am .mark:not([disabled]):hover{background:var(--a-raise)}
+@media (max-width: 860px){.am .trig,.am .chip{min-height:44px}.am .trig.sq{min-width:44px}}
+.am .am-thm{display:none}
+.am .tbtn{transition:background-color 120ms}.am .tbtn[aria-checked="false"]:hover{background:var(--a-raise)}
+@media (max-width: 1280px){.am .am-lg{display:none !important}}
+@media (max-width: 860px){.am .am-thm{display:grid}}
+@media (max-width: 420px){.am .am-xs{display:none !important}}
+@media (prefers-reduced-motion: reduce){.am *{transition-duration:1ms !important}}
+</style>
+</helmet>
+<div id="{{rootId}}" class="am" data-theme="{{themeName}}" onKeyDown="{{onKey}}" style="position: relative; display: inline-flex; align-items: center; gap: 8px; font-family: Geist, Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; color: var(--a-fg)">
+
+  <sc-if value="{{showChip}}" hint-placeholder-val="{{ false }}">
+    <span class="chip am-xs am-lg" style="height: 40px; padding: 0 12px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--a-line); display: inline-flex; align-items: center; gap: 8px; font-weight: 540; color: var(--a-body); box-sizing: border-box"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z" fill="none" stroke="currentColor" stroke-width="1.6"></path><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle></svg>Read-only sample</span>
+  </sc-if>
+  <sc-if value="{{isSample}}" hint-placeholder-val="{{ false }}">
+    <a href="SignIn.dc.html" class="trig" style="height: 40px; padding: 0 14px; border-radius: 12px; background: var(--a-ink); color: var(--a-on-ink); display: inline-flex; align-items: center; font-weight: 600; text-decoration: none; box-sizing: border-box; min-height: 40px">Sign in</a>
+  </sc-if>
+
+  <sc-if value="{{isSignedIn}}" hint-placeholder-val="{{ true }}">
+
+    <button id="{{bellId}}" class="trig sq" onClick="{{toggleBell}}" aria-expanded="{{bellOpenStr}}" aria-controls="{{bellPopId}}" aria-haspopup="dialog" aria-label="{{bellLabel}}" title="Notifications" style="position: relative; width: 40px; height: 40px; border-radius: 12px; background: var(--a-bg); box-shadow: 0 0 0 1px var(--a-line); display: grid; place-items: center; box-sizing: border-box">
+      <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8.2a5 5 0 0 1 10 0c0 3.6 1.4 5.1 2 5.8H3c.6-.7 2-2.2 2-5.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8.2 16.6a1.9 1.9 0 0 0 3.6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+      <sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}">
+        <span aria-hidden="true" style="position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: var(--a-ink); color: var(--a-on-ink); box-shadow: 0 0 0 2px var(--a-bg); font-size: 11px; font-weight: 650; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums">{{unread}}</span>
+      </sc-if>
+    </button>
+
+    <button id="{{trigId}}" class="trig" onClick="{{toggleUser}}" aria-expanded="{{userOpenStr}}" aria-controls="{{menuId}}" aria-haspopup="dialog" aria-label="{{trigLabel}}" style="height: 40px; padding: 0 8px 0 4px; border-radius: 20px; background: var(--a-bg); box-shadow: 0 0 0 1px var(--a-line); display: inline-flex; align-items: center; gap: 6px; font-weight: 540; box-sizing: border-box">
+      <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{ false }}"><img src="{{photo}}" alt="" style="width: 32px; height: 32px; border-radius: 16px; object-fit: cover; display: block; box-shadow: 0 0 0 1px var(--a-line)"></sc-if><sc-if value="{{noPhoto}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 16px; background: var(--a-ink); color: var(--a-on-ink); display: grid; place-items: center; font-size: 13px; font-weight: 650">{{initials}}</span></sc-if>
+      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.6 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </button>
+
+    <sc-if value="{{bellOpen}}" hint-placeholder-val="{{ false }}">
+      <div id="{{bellPopId}}" class="pop" role="dialog" aria-labelledby="{{bellHeadId}}" style="position: absolute; left: {{popLeft}}; right: {{popRight}}; top: 48px; z-index: 40; width: min(400px, calc(100vw - 32px)); box-sizing: border-box; background: var(--a-bg); border-radius: 18px; box-shadow: 0 0 0 1px var(--a-line), 0 24px 48px -20px rgba(14,16,19,.35); padding: 8px; display: grid; gap: 2px">
+        <div style="padding: 6px 6px 6px 12px; display: flex; align-items: center; gap: 10px">
+          <b id="{{bellHeadId}}" tabIndex="-1" style="font-size: 15px; font-weight: 620; outline: none">Notifications</b>
+          <span style="flex: 1; font-size: 12.5px; color: var(--a-mut); font-variant-numeric: tabular-nums">{{unreadText}}</span>
+          <button class="mark" onClick="{{markAll}}" disabled="{{noUnread}}" style="min-height: 36px; padding: 0 10px; border-radius: 10px; font-size: 13px; font-weight: 560; color: {{markColor}}; cursor: {{markCursor}}">Mark all read</button>
+        </div>
+        <div style="height: 1px; background: var(--a-row); margin: 0 4px 4px"></div>
+        <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: min(460px, calc(100vh - 220px)); overflow: auto">
+          <sc-for list="{{items}}" as="n" hint-placeholder-count="5">
+            <li>
+              <a class="ntf" href="{{n.href}}" onClick="{{n.read}}" style="display: grid; grid-template-columns: 32px minmax(0, 1fr) 8px; gap: 12px; align-items: start; padding: 10px 10px 10px 12px; border-radius: 12px; color: var(--a-fg); text-decoration: none">
+                <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: {{n.iconBg}}; color: {{n.iconFg}}; box-shadow: {{n.iconEdge}}; border: {{n.iconBorder}}; box-sizing: border-box">
+                  <sc-if value="{{n.isWait}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></sc-if>
+                  <sc-if value="{{n.isClose}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 12.5 6 8.5l2.6 2.4L14 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10.5 5H14v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+                  <sc-if value="{{n.isMoney}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 5.5h9M9 3l2.5 2.5L9 8M13.5 10.5h-9M7 8l-2.5 2.5L7 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+                  <sc-if value="{{n.isInfo}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 7.4v3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="5" r=".95" fill="currentColor"></circle></svg></sc-if>
+                  <sc-if value="{{n.isStart}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8 1.8 2.7h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+                </span>
+                <span style="display: grid; gap: 2px; min-width: 0">
+                  <span style="font-size: 13.5px; font-weight: {{n.weight}}; line-height: 1.35; font-variant-numeric: tabular-nums"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">{{n.sr}}</span>{{n.title}}</span>
+                  <span style="font-size: 12.5px; color: var(--a-body); line-height: 1.4; font-variant-numeric: tabular-nums">{{n.body}}</span>
+                  <span style="font-size: 12px; color: var(--a-mut)">{{n.opens}}</span>
+                </span>
+                <span aria-hidden="true" style="width: 8px; height: 8px; margin-top: 6px; border-radius: 4px; background: {{n.dot}}"></span>
+              </a>
+            </li>
+          </sc-for>
+        </ul>
+        <div style="height: 1px; background: var(--a-row); margin: 4px 4px 0"></div>
+        <a href="Settings.dc.html" class="mi" style="min-height: 44px; padding: 0 12px; border-radius: 12px; display: flex; align-items: center; gap: 10px; font-weight: 560; color: var(--a-fg); text-decoration: none"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h8M15 6h2M3 14h2M9 14h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle cx="13" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.6"></circle><circle cx="7" cy="14" r="2" fill="none" stroke="currentColor" stroke-width="1.6"></circle></svg>Notification settings</a>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{userOpen}}" hint-placeholder-val="{{ false }}">
+      <div id="{{menuId}}" class="pop" role="dialog" aria-labelledby="{{menuHeadId}}" style="position: absolute; left: {{popLeft}}; right: {{popRight}}; top: 48px; z-index: 40; width: min(320px, calc(100vw - 32px)); box-sizing: border-box; background: var(--a-bg); border-radius: 18px; box-shadow: 0 0 0 1px var(--a-line), 0 24px 48px -20px rgba(14,16,19,.35); padding: 8px; display: grid; gap: 4px">
+        <sc-if value="{{menuMain}}" hint-placeholder-val="{{ true }}">
+          <div style="padding: 12px 12px 10px; display: flex; gap: 12px; align-items: center">
+            <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{ false }}"><img src="{{photo}}" alt="" style="flex: none; width: 40px; height: 40px; border-radius: 20px; object-fit: cover; display: block; box-shadow: 0 0 0 1px var(--a-line)"></sc-if><sc-if value="{{noPhoto}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: var(--a-ink); color: var(--a-on-ink); display: grid; place-items: center; font-size: 15px; font-weight: 650">{{initials}}</span></sc-if>
+            <span style="display: grid; gap: 1px; min-width: 0">
+              <span style="font-size: 12px; color: var(--a-mut)">Signed in to</span>
+              <b id="{{menuHeadId}}" tabIndex="-1" style="font-size: 15px; font-weight: 620; outline: none">Private workspace</b>
+              <span style="font-size: 13px; color: var(--a-body); overflow-wrap: anywhere">{{email}}</span>
+            </span>
+          </div>
+          <div style="height: 1px; background: var(--a-row); margin: 2px 4px"></div>
+          <a href="Settings.dc.html" class="mi" style="min-height: 44px; padding: 0 12px; border-radius: 12px; display: flex; align-items: center; gap: 10px; font-weight: 560; color: var(--a-fg); text-decoration: none"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.6 2.5h2.8l.5 2.2 1.6.9 2.1-.7 1.4 2.4-1.7 1.5v1.8l1.7 1.5-1.4 2.4-2.1-.7-1.6.9-.5 2.2H8.6l-.5-2.2-1.6-.9-2.1.7-1.4-2.4 1.7-1.5V9.1L3 7.6l1.4-2.4 2.1.7 1.6-.9Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><circle cx="10" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"></circle></svg>Settings</a>
+          <a href="Accounts.dc.html" class="mi" style="min-height: 44px; padding: 0 12px; border-radius: 12px; display: flex; align-items: center; gap: 10px; font-weight: 560; color: var(--a-fg); text-decoration: none"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.8" y="4.5" width="14.4" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M2.8 8.3h14.4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg><span style="flex: 1">Connected accounts</span><span style="font-size: 12.5px; color: var(--a-mut); font-weight: 500; font-variant-numeric: tabular-nums">{{accountsCount}}</span></a>
+          <div class="am-thm" style="padding: 6px 12px 8px; gap: 8px">
+            <span id="{{thmLblId}}" style="font-size: 12.5px; color: var(--a-mut)">Theme</span>
+            <div role="radiogroup" aria-labelledby="{{thmLblId}}" onKeyDown="{{onThemeKey}}" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 4px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--a-line)">
+              <sc-for list="{{themeOpts}}" as="t" hint-placeholder-count="3">
+                <button id="{{t.id}}" class="tbtn" role="radio" aria-checked="{{t.on}}" tabIndex="{{t.tab}}" onClick="{{t.pick}}" style="min-height: 40px; padding: 0 6px; border-radius: 8px; font-size: 13px; font-weight: 560; text-align: center; white-space: nowrap; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="height: 1px; background: var(--a-row); margin: 2px 4px"></div>
+          <p style="margin: 0; padding: 10px 12px; display: flex; gap: 10px; font-size: 12.5px; color: var(--a-mut)"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" style="flex: none"><circle cx="7" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10.6 10h6.4M14.5 10v2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><span>Signs in with a passkey on this device, or an emailed code.</span></p>
+          <button id="{{outId}}" class="mi" onClick="{{askOut}}" style="min-height: 44px; padding: 0 12px; border-radius: 12px; display: flex; align-items: center; gap: 10px; font-weight: 560"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H5.5A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8M12.5 6.5 16 10l-3.5 3.5M16 10H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Sign out</button>
+        </sc-if>
+        <sc-if value="{{menuConfirm}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 12px; display: grid; gap: 12px">
+            <b id="{{menuHeadId}}" tabIndex="-1" style="font-size: 15px; font-weight: 620; outline: none">Sign out on this device?</b>
+            <p style="margin: 0; font-size: 13px; color: var(--a-body)">Nothing is lost: your workspace, accounts and imports stay exactly as they are. Sign back in with your passkey or a code.</p>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+              <button onClick="{{cancelOut}}" style="min-height: 44px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--a-line); font-weight: 600; text-align: center">Cancel</button>
+              <a href="{{outHref}}" style="min-height: 44px; border-radius: 12px; background: var(--a-ink); color: var(--a-on-ink); display: grid; place-items: center; font-weight: 600; text-decoration: none">Sign out</a>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"session":{"editor":"enum","options":["signed-in","sample"],"default":"signed-in"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"startOpen":{"editor":"enum","options":["none","notifications","account"],"default":"none"},"hide":{"editor":"boolean","default":false},"photo":{"editor":null},"initials":{"editor":null},"outHref":{"editor":null},"accounts":{"editor":"int","default":2,"min":0,"max":9},"sampleChip":{"editor":"boolean","default":false},"$preview":{"width":360,"height":340}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.uid = 'am' + Math.random().toString(36).slice(2, 8);
+    const so = p && p.startOpen;
+    const open = so === 'notifications' ? 'bell' : (so === 'account' || so === true || so === 'true') ? 'user' : null;
+    // The two latest closes are new; the older four were already seen (until nestfolio.read says otherwise).
+    this.state = { open, confirm: false, popX: null, read: { dep: true, cash: true, dec1: true, start: true }, savedPhoto: null, savedInitials: null, storedTheme: null };
+  }
+  componentDidMount() {
+    this.loadShared = () => {
+      const patch = {};
+      try { const ph = localStorage.getItem('nestfolio.avatar'); patch.savedPhoto = ph && ph.indexOf('data:image/') === 0 ? ph : null; } catch (e) {}
+      try { const ini = localStorage.getItem('nestfolio.initials'); patch.savedInitials = ini && /^[A-Za-z\u00C0-\u024F]{1,2}$/.test(ini) ? ini.toUpperCase() : null; } catch (e) {}
+      try {
+        const raw = localStorage.getItem('nestfolio.read');
+        if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr)) { const r = {}; arr.forEach(id => { if (typeof id === 'string') r[id] = true; }); patch.read = r; } }
+      } catch (e) {}
+      try { const t = sessionStorage.getItem('nestfolio.theme'); patch.storedTheme = ['light', 'dark', 'auto'].includes(t) ? t : null; } catch (e) {}
+      this.setState(patch);
+    };
+    this.loadShared();
+    this.onSync = () => this.loadShared();
+    if (typeof window !== 'undefined' && window.addEventListener) { window.addEventListener('storage', this.onSync); window.addEventListener('nestfolio-sync', this.onSync); }
+    // a popover can open on mount (startOpen): place it now that the trigger has a position
+    if (this.state.open) this.setState({ popX: this.place(this.state.open) });
+    this.onDown = e => {
+      if (!this.state.open) return;
+      const root = document.getElementById(this.uid + '-r');
+      if (root && e && e.target && root.contains(e.target)) return;
+      this.setState({ open: null, confirm: false });
+    };
+    this.syncDown();
+  }
+  componentDidUpdate() { this.syncDown(); }
+  componentWillUnmount() {
+    if (typeof window !== 'undefined' && window.removeEventListener) { window.removeEventListener('storage', this.onSync); window.removeEventListener('nestfolio-sync', this.onSync); }
+    if (this.downOn) { document.removeEventListener('pointerdown', this.onDown); this.downOn = false; }
+  }
+  // outside pointerdown closes a popover: the listener exists only while one is open (as Today's calendar)
+  syncDown() {
+    if (typeof document === 'undefined' || !document.addEventListener) return;
+    const want = !!this.state.open;
+    if (want && !this.downOn) { document.addEventListener('pointerdown', this.onDown); this.downOn = true; }
+    if (!want && this.downOn) { document.removeEventListener('pointerdown', this.onDown); this.downOn = false; }
+  }
+  nfPut(store, key, value) {
+    try { store.setItem(key, value); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('nestfolio-sync', { detail: { key } })); } catch (e) {}
+  }
+  // keep the popover inside the viewport: right-aligned to the triggers, clamped 16 px from both edges
+  place(kind) {
+    try {
+      const root = document.getElementById(this.uid + '-r');
+      if (!root || !root.getBoundingClientRect) return null;
+      const r = root.getBoundingClientRect();
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const w = Math.min(kind === 'bell' ? 400 : 320, vw - 32);
+      const left = Math.max(16, Math.min(r.right - w, vw - 16 - w));
+      return Math.round(left - r.left);
+    } catch (e) { return null; }
+  }
+  focus(id) { setTimeout(() => { const el = document.getElementById(id); if (el) el.focus(); }, 0); }
+  renderVals() {
+    const p = this.props || {};
+    const st = this.state || {};
+    const u = this.uid;
+    const hide = p.hide === true || p.hide === 'true';
+    const eur = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
+    const money = (c, signed) => hide ? '€ ••••••' : (c < 0 ? '−' : signed && c > 0 ? '+' : '') + eur.format(Math.abs(c) / 100);
+    const W = '\u2060'; // word joiner: keeps a sign or arrow on the amount's line
+    const read = st.read || {};
+    // Figures in cents, from previews/daily-review/fixtures.js (portfolio scenario), as on Today, Activity and Accounts.
+    const N = [
+      { id: 'dec3', kind: 'wait', title: 'Thu 3 Dec is still closing', body: 'Prices arrive after the US close, around 22:00 Amsterdam. Until then every page shows Wed 2 Dec.', when: 'Thu 3 Dec', opens: 'Opens Today · Wed 2 Dec', href: 'Main.dc.html' },
+      { id: 'dec2', kind: 'close', title: 'Wed 2 Dec closed · ▲' + W + ' ' + money(42280, true) + ' (+0.55%)', body: money(7792840) + ' across 2 accounts. The ' + money(100000) + ' deposit (LINK-042) is money you moved, not a market result.', when: 'Wed 2 Dec', opens: 'Opens Today · Wed 2 Dec', href: 'Main.dc.html' },
+      { id: 'dep', kind: 'money', title: 'Deposit matched · Brokerage', body: money(100000, true) + ' in on Wed 2 Dec (LINK-042), confirmed against the account.', when: 'Wed 2 Dec', opens: 'Opens Activity · Wed 2 Dec', href: 'Activity.dc.html' },
+      { id: 'cash', kind: 'info', title: 'Brokerage cash below zero', body: 'Brokerage cash was below zero at all three closes (' + money(-8247) + ' on Wed 2 Dec).', when: 'Wed 2 Dec', opens: 'Opens Accounts', href: 'Accounts.dc.html' },
+      { id: 'dec1', kind: 'close', title: 'Tue 1 Dec closed · ▲' + W + ' ' + money(29140, true) + ' (+0.38%)', body: money(30000) + ' moved Retirement → Brokerage, matched as one transfer: money you moved, not a market result.', when: 'Tue 1 Dec', opens: 'Opens Activity · Tue 1 Dec', href: 'Activity.dc.html' },
+      { id: 'start', kind: 'start', title: 'Tracking started · Mon 30 Nov', body: 'Starting value ' + money(7621420) + ' across Brokerage and Retirement.', when: 'Mon 30 Nov', opens: 'Opens Accounts', href: 'Accounts.dc.html' },
+    ];
+    const setRead = r => { this.setState({ read: r }); try { this.nfPut(localStorage, 'nestfolio.read', JSON.stringify(Object.keys(r).filter(k => r[k]))); } catch (e) {} };
+    const unread = N.filter(n => !read[n.id]).length;
+    const items = N.map(n => {
+      const isNew = !read[n.id];
+      const wait = n.kind === 'wait';
+      return {
+        title: n.title, body: n.body, opens: n.opens.indexOf(n.when) >= 0 ? n.opens : n.when + ' · ' + n.opens, href: n.href,
+        sr: isNew ? 'New: ' : '',
+        weight: isNew ? 620 : 500,
+        dot: isNew ? 'var(--a-ink)' : 'transparent',
+        isWait: wait, isClose: n.kind === 'close', isMoney: n.kind === 'money', isInfo: n.kind === 'info', isStart: n.kind === 'start',
+        iconBg: wait ? 'transparent' : 'var(--a-raise)',
+        iconFg: n.kind === 'close' ? 'var(--a-gain)' : wait ? 'var(--a-wait)' : 'var(--a-fg)',
+        iconEdge: wait ? 'none' : 'inset 0 0 0 1px var(--a-line)',
+        iconBorder: wait ? '1.5px dashed var(--a-wait)' : '0',
+        read: () => { if (isNew) setRead(Object.assign({}, read, { [n.id]: true })); },
+      };
+    });
+    // the photo comes from Settings (prop) or, on other pages, from what Settings saved in this browser
+    const photo = typeof p.photo === 'string' ? (p.photo.indexOf('data:image/') === 0 ? p.photo : null) : (st.savedPhoto || null);
+    const closeAll = to => { this.setState({ open: null, confirm: false }); this.focus(to); };
+    // theme: the stored choice (nestfolio.theme), else what the page shows
+    const TH = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Match system']];
+    const tPref = st.storedTheme || (p.theme === 'dark' ? 'dark' : 'light');
+    const pickTheme = id => { this.setState({ storedTheme: id }); try { this.nfPut(sessionStorage, 'nestfolio.theme', id); } catch (e) {} };
+    const themeOpts = TH.map(([id, label]) => ({
+      id: u + '-th-' + id, label, on: String(tPref === id), tab: tPref === id ? 0 : -1,
+      bg: tPref === id ? 'var(--a-ink)' : 'transparent', fg: tPref === id ? 'var(--a-on-ink)' : 'var(--a-body)',
+      pick: () => pickTheme(id),
+    }));
+    const tIds = TH.map(t => t[0]);
+    const onThemeKey = e => {
+      const i = Math.max(0, tIds.indexOf(tPref)), n = tIds.length;
+      const j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+      if (j === undefined) return;
+      e.preventDefault(); e.stopPropagation();
+      const id = tIds[(j + n) % n]; pickTheme(id); this.focus(u + '-th-' + id);
+    };
+    const acc = Number.isFinite(+p.accounts) && p.accounts !== null && p.accounts !== '' && p.accounts !== undefined ? Math.max(0, Math.round(+p.accounts)) : 2;
+    return {
+      themeName: p.theme === 'dark' ? 'dark' : 'light',
+      isSample: p.session === 'sample', isSignedIn: p.session !== 'sample',
+      // the sample banner already says "read-only sample" on every sample page, so the chip is opt-in (and never below 1281 px)
+      showChip: p.session === 'sample' && (p.sampleChip === true || p.sampleChip === 'true'),
+      rootId: u + '-r', trigId: u + '-t', menuId: u + '-m', menuHeadId: u + '-mh', outId: u + '-o',
+      bellId: u + '-b', bellPopId: u + '-bp', bellHeadId: u + '-bh',
+      initials: (typeof p.initials === 'string' && p.initials) ? p.initials : (st.savedInitials || 'Y'),
+      popLeft: st.popX == null ? 'auto' : st.popX + 'px', popRight: st.popX == null ? '0' : 'auto',
+      themeOpts, onThemeKey, thmLblId: u + '-thl', accountsCount: String(acc),
+      photo: photo || '', hasPhoto: !!photo, noPhoto: !photo,
+      bellOpen: st.open === 'bell', bellOpenStr: String(st.open === 'bell'),
+      userOpen: st.open === 'user', userOpenStr: String(st.open === 'user'),
+      bellLabel: unread ? 'Notifications, ' + unread + ' unread' : 'Notifications, none unread',
+      unread, hasUnread: unread > 0, noUnread: unread === 0,
+      unreadText: unread ? unread + ' new' : 'All caught up',
+      markColor: unread ? 'var(--a-fg)' : 'var(--a-mut)', markCursor: unread ? 'pointer' : 'default',
+      markAll: () => { if (!unread) return; const all = {}; N.forEach(n => { all[n.id] = true; }); setRead(all); this.focus(u + '-bh'); },
+      items,
+      trigLabel: 'Account: Private workspace, you@example.com',
+      menuMain: !st.confirm, menuConfirm: !!st.confirm,
+      email: 'you@example.com', outHref: p.outHref || 'SignIn.dc.html',
+      toggleBell: () => { if (st.open === 'bell') closeAll(u + '-b'); else { this.setState({ open: 'bell', confirm: false, popX: this.place('bell') }); this.focus(u + '-bh'); } },
+      toggleUser: () => { if (st.open === 'user') closeAll(u + '-t'); else { this.setState({ open: 'user', confirm: false, popX: this.place('user') }); this.focus(u + '-mh'); } },
+      askOut: () => { this.setState({ confirm: true }); this.focus(u + '-mh'); },
+      cancelOut: () => { this.setState({ confirm: false }); this.focus(u + '-o'); },
+      onKey: e => { if (e.key === 'Escape' && st.open) { e.stopPropagation(); closeAll(st.open === 'bell' ? u + '-b' : u + '-t'); } },
+    };
+  }
+}
+</script>
+</body>
+</html>

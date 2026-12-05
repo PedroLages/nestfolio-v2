@@ -23,14 +23,14 @@ Reuse the original Nestfolio’s verified decimal arithmetic and applicable valu
 
 ### Pilot design and pages
 
-- Use the [Daily Review v4 "Porcelain ledger" design](../../previews/daily-review-v4/README.md) for the pilot, with light and dark themes and a theme switch. It replaces the deep navy theme and dashboard reference layout for the daily pilot.
+- Use the [Daily Review v4 "Porcelain ledger" design](../../README.md#design-recovery) for the pilot, with light and dark themes and a theme switch. It replaces the deep navy theme and dashboard reference layout for the daily pilot.
 - The pilot ships Today, Holdings, Activity, Accounts and sign-in. Settings covers profile, sign-in method, connected accounts, theme and workspace deletion. Performance, notifications, exports, a time zone setting and alternative number formats are deferred. The reporting calendar stays Europe/Amsterdam.
 - Adding an account offers the read-only broker connection and the pilot's one CSV format, with preview and confirmation. Column mapping comes with the documented Nestfolio CSV format.
 - When a cash movement is an **unclassified cash movement**, withhold the affected gain until the investor classifies it. Record the answer as a ledger revision with its reason.
 - Label the daily percentage beside the net investment gain as that day's time-weighted return.
-- Build the pages as React components that render the server-calculated result. The v4 boards are the visual reference, and their figures are the expected values in UI tests. Take the design tokens from the light and dark variable blocks in `Main.dc.html`. The fluid boards are the phone design, together with Today's phone patterns: bottom sheets for the calendar and account picker, and swiping between days.
+- Build the pages as React components that render the server-calculated result. Each in-scope page matches its v4 board (the 17:02 revision of 5 Dec 2026) in layout, copy, reading order and interaction, on desktop and phone, in light and dark. Figures stay server-calculated: the boards' own figures are never used in the app, but they are the expected values in UI tests on the read-only sample. Board elements that belong to deferred features are left out completely, with no placeholder or gap: the Performance board and tab, passkeys and the phone-QR passkey path, Apple and Google sign-in, Create workspace (replaced by accepting an invitation), the workspace switcher, the notifications bell and channels, exports and the Data & privacy section, quick periods and Add cost basis. States the boards show as specimens (the eight not-up-to-date account states, an unverified cash flow) appear only when the data puts an account in that state. Board captures, paired app screenshots and a checklist per board are kept in `docs/design/verification/` (see its README). Take the design tokens from the light and dark variable blocks in `Main.dc.html`. The fluid boards are the phone design, together with Today's phone patterns: bottom sheets for the calendar and account picker, and swiping between days.
 - The header keeps the theme switch, hide balances and the account menu (workspace, sign-in method, Settings, Sign out). The notifications bell is deferred. The **Needs you** box on Accounts and the coverage exceptions on Today show what needs attention.
-- Until market data is qualified, seed the read-only sample from the `portfolio` scenario in `previews/daily-review/fixtures.js` and label its prices as illustrative. Replace them with qualified market history afterwards.
+- Until market data is qualified, seed the read-only sample from the `portfolio` scenario captured in `app/sample/portfolio-inputs.json` and label its prices as illustrative. Replace them with qualified market history afterwards.
 
 ### Daily pilot acceptance
 
@@ -169,7 +169,7 @@ Use November 2026 for the broader ledger review's worked month. Use controlled f
 
 ### Dashboard and financial states
 
-Use the [dashboard reference image](dashboard-reference.png) for layout, the [interactive preview](../../previews/dashboard/index.html) for the selected treatment and interactions, and the [component CSS conventions](component-css.md) for implementation.
+Use the [dashboard reference image](dashboard-reference.png) for layout, the [archived prototypes](../../README.md#design-recovery) for historical interactions, and the [component CSS conventions](component-css.md) for implementation.
 
 ![Primary Nestfolio v2 dashboard reference](dashboard-reference.png)
 
@@ -226,7 +226,7 @@ Issue invitations through a local operator command. An invited tester accepts th
 
 In the daily pilot, give Today, Holdings, Activity, and Accounts separate routes (`/today`, `/holdings`, `/activity`, `/accounts`) under one review layout. Carry the reporting day and selected accounts in the URL (`?day=YYYY-MM-DD&accounts=…`), including in links to evidence. Without `day`, open the latest completed reporting day. Add the reporting currency to the URL when a second one is supported. The broader ledger review adds Performance and carries the requested period. Validate the selection and authorize it on the server. Chart inspection is temporary. **View this date** applies the date to the shared selection so reload and Back preserve the intended review.
 
-Build shared React components with component CSS and shared design tokens. Follow the [component CSS conventions](component-css.md) and add an unstyled interaction primitive when a specific control needs one. Keep the static preview on controlled fixtures for design review. In the pilot, **Explore sample** and private review share presentation components fed by server-calculated results.
+Build shared React components with component CSS and shared design tokens. Follow the [component CSS conventions](component-css.md) and add an unstyled interaction primitive when a specific control needs one. Use the running app for design review and the [recoverable v4 snapshot](../../README.md#design-recovery) for comparison. Retire the prototypes after the pilot screen and workflow checks pass. In the pilot, **Explore sample** and private review share presentation components fed by server-calculated results.
 
 Give **Explore sample** dedicated read-only routes and seed its activity separately from private workspaces. Use the same server calculations as private review. Verify that sample routes reject private record identifiers and private write routes cannot modify the sample.
 
@@ -236,7 +236,7 @@ Calculate each review on demand from the authorized ledger and one pinned market
 
 For export, resolve the same portfolio scope, requested period, and reporting currency against a consistent set of ledger and market inputs. Compare the canonical result and its supporting evidence with what the investor reviewed. Ask the investor to refresh if either changed. Allow export when an unrelated update leaves both identical. Generate the CSV from the matched server result and retain both the requested close and actual valuation date when they differ. See [the shared financial result decision](../adr/0001-share-the-financial-result.md).
 
-Run the app on Node.js 24 LTS with local Supabase for PostgreSQL and Auth. Use the local test inbox to verify invitations and sign-in. Run the design preview locally with its own fixtures. Defer the app host, hosted backup policy, and provisioning until the pilot needs an external deployment. Before then, confirm email delivery, backup recovery, and the full operating cost. Keep preview and pilot credentials and data separate. See [the hosting decision status](../adr/0006-host-the-pilot-app-in-frankfurt.md).
+Run the app on Node.js 24 LTS with local Supabase for PostgreSQL and Auth. Use the local test inbox to verify invitations and sign-in. Run the local sample with its illustrative portfolio inputs. Defer the app host, hosted backup policy, and provisioning until the pilot needs an external deployment. Before then, confirm email delivery, backup recovery, and the full operating cost. Keep preview and pilot credentials and data separate. See [the hosting decision status](../adr/0006-host-the-pilot-app-in-frankfurt.md).
 
 Allow only operation name, outcome, duration, a generated request ID, and a predefined error code in local diagnostics. Exclude financial values, broker rows and filenames, emails, sign-in links, session credentials, and private record identifiers. Inspect financial evidence through authorized app views and use synthetic fixtures when debugging needs record-level detail.
 
