@@ -6,7 +6,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "tokens": "node app/styles/write-tokens-css.ts"
   },
   "dependencies": {
     "decimal.js": "10.6.0"

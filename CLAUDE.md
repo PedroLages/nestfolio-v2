@@ -38,6 +38,10 @@ Serve plain-HTML previews from the repo root: `python3 -m http.server 4173 --bin
 
 `previews/daily-review-v4/` is the current design ("Porcelain ledger"), a snapshot of a Claude Design canvas. Its `*.dc.html` files only render inside the canvas runtime, not in a browser. All its figures come from `previews/daily-review/fixtures.js`. Light boards are the source; dark values come from `tools/todark.py` (and `tools/themeify.py` for the runtime theme switch). `tools/contrast.py` checks WCAG AA pairs. `tools/run*.js FILE [stateJSON…]` execute a board's script headlessly and report unresolved template holes (`runauth.js` exits non-zero on any). See its README for palette and interaction decisions.
 
+## Design tokens
+
+`app/styles/tokens.ts` is the single source of the v4 colour, type and spacing tokens (light and dark). `npm run tokens` regenerates `app/styles/tokens.css`, which the app imports globally; `npm test` fails if the CSS drifts, if a token stops reproducing the Today board's variable blocks, or if a contrast pair in `contrastPairs` misses WCAG AA (text) or 3:1 (marks). Conventions and colour roles: `docs/design/component-css.md`.
+
 ## Tooling notes
 
 - `graft/` is a gitignored, regenerable repo map (`graft build`); `.ignore` re-admits it to ripgrep. Grep it or use `graft ask "<task>"` to locate code once source exists.
